@@ -30,12 +30,12 @@ export interface Tool {
 }
 
 export const CATEGORIES: Category[] = [
-  { slug: 'finance', name: 'Finance', title: 'Calculateurs financiers gratuits', description: 'Salaire net, crédit immobilier, épargne et taxes en France, en Suisse, au Québec et en Belgique.' },
-  { slug: 'calcul', name: 'Calcul', title: 'Outils de calcul gratuits', description: 'Pourcentages, variations et remises.' },
-  { slug: 'sante', name: 'Santé', title: 'Calculateurs santé gratuits', description: 'IMC et besoins caloriques.' },
-  { slug: 'dates', name: 'Dates et temps', title: 'Calculateurs de dates gratuits', description: 'Durées, jours ouvrés et âge exact.' },
-  { slug: 'texte', name: 'Texte et sécurité', title: 'Outils texte et sécurité gratuits', description: 'Comptage de mots et mots de passe.' },
-  { slug: 'lifestyle', name: 'Lifestyle', title: 'Outils du quotidien gratuits', description: 'Un autre regard sur vos dépenses.' },
+  { slug: 'finance', name: 'Finance', title: 'Calculateurs financiers gratuits', description: 'Salaire net, prêt immobilier, intérêts composés, TVA et taxes : des simulateurs gratuits pour la France, la Suisse, le Québec et la Belgique.' },
+  { slug: 'calcul', name: 'Calcul', title: 'Outils de calcul gratuits', description: "Calculez un pourcentage, une hausse, une baisse ou un prix après remise, avec les formules et des exemples. Gratuit et sans inscription." },
+  { slug: 'sante', name: 'Santé', title: 'Calculateurs santé gratuits', description: "Calculez votre IMC et estimez vos besoins caloriques, en kilos ou en livres, avec les repères de l'OMS. Gratuit, confidentiel et sans inscription." },
+  { slug: 'dates', name: 'Dates et temps', title: 'Calculateurs de dates gratuits', description: 'Comptez les jours entre deux dates, les jours ouvrés du lundi au vendredi et votre âge exact. Gratuit, instantané et sans inscription.' },
+  { slug: 'texte', name: 'Texte et sécurité', title: 'Outils texte et sécurité gratuits', description: 'Comptez les mots et les caractères d’un texte, testez la force d’un mot de passe et créez-en un plus sûr. Tout reste dans votre navigateur.' },
+  { slug: 'lifestyle', name: 'Lifestyle', title: 'Outils du quotidien gratuits', description: 'Découvrez combien d’heures de travail coûte un achat, en euros, en francs suisses ou en dollars canadiens. Un autre regard sur vos dépenses.' },
 ];
 
 export const TOOLS: Tool[] = [
@@ -44,7 +44,7 @@ export const TOOLS: Tool[] = [
     category: 'finance',
     name: 'Salaire brut / net',
     h1: 'Calculateur de salaire brut en net 2026 : France, Suisse et Québec',
-    metaTitle: 'Salaire brut en net 2026 : France, Suisse, Québec',
+    metaTitle: 'Calculateur salaire brut net 2026 : France, Suisse, Québec',
     metaDescription:
       'Convertissez votre salaire brut en net en France, en Suisse et au Québec : cotisations, LPP, impôt fédéral et provincial. Gratuit et sans inscription.',
     tagline: 'Votre salaire net en France, en Suisse et au Québec, cotisation par cotisation.',
@@ -57,7 +57,7 @@ export const TOOLS: Tool[] = [
     category: 'finance',
     name: 'Prêt immobilier',
     h1: 'Simulateur de prêt immobilier : mensualité, intérêts et amortissement',
-    metaTitle: 'Simulateur de prêt immobilier : mensualité et coût total',
+    metaTitle: 'Simulateur de prêt immobilier : France, Suisse, Québec',
     metaDescription:
       "Calculez la mensualité de votre prêt immobilier, le coût des intérêts, l'assurance et le tableau d'amortissement. France, Suisse, Québec. Gratuit.",
     tagline: "Mensualité, coût des intérêts, assurance et tableau d'amortissement.",
@@ -70,9 +70,9 @@ export const TOOLS: Tool[] = [
     category: 'finance',
     name: 'Intérêts composés et FIRE',
     h1: "Calculateur d'intérêts composés et d'épargne (FIRE)",
-    metaTitle: "Calculateur d'intérêts composés et épargne FIRE",
+    metaTitle: "Calculateur d'intérêts composés et FIRE : €, CHF, $ CAD",
     metaDescription:
-      'Simulez la croissance de votre épargne : capital initial, versements mensuels, taux et durée. Graphique année par année et objectif FIRE. Gratuit.',
+      'Simulez votre épargne en euros, francs suisses ou dollars canadiens : versements, taux, durée, graphique annuel et objectif FIRE. Gratuit.',
     tagline: 'Visualisez la part de vos versements et celle des intérêts, année par année.',
     keywords: ['épargne', 'placement', 'bourse', 'ETF', 'retraite', 'indépendance financière', 'capital', 'rendement'],
     popular: true,
@@ -83,7 +83,7 @@ export const TOOLS: Tool[] = [
     category: 'finance',
     name: 'TVA et taxes HT / TTC',
     h1: 'Calculateur de TVA et taxes : HT en TTC, France, Suisse, Québec, Belgique',
-    metaTitle: 'Calculateur TVA 2026 : HT en TTC, TPS et TVQ',
+    metaTitle: 'Calculateur TVA 2026 : France, Suisse, Belgique, Québec',
     metaDescription:
       'Convertissez HT en TTC et TTC en HT avec les taux 2026 : France 20 %, Suisse 8,1 %, Belgique 21 %, TPS et TVQ au Québec. Gratuit et instantané.',
     tagline: 'HT vers TTC et TTC vers HT, avec les taux officiels de quatre pays.',
@@ -109,7 +109,7 @@ export const TOOLS: Tool[] = [
     category: "sante",
     name: "IMC et besoins caloriques",
     h1: "Calcul d'IMC et des besoins caloriques",
-    metaTitle: "Calcul IMC et besoins caloriques (adultes)",
+    metaTitle: "Calcul IMC et calories, en kg ou en livres (adultes)",
     metaDescription: "Calculez votre IMC, situez-le sur l'échelle de l'OMS et estimez votre métabolisme de base et vos besoins caloriques. Gratuit et confidentiel.",
     tagline: "Votre IMC sur l'échelle de l'OMS et votre métabolisme de base.",
     keywords: ["poids", "BMI", "calories", "métabolisme", "taille", "corpulence", "kcal"],
@@ -157,8 +157,8 @@ export const TOOLS: Tool[] = [
     category: "lifestyle",
     name: "Combien vaut votre temps ?",
     h1: "Combien vaut votre temps ? Le coût d'un achat en heures de vie",
-    metaTitle: "Coût d'un achat en heures de travail",
-    metaDescription: "Convertissez le prix d'un achat en heures et en jours de travail à partir de votre revenu net. Un résultat parlant, à partager. Gratuit.",
+    metaTitle: "Coût d'un achat en heures de travail : €, CHF, $ CAD",
+    metaDescription: "Convertissez un prix en heures et en jours de travail selon votre revenu net, en euros, francs suisses ou dollars canadiens. Gratuit, à partager.",
     tagline: "Le prix d'un achat converti en heures de travail.",
     keywords: ["achat", "heures", "travail", "budget", "temps", "tiktok", "dépense"],
     popular: true,

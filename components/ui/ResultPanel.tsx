@@ -1,7 +1,9 @@
 'use client';
 
 import { Children } from 'react';
-import { ResultActions, type ResultActionsProps } from './ResultActions';
+import { AdSlot } from '../AdSlot';
+import { ShareResultBar, type ShareResultBarProps } from '../ShareResultBar';
+import { SplitGauge, type GaugePart } from './gauges';
 
 export interface Stat {
   label: string;
@@ -11,16 +13,22 @@ export interface Stat {
 /**
  * Carte sombre « ticket » (chiffre, jauge, partage) et, si `children` est
  * fourni, carte claire de détails. À placer directement dans ToolFrame.
+ * `split`, `stats` et `imageRows` alimentent aussi l'image PNG à télécharger.
  */
-export function ResultPanel({ title, value, note, gauge, stats, children, valueClassName, ...actions }: {
+export function ResultPanel({ title, value, note, split, gauge, stats, imageRows = stats, children, valueClassName, ...actions }: {
   title: string;
   value: string;
   note?: string;
+  /** Répartition d'un total, affichée en jauge. */
+  split?: GaugePart[];
+  /** Autre jauge, à la place de `split`. */
   gauge?: React.ReactNode;
   stats?: Stat[];
+  imageRows?: Stat[];
   children?: React.ReactNode;
   valueClassName?: string;
-} & ResultActionsProps) {
+} & ShareResultBarProps) {
+  const image = actions.bareCopy || value === '—' ? undefined : { title, value, note, split, rows: imageRows };
   return (
     <>
       <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
@@ -31,7 +39,7 @@ export function ResultPanel({ title, value, note, gauge, stats, children, valueC
               <p className={`mt-2 font-extrabold tracking-tight ${valueClassName ?? 'text-4xl break-words'}`}>{value}</p>
             </div>
             {note && <p className="mt-2 text-sm leading-6 text-slate-300">{note}</p>}
-            {gauge && <div className="mt-5">{gauge}</div>}
+            {(split || gauge) && <div className="mt-5">{split ? <SplitGauge parts={split} /> : gauge}</div>}
             {stats && (
               <dl className="mt-5 grid grid-cols-2 gap-x-5 gap-y-3 border-t border-slate-800 pt-4">
                 {stats.map((s) => (
@@ -48,11 +56,13 @@ export function ResultPanel({ title, value, note, gauge, stats, children, valueC
             <span className="absolute -top-2.5 -right-[1.9rem] size-5 rounded-full bg-canvas" />
           </div>
           <div className="p-5 sm:p-6">
-            <ResultActions {...actions} />
-            <p className="mt-4 text-center text-xs text-slate-400">Calculé sur kalkulo.com</p>
+            <ShareResultBar {...actions} image={image} />
+            <p className="mt-1 text-center text-xs text-slate-400">Calculé sur kalkulo.com</p>
           </div>
         </section>
       </div>
+      {/* 32 px de marge avec la grille : jamais collé aux boutons. */}
+      <AdSlot placement="result" className="my-2 min-w-0 lg:col-span-2 lg:row-start-3" />
       {Children.toArray(children).length > 0 && (
         <div className="min-w-0 rounded-2xl border border-line bg-white p-4 shadow-card sm:p-6 lg:col-start-1 [&>*:last-child]:mb-0">{children}</div>
       )}

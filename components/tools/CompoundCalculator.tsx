@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { FieldGrid, NumberField, Segmented, useNumber } from '../ui/fields';
 import { ToolFrame } from '../ui/ToolFrame';
 import { ResultPanel } from '../ui/ResultPanel';
-import { SplitGauge } from '../ui/gauges';
+import { choiceParam, numberParam, useUrlState } from '../ui/useUrlState';
 import { GrowthChart } from './GrowthChart';
 import { computeCompound, fireTarget, monthsToTarget } from '@/lib/calc/compound';
 import { CURRENCY_LABEL, formatMoney, formatPercent, type Currency } from '@/lib/format';
@@ -29,6 +29,15 @@ export function CompoundCalculator() {
   const rate = useNumber('6', 30);
   const duration = useNumber('25', 60);
   const expenses = useNumber('', 1e7);
+
+  const sharePath = useUrlState('/finance/interets-composes', {
+    region: choiceParam(currency, setCurrency, { EUR: 'FR', CHF: 'CH', CAD: 'QC' }),
+    capital: numberParam(initial),
+    versement: numberParam(monthly),
+    taux: numberParam(rate),
+    duree: numberParam(duration),
+    depenses: numberParam(expenses),
+  });
 
   const years = Math.max(1, Math.round(duration.value));
   const base = { initial: initial.value, monthly: monthly.value, annualRate: rate.value / 100 };
@@ -68,21 +77,17 @@ export function CompoundCalculator() {
         title={`Capital après ${term}`}
         value={money(end.total)}
         note={`Avec un rendement de ${rateLabel} par an, avant impôt et inflation`}
-        gauge={
-          <SplitGauge
-            parts={[
-              { label: 'Intérêts gagnés', value: end.interest, display: money(end.interest), tone: 'green' },
-              { label: 'Capital versé', value: end.contributed, display: money(end.contributed), tone: 'blue' },
-            ]}
-          />
-        }
+        split={[
+        { label: 'Intérêts gagnés', value: end.interest, display: money(end.interest), tone: 'green' },
+        { label: 'Capital versé', value: end.contributed, display: money(end.contributed), tone: 'blue' },
+      ]}
         stats={[
           { label: 'Part des intérêts', value: end.total > 0 ? formatPercent(end.interest / end.total, 0) : '—' },
           { label: 'Capital de départ', value: money(initial.value) },
         ]}
         copyText={`Capital après ${term} : ${money(end.total)}\nVersé : ${money(end.contributed)}\nIntérêts : ${money(end.interest)}\nHypothèse : ${rateLabel} par an`}
         shareText={`${money(monthly.value)} par mois pendant ${term} à ${rateLabel} : ${money(end.total)}, dont ${money(end.interest)} d'intérêts. Et vous, combien pourriez-vous atteindre ?`}
-        sharePath="/finance/interets-composes"
+        sharePath={sharePath}
       >
         {expenses.value > 0 && (
           <div className="mb-6 rounded-xl bg-canvas p-4">

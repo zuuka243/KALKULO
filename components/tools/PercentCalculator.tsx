@@ -1,17 +1,18 @@
 'use client';
 
+import { useState } from 'react';
 import { FieldGrid, NumberField, Segmented, useNumber } from '../ui/fields';
 import { ToolFrame } from '../ui/ToolFrame';
 import { Breakdown, ResultPanel } from '../ui/ResultPanel';
-import { Meter, SplitGauge } from '../ui/gauges';
-import { useHashOption } from '../ui/useHashOption';
+import { Meter } from '../ui/gauges';
+import { choiceParam, numberParam, useUrlState, when } from '../ui/useUrlState';
 import { discount, percentOf, variation } from '@/lib/calc/percent';
 import { formatNumber, formatPercent } from '@/lib/format';
 
 type Mode = 'part' | 'variation' | 'discount';
 
 const PATH = '/calcul/calculateur-pourcentage';
-const HASHES: Record<Mode, string> = { part: 'part', variation: 'variation', discount: 'remise' };
+const MODES: Record<Mode, string> = { part: 'part', variation: 'variation', discount: 'remise' };
 
 /** Au plus deux décimales, sans zéros inutiles. */
 const num = (n: number) => {
@@ -20,7 +21,7 @@ const num = (n: number) => {
 };
 
 export function PercentCalculator() {
-  const [mode, setMode] = useHashOption<Mode>(HASHES, 'part');
+  const [mode, setMode] = useState<Mode>('part');
   const percent = useNumber('15', 1e6);
   const base = useNumber('80');
   const from = useNumber('80');
@@ -28,7 +29,15 @@ export function PercentCalculator() {
   const price = useNumber('60');
   const rebate = useNumber('30', 100);
 
-  const sharePath = `${PATH}#${HASHES[mode]}`;
+  const sharePath = useUrlState(PATH, {
+    calcul: choiceParam(mode, setMode, MODES),
+    pourcentage: when(mode === 'part', numberParam(percent)),
+    valeur: when(mode === 'part', numberParam(base)),
+    de: when(mode === 'variation', numberParam(from)),
+    a: when(mode === 'variation', numberParam(to)),
+    prix: when(mode === 'discount', numberParam(price)),
+    remise: when(mode === 'discount', numberParam(rebate)),
+  });
   let fields: React.ReactNode;
   let result: React.ReactNode;
 
@@ -68,16 +77,10 @@ export function PercentCalculator() {
         title={v === null || v === 0 ? 'Variation' : v > 0 ? 'Augmentation' : 'Diminution'}
         value={signed(v)}
         note={v === null ? 'La valeur de départ doit être supérieure à zéro.' : `De ${num(from.value)} à ${num(to.value)}`}
-        gauge={
-          v !== null && (
-            <SplitGauge
-              parts={[
-                { label: v > 0 ? 'Valeur de départ' : "Valeur d'arrivée", value: Math.min(from.value, to.value), display: num(Math.min(from.value, to.value)), tone: 'green' },
-                { label: v > 0 ? 'Hausse' : 'Baisse', value: Math.abs(to.value - from.value), display: num(Math.abs(to.value - from.value)), tone: 'blue' },
-              ]}
-            />
-          )
-        }
+        split={v !== null ? [
+          { label: v > 0 ? 'Valeur de départ' : "Valeur d'arrivée", value: Math.min(from.value, to.value), display: num(Math.min(from.value, to.value)), tone: 'green' },
+          { label: v > 0 ? 'Hausse' : 'Baisse', value: Math.abs(to.value - from.value), display: num(Math.abs(to.value - from.value)), tone: 'blue' },
+        ] : undefined}
         copyText={sentence}
         shareText={`${sentence}. Calculez vos variations ici :`}
         sharePath={sharePath}
@@ -105,14 +108,10 @@ export function PercentCalculator() {
         title="Prix après remise"
         value={money(r.final)}
         note={`Au lieu de ${money(price.value)}, avec ${num(rebate.value)} % de remise`}
-        gauge={
-          <SplitGauge
-            parts={[
-              { label: 'À payer', value: r.final, display: money(r.final), tone: 'green' },
-              { label: 'Économie', value: r.saved, display: money(r.saved), tone: 'blue' },
-            ]}
-          />
-        }
+        split={[
+        { label: 'À payer', value: r.final, display: money(r.final), tone: 'green' },
+        { label: 'Économie', value: r.saved, display: money(r.saved), tone: 'blue' },
+      ]}
         copyText={`Prix d'origine : ${money(price.value)}\nRemise de ${num(rebate.value)} % : ${money(r.saved)}\nPrix final : ${money(r.final)}`}
         shareText={`${num(rebate.value)} % de remise sur ${money(price.value)} : il reste ${money(r.final)} à payer, soit ${money(r.saved)} d'économie.`}
         sharePath={sharePath}

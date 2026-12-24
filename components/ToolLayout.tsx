@@ -1,10 +1,11 @@
 import { faqLd, toolLd, type Faq } from '@/lib/seo';
-import { getCategory, similarTools, toolPath, type Tool } from '@/lib/tools';
-import { AdBanner } from './AdBanner';
-import { AffiliateBox, type OfferId } from './AffiliateBox';
+import { adMode } from '@/lib/ads';
+import { getCategory, toolPath, type Tool } from '@/lib/tools';
+import { AdSlot } from './AdSlot';
+import { AffiliateRecommendation, type OfferId } from './AffiliateRecommendation';
 import { Breadcrumb } from './Breadcrumb';
 import { JsonLd } from './JsonLd';
-import { ToolCard } from './ToolCard';
+import { RelatedCalculators } from './RelatedCalculators';
 
 /**
  * Gabarit unique des pages outil : titre, publicité, grille 60/40 (saisie et
@@ -19,6 +20,8 @@ export function ToolLayout({ tool, calculator, offer, howItWorks, examples, faqs
   faqs: Faq[];
 }) {
   const category = getCategory(tool.category);
+  // La barre latérale accompagne la lecture : à côté du calculateur, elle écraserait la grille 60/40.
+  const sidebar = (tool.category === 'finance' || tool.category === 'sante') && adMode('sidebar') !== 'off';
   return (
     <>
       <div className="mx-auto max-w-6xl px-4 pt-6">
@@ -33,35 +36,36 @@ export function ToolLayout({ tool, calculator, offer, howItWorks, examples, faqs
           <h1 className="text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">{tool.h1}</h1>
           <p className="mt-3 text-lg text-slate-600">Gratuit, instantané et sans inscription</p>
         </header>
-        <AdBanner placement="top" className="mt-6" />
+        <AdSlot placement="top" className="mt-8 mb-8" />
         {calculator}
-        {offer && <AffiliateBox offer={offer} />}
+        <AffiliateRecommendation category={tool.category} offer={offer} />
 
-        <article className="prose-k mx-auto mt-16 max-w-3xl">
-          <h2>Comment fonctionne ce calcul ?</h2>
-          {howItWorks}
-          <h2>Exemples concrets et tableau de référence</h2>
-          {examples}
-          <h2>Foire Aux Questions (FAQ)</h2>
-          <div className="divide-y divide-line rounded-2xl border border-line bg-white px-5 shadow-card">
-            {faqs.map((f) => (
-              <details key={f.question} className="group">
-                <summary className="py-4 font-semibold transition-colors duration-150 hover:text-trust">{f.question}</summary>
-                <p className="!mt-0 !mb-5">{f.answer}</p>
-              </details>
-            ))}
-          </div>
-        </article>
+        <div className={`mt-16 ${sidebar ? 'grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]' : ''}`}>
+          <article className="prose-k mx-auto w-full max-w-3xl">
+            <h2>Comment fonctionne ce calcul ?</h2>
+            {howItWorks}
+            <h2>Exemples concrets et tableau de référence</h2>
+            {examples}
+            <AdSlot placement="article" className="mt-12 mb-12" />
+            <h2>Foire Aux Questions (FAQ)</h2>
+            <div className="divide-y divide-line rounded-2xl border border-line bg-white px-5 shadow-card">
+              {faqs.map((f) => (
+                <details key={f.question} className="group">
+                  <summary className="py-4 font-semibold transition-colors duration-150 hover:text-trust">{f.question}</summary>
+                  <p className="!mt-0 !mb-5">{f.answer}</p>
+                </details>
+              ))}
+            </div>
+          </article>
+          {sidebar && (
+            <div className="hidden lg:block">
+              <AdSlot placement="sidebar" className="sticky top-24" />
+            </div>
+          )}
+        </div>
       </div>
 
-      <section className="mx-auto mt-16 max-w-6xl px-4">
-        <h2 className="text-2xl font-bold tracking-tight">Outils similaires</h2>
-        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {similarTools(tool).map((t) => (
-            <li key={t.slug}><ToolCard tool={t} /></li>
-          ))}
-        </ul>
-      </section>
+      <RelatedCalculators tool={tool} />
       <JsonLd data={toolLd(tool)} />
       <JsonLd data={faqLd(faqs)} />
     </>

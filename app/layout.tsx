@@ -4,6 +4,7 @@ import Script from 'next/script';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
+import { ADS_ENABLED, AD_CLIENT } from '@/lib/ads';
 import { SITE } from '@/lib/site';
 import './globals.css';
 
@@ -15,14 +16,13 @@ const inter = localFont({
   variable: '--font-inter',
 });
 
-const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: 'Kalkulo : calculateurs et simulateurs gratuits', template: '%s | Kalkulo' },
   description: SITE.description,
   applicationName: SITE.name,
-  ...(adsenseClient && { other: { 'google-adsense-account': adsenseClient } }),
+  // Suffit à faire valider le site par AdSense, avant même d'activer les annonces.
+  ...(AD_CLIENT && { other: { 'google-adsense-account': AD_CLIENT } }),
 };
 
 export const viewport: Viewport = { themeColor: '#fafafa' };
@@ -48,13 +48,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             publisher: { '@type': 'Organization', name: SITE.publisher },
           }}
         />
-        {adsenseClient && (
+        {ADS_ENABLED && (
           <Script
             id="adsense"
             async
             strategy="afterInteractive"
             crossOrigin="anonymous"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}`}
           />
         )}
       </body>

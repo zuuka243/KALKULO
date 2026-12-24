@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { FieldGrid, NumberField, Segmented, SelectField, useNumber } from '../ui/fields';
 import { ToolFrame } from '../ui/ToolFrame';
 import { Breakdown, ResultPanel } from '../ui/ResultPanel';
+import { choiceParam, numberParam, useUrlState, when } from '../ui/useUrlState';
 import {
   ACTIVITY, ADULT_AGE, BMI_CATEGORIES, IN_TO_CM, LB_TO_KG, basalMetabolism, bmi, bmiCategory, normalWeightRange,
   type ActivityId, type Sex,
@@ -12,12 +13,14 @@ import { formatNumber } from '@/lib/format';
 
 type Units = 'metric' | 'imperial';
 
+const PATH = '/sante/imc-calories';
 const GAUGE = { min: 15, max: 45 };
 const COLORS: Record<string, string> = {
   under: 'bg-sky-500', normal: 'bg-emerald-500', over: 'bg-amber-400', ob1: 'bg-orange-500', ob2: 'bg-red-600', ob3: 'bg-red-800',
 };
 const position = (v: number) => ((Math.min(Math.max(v, GAUGE.min), GAUGE.max) - GAUGE.min) / (GAUGE.max - GAUGE.min)) * 100;
 
+const ACTIVITY_CODES = Object.fromEntries(Object.keys(ACTIVITY).map((k) => [k, k])) as Record<ActivityId, string>;
 const ACTIVITY_OPTIONS = (Object.keys(ACTIVITY) as ActivityId[]).map((k) => ({ value: k, label: ACTIVITY[k].label }));
 
 export function BmiCalculator() {
@@ -32,6 +35,19 @@ export function BmiCalculator() {
   const [activity, setActivity] = useState<ActivityId>('light');
 
   const metric = units === 'metric';
+  // Données de santé : écrites après « # », jamais envoyées au serveur ni jointes aux messages publics.
+  const sharePath = useUrlState(PATH, {
+    unites: choiceParam(units, setUnits, { metric: 'metrique', imperial: 'imperial' }),
+    taille: when(metric, numberParam(cm)),
+    poids: when(metric, numberParam(kg)),
+    pieds: when(!metric, numberParam(ft)),
+    pouces: when(!metric, numberParam(inches)),
+    livres: when(!metric, numberParam(lb)),
+    age: numberParam(age),
+    sexe: choiceParam(sex, setSex, { female: 'femme', male: 'homme' }),
+    activite: choiceParam(activity, setActivity, ACTIVITY_CODES),
+  }, true);
+
   const heightCm = metric ? cm.value : (ft.value * 12 + inches.value) * IN_TO_CM;
   const weightKg = metric ? kg.value : lb.value * LB_TO_KG;
   const plausible = heightCm >= 100 && weightKg >= 20;
@@ -102,8 +118,9 @@ export function BmiCalculator() {
             : undefined
         }
         copyText={`IMC : ${shown}${interpret ? ` (${category.label})\nMétabolisme de base : ${kcal(bmr)} par jour\nBesoins estimés : ${kcal(needs)} par jour` : ''}`}
-        shareText="Je viens de calculer mon IMC et mes besoins caloriques. Le calcul est gratuit et reste dans votre navigateur :"
-        sharePath="/sante/imc-calories"
+        shareText="Je viens de calculer mon IMC et mes besoins caloriques avec KALKULO. À ton tour, c’est gratuit et confidentiel :"
+        sharePath={sharePath}
+        messagePath={PATH}
       >
         {interpret && (
           <>

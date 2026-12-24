@@ -1,8 +1,6 @@
-import { AdBanner } from '../AdBanner';
-
 /**
- * Grille 60/40. Sur mobile : saisie, publicité, résultat, détails. Sur
- * ordinateur, `ResultPanel` place sa carte à droite et ses détails sous la saisie.
+ * Grille 60/40. Sur mobile : saisie, résultat, publicité, détails. Sur ordinateur,
+ * `ResultPanel` place sa carte à droite, ses détails sous la saisie et la publicité dessous.
  */
 export function ToolFrame({ fields, children }: { fields: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -11,7 +9,6 @@ export function ToolFrame({ fields, children }: { fields: React.ReactNode; child
         <form onSubmit={(e) => e.preventDefault()} aria-label="Paramètres du calcul" className="space-y-6 rounded-2xl border border-line bg-white p-4 shadow-card sm:p-6">
           {fields}
         </form>
-        <AdBanner placement="result" className="mt-6" />
       </div>
       {children}
     </div>

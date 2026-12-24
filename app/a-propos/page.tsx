@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { Info, LegalPage, legalMetadata } from '@/components/LegalPage';
-import { COMPANY, SITE } from '@/lib/site';
+import { LegalPage, legalMetadata } from '@/components/LegalPage';
+import { SITE } from '@/lib/site';
 import { LIVE_TOOLS, toolPath } from '@/lib/tools';
 
 export const metadata = legalMetadata(
@@ -34,9 +34,10 @@ export default function Page() {
       </p>
       <h3>Le respect de votre vie privée</h3>
       <p>
-        Les calculs s&apos;exécutent entièrement dans votre navigateur. Votre salaire, votre poids, vos textes ou vos mots de passe
-        ne sont ni envoyés à nos serveurs ni enregistrés. Les détails figurent dans notre{' '}
-        <Link href="/confidentialite">politique de confidentialité</Link>.
+        Les calculs s&apos;exécutent entièrement dans votre navigateur et nous n&apos;enregistrons aucun résultat. Vos textes, vos mots
+        de passe et vos données de santé ne sont jamais envoyés à nos serveurs. Pour être partageables, les autres simulations
+        figurent dans l&apos;adresse de la page. Les détails figurent dans notre{' '}
+        <Link href="/politique-de-confidentialite">politique de confidentialité</Link>.
       </p>
 
       <h2>Comment le site est financé</h2>
@@ -61,7 +62,7 @@ export default function Page() {
 
       <h2>Nous écrire</h2>
       <p>
-        Une erreur, un barème à actualiser, une idée d&apos;outil ? Écrivez-nous : <Info value={COMPANY.email} label="email de contact" />.
+        Une erreur, un barème à actualiser, une idée d&apos;outil ? Rendez-vous sur la page <Link href="/contact">Contact</Link>.
       </p>
     </LegalPage>
   );

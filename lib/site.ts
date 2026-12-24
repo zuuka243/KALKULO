@@ -26,13 +26,15 @@ export const COMPANY = {
 };
 
 /** Date de la dernière mise à jour des contenus, reprise dans le sitemap. */
-export const CONTENT_UPDATED = '2026-12-23';
+export const CONTENT_UPDATED = '2026-12-24';
 
 /** Passer `live` à true dès que la page existe : le footer et le sitemap suivent. */
 export const LEGAL_PAGES = [
   { href: '/a-propos', label: 'À propos', live: true },
   { href: '/mentions-legales', label: 'Mentions légales', live: true },
-  { href: '/confidentialite', label: 'Politique de confidentialité', live: true },
+  { href: '/politique-de-confidentialite', label: 'Politique de confidentialité', live: true },
+  { href: '/conditions-utilisation', label: "Conditions d'utilisation", live: true },
+  { href: '/contact', label: 'Contact', live: true },
 ];
 
 export const absoluteUrl = (path: string) => `${SITE.url}${path === '/' ? '' : path}`;

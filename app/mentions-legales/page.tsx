@@ -73,7 +73,8 @@ export default function Page() {
       <h2>Données personnelles</h2>
       <p>
         Le traitement des données et l&apos;usage des cookies sont décrits dans la{' '}
-        <Link href="/confidentialite">politique de confidentialité</Link>.
+        <Link href="/politique-de-confidentialite">politique de confidentialité</Link>. Les règles d&apos;usage du site figurent dans les{' '}
+        <Link href="/conditions-utilisation">conditions d&apos;utilisation</Link>.
       </p>
 
       <h2>Droit applicable</h2>

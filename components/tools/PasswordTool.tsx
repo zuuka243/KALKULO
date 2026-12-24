@@ -5,7 +5,7 @@ import { Eye, EyeOff, RefreshCw } from 'lucide-react';
 import { CheckField, RangeField, Segmented } from '../ui/fields';
 import { ToolFrame } from '../ui/ToolFrame';
 import { ResultPanel } from '../ui/ResultPanel';
-import { useHashOption } from '../ui/useHashOption';
+import { choiceParam, useUrlState } from '../ui/useUrlState';
 import {
   LEVELS, analyzePassword, charsets, formatCrackTime, generatePassword, levelIndex, type GeneratorOptions, type Weakness,
 } from '@/lib/calc/password';
@@ -14,7 +14,7 @@ import { formatNumber } from '@/lib/format';
 type Mode = 'test' | 'generate';
 
 const PATH = '/texte/mot-de-passe';
-const HASHES: Record<Mode, string> = { test: 'test', generate: 'generateur' };
+const MODES: Record<Mode, string> = { test: 'test', generate: 'generateur' };
 const BAR = ['bg-red-600', 'bg-orange-500', 'bg-amber-400', 'bg-emerald-500', 'bg-emerald-600'];
 const MIN_LENGTH = 8;
 const MAX_LENGTH = 64;
@@ -32,7 +32,7 @@ const DEFAULTS: GeneratorOptions = { length: 16, lower: true, upper: true, digit
 
 export function PasswordTool() {
   const id = useId();
-  const [mode, setMode] = useHashOption<Mode>(HASHES, 'test');
+  const [mode, setMode] = useState<Mode>('test');
   const [pw, setPw] = useState('');
   const [visible, setVisible] = useState(false);
   const [options, setOptions] = useState(DEFAULTS);
@@ -43,7 +43,8 @@ export function PasswordTool() {
   useEffect(renew, [renew]);
 
   const set = (patch: Partial<GeneratorOptions>) => setOptions((o) => ({ ...o, ...patch }));
-  const sharePath = `${PATH}#${HASHES[mode]}`;
+  // Seul l'onglet figure dans l'adresse, jamais un mot de passe.
+  const sharePath = useUrlState(PATH, { outil: choiceParam(mode, setMode, MODES) });
 
   const pool = charsets(options).join('').length;
   const genBits = pool ? options.length * Math.log2(pool) : 0;
@@ -130,6 +131,7 @@ export function PasswordTool() {
           copyText={empty ? 'Testeur de mot de passe Kalkulo' : `Force : ${LEVELS[level]!.label}\nEntropie estimée : ${formatNumber(bits)} bits\nTemps théorique de craquage : ${time}`}
           shareText={empty ? 'Votre mot de passe résisterait-il à une attaque ? Testez-en un du même genre :' : `Le mot de passe que j'ai testé tiendrait ${time} face à une attaque. Et le vôtre ?`}
           sharePath={sharePath}
+          linkLabel="Copier le lien de l'outil"
         >
           {!empty && tested.weaknesses.length > 0 && (
             <div>

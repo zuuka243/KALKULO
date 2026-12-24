@@ -4,25 +4,31 @@ import { useMemo, useState } from 'react';
 import { FieldGrid, NumberField, Segmented, useNumber } from '../ui/fields';
 import { ToolFrame } from '../ui/ToolFrame';
 import { ResultPanel } from '../ui/ResultPanel';
-import { SplitGauge } from '../ui/gauges';
-import { useHashOption } from '../ui/useHashOption';
+import { choiceParam, numberParam, useUrlState } from '../ui/useUrlState';
 import { computeLoan } from '@/lib/calc/loan';
 import { CURRENCY_LABEL, formatMoney, formatNumber, formatPercent, type Currency } from '@/lib/format';
 
 type Market = 'FR' | 'CH' | 'QC';
 
 const PATH = '/finance/pret-immobilier';
-const HASHES: Record<Market, string> = { FR: 'france', CH: 'suisse', QC: 'quebec' };
 const CURRENCIES: Record<Market, Currency> = { FR: 'EUR', CH: 'CHF', QC: 'CAD' };
 const PREVIEW_ROWS = 5;
 
 export function LoanCalculator() {
-  const [market, setMarket] = useHashOption<Market>(HASHES, 'FR');
+  const [market, setMarket] = useState<Market>('FR');
   const amount = useNumber('250 000');
   const rate = useNumber('3,5', 30);
   const years = useNumber('20', 40);
   const insurance = useNumber('0,34', 5);
   const [showAll, setShowAll] = useState(false);
+
+  const sharePath = useUrlState(PATH, {
+    region: choiceParam(market, setMarket, { FR: 'FR', CH: 'CH', QC: 'QC' }),
+    montant: numberParam(amount),
+    taux: numberParam(rate),
+    duree: numberParam(years),
+    assurance: numberParam(insurance),
+  });
 
   const currency = CURRENCIES[market];
   const money = (n: number, decimals = 2) => formatMoney(n, currency, decimals);
@@ -78,15 +84,11 @@ export function LoanCalculator() {
         title="Mensualité, assurance comprise"
         value={money(loan.totalMonthly)}
         note={`${money(amount.value, 0)} sur ${term} à ${rateLabel}`}
-        gauge={
-          <SplitGauge
-            parts={[
-              { label: 'Capital', value: amount.value, display: money(amount.value, 0), tone: 'green' },
-              { label: 'Intérêts', value: loan.totalInterest, display: money(loan.totalInterest, 0), tone: 'blue' },
-              { label: 'Assurance', value: loan.totalInsurance, display: money(loan.totalInsurance, 0), tone: 'amber' },
-            ]}
-          />
-        }
+        split={[
+        { label: 'Capital', value: amount.value, display: money(amount.value, 0), tone: 'green' },
+        { label: 'Intérêts', value: loan.totalInterest, display: money(loan.totalInterest, 0), tone: 'blue' },
+        { label: 'Assurance', value: loan.totalInsurance, display: money(loan.totalInsurance, 0), tone: 'amber' },
+      ]}
         stats={[
           { label: 'Hors assurance', value: money(loan.payment) },
           { label: 'Assurance par mois', value: money(loan.monthlyInsurance) },
@@ -95,7 +97,7 @@ export function LoanCalculator() {
         ]}
         copyText={`Prêt de ${money(amount.value, 0)} sur ${term} à ${rateLabel}\nMensualité : ${money(loan.totalMonthly)} (assurance comprise)\nIntérêts : ${money(loan.totalInterest)}\nCoût total : ${money(loan.totalCost)}`}
         shareText={`Emprunter ${money(amount.value, 0)} sur ${term} à ${rateLabel} coûte ${money(loan.totalCost, 0)} en intérêts et assurance. Et votre projet ?`}
-        sharePath={`${PATH}#${HASHES[market]}`}
+        sharePath={sharePath}
       >
         <div className="mb-6">
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Tableau d'amortissement">

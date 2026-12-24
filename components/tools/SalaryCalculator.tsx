@@ -4,19 +4,19 @@ import { useState } from 'react';
 import { CheckField, FieldGrid, NumberField, RangeField, Segmented, SelectField, useNumber, type NumberState } from '../ui/fields';
 import { ToolFrame } from '../ui/ToolFrame';
 import { Breakdown, ResultPanel } from '../ui/ResultPanel';
-import { SplitGauge } from '../ui/gauges';
-import { useHashOption } from '../ui/useHashOption';
+import { choiceParam, flagParam, numberParam, useUrlState, when } from '../ui/useUrlState';
 import {
   FR_MAX_WITHHOLDING, QC, computeFrance, computeQuebec, computeSwiss,
   type ChAge, type FrStatus, type Line,
 } from '@/lib/calc/salary';
 import { CURRENCY_LABEL, formatMoney, formatNumber, formatPercent, type Currency } from '@/lib/format';
+import { parseUrlNumber } from '@/lib/share-url';
 
 type Country = 'FR' | 'CH' | 'QC';
 type Period = 'month' | 'year';
 
 const PATH = '/finance/salaire-brut-net';
-const HASHES: Record<Country, string> = { FR: 'france', CH: 'suisse', QC: 'quebec' };
+const PERIOD_CODES: Record<Period, string> = { month: 'mois', year: 'an' };
 const CURRENCIES: Record<Country, Currency> = { FR: 'EUR', CH: 'CHF', QC: 'CAD' };
 
 const PERIODS: { value: Period; label: string }[] = [
@@ -47,7 +47,7 @@ const lineRow = (currency: Currency) => (l: Line) => ({
 });
 
 export function SalaryCalculator() {
-  const [country, setCountry] = useHashOption<Country>(HASHES, 'FR');
+  const [country, setCountry] = useState<Country>('FR');
   const currency = CURRENCIES[country];
   const unit = CURRENCY_LABEL[currency];
 
@@ -63,6 +63,31 @@ export function SalaryCalculator() {
   const [extended, setExtended] = useState(false);
 
   const qcGross = useNumber('65 000');
+
+  // Un même lien décrit un seul pays : `salaire` et `periode` vont au champ de la région indiquée.
+  const swiss = country === 'CH';
+  const sharePath = useUrlState(PATH, {
+    region: choiceParam(country, setCountry, { FR: 'FR', CH: 'CH', QC: 'QC' }),
+    salaire: {
+      value: numberParam(country === 'FR' ? frGross : swiss ? chGross : qcGross).value,
+      set: (raw, read) => {
+        const region = read('region')?.toUpperCase();
+        numberParam(region === 'CH' ? chGross : region === 'QC' ? qcGross : frGross).set(raw, read);
+      },
+    },
+    periode: {
+      value: country === 'QC' ? '' : PERIOD_CODES[swiss ? chPeriod : frPeriod],
+      set: (raw, read) => choiceParam('month', read('region')?.toUpperCase() === 'CH' ? setChPeriod : setFrPeriod, PERIOD_CODES).set(raw, read),
+    },
+    statut: when(country === 'FR', choiceParam(status, setStatus, { 'non-cadre': 'non-cadre', cadre: 'cadre', public: 'public' })),
+    impot: when(country === 'FR' && withholding > 0, {
+      value: String(withholding),
+      set: (raw) => setWithholding(Math.min(parseUrlNumber(raw) ?? 0, FR_MAX_WITHHOLDING * 100)),
+    }),
+    versements: when(swiss, choiceParam(months, setMonths, { '12': '12', '13': '13' })),
+    age: when(swiss, choiceParam(age, setAge, { under25: '18-24', '25-34': '25-34', '35-44': '35-44', '45-54': '45-54', '55-65': '55-65' })),
+    lpp_etendue: when(swiss, flagParam(extended, setExtended)),
+  });
 
   // Changer de période convertit le montant : 3 000 par mois devient 36 000 par an.
   const switchPeriod = (state: NumberState, from: Period, to: Period, pays: number) => {
@@ -129,7 +154,7 @@ export function SalaryCalculator() {
     </>
   );
 
-  const common = { sharePath: `${PATH}#${HASHES[country]}` };
+  const common = { sharePath };
   const money = (n: number, decimals = 2) => formatMoney(n, currency, decimals);
   let result: React.ReactNode;
 
@@ -144,15 +169,11 @@ export function SalaryCalculator() {
         title={taxed ? 'Salaire net mensuel après impôt' : 'Salaire net mensuel avant impôt'}
         value={money(r.netAfterTax / 12)}
         note={`Pour ${monthlyGross} brut par mois`}
-        gauge={
-          <SplitGauge
-            parts={[
-              { label: taxed ? 'Net après impôt' : 'Net', value: r.netAfterTax, display: money(r.netAfterTax / 12), tone: 'green' },
-              { label: 'Cotisations', value: r.contributions, display: money(r.contributions / 12), tone: 'blue' },
-              ...(taxed ? [{ label: 'Impôt', value: r.incomeTax, display: money(r.incomeTax / 12), tone: 'amber' as const }] : []),
-            ]}
-          />
-        }
+        split={[
+        { label: taxed ? 'Net après impôt' : 'Net', value: r.netAfterTax, display: money(r.netAfterTax / 12), tone: 'green' },
+        { label: 'Cotisations', value: r.contributions, display: money(r.contributions / 12), tone: 'blue' },
+        ...(taxed ? [{ label: 'Impôt', value: r.incomeTax, display: money(r.incomeTax / 12), tone: 'amber' as const }] : []),
+      ]}
         stats={[
           taxed ? { label: 'Net avant impôt', value: money(r.netBeforeTax / 12) } : { label: 'Brut par an', value: money(annual) },
           { label: taxed ? 'Net après impôt, par an' : 'Net par an', value: money(r.netAfterTax) },
@@ -182,14 +203,10 @@ export function SalaryCalculator() {
         title="Salaire net mensuel"
         value={money(r.net / pays)}
         note={`Versé ${pays} fois par an, avant impôt sur le revenu`}
-        gauge={
-          <SplitGauge
-            parts={[
-              { label: 'Net par an', value: r.net, display: money(r.net), tone: 'green' },
-              { label: 'Cotisations par an', value: r.contributions, display: money(r.contributions), tone: 'blue' },
-            ]}
-          />
-        }
+        split={[
+        { label: 'Net par an', value: r.net, display: money(r.net), tone: 'green' },
+        { label: 'Cotisations par an', value: r.contributions, display: money(r.contributions), tone: 'blue' },
+      ]}
         stats={[
           { label: 'Brut par an', value: money(annual) },
           { label: 'Part des cotisations', value: share(r.contributions, annual) },
@@ -219,15 +236,11 @@ export function SalaryCalculator() {
         title="Salaire net aux 2 semaines"
         value={money(r.netBiweekly)}
         note={`${QC.payPeriods} paies par an, après impôts et cotisations`}
-        gauge={
-          <SplitGauge
-            parts={[
-              { label: 'Net par an', value: r.netAnnual, display: money(r.netAnnual), tone: 'green' },
-              { label: 'Cotisations par an', value: r.totalDeductions - taxes, display: money(r.totalDeductions - taxes), tone: 'blue' },
-              { label: 'Impôts par an', value: taxes, display: money(taxes), tone: 'amber' },
-            ]}
-          />
-        }
+        split={[
+        { label: 'Net par an', value: r.netAnnual, display: money(r.netAnnual), tone: 'green' },
+        { label: 'Cotisations par an', value: r.totalDeductions - taxes, display: money(r.totalDeductions - taxes), tone: 'blue' },
+        { label: 'Impôts par an', value: taxes, display: money(taxes), tone: 'amber' },
+      ]}
         stats={[
           { label: 'Brut par an', value: money(r.gross) },
           { label: 'Part des retenues', value: share(r.totalDeductions, r.gross) },

@@ -18,7 +18,7 @@ export function pageMetadata(o: { title: string; description: string; path: stri
     title: o.title,
     description: o.description,
     alternates: { canonical: o.path },
-    openGraph: { type: 'website', siteName: SITE.name, title: o.title, description: o.description, url: o.path, locale: 'fr_FR', images: [image] },
+    openGraph: { type: 'website', siteName: SITE.name, title: o.title, description: o.description, url: o.path, locale: 'fr_FR', alternateLocale: ['fr_CH', 'fr_CA', 'fr_BE'], images: [image] },
     twitter: { card: 'summary_large_image', title: o.title, description: o.description, images: [image.url] },
   };
 }

@@ -12,7 +12,7 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-4 max-w-sm text-sm leading-6">
-              Des calculateurs gratuits et sans inscription. Vos données restent dans votre navigateur.
+              Des calculateurs gratuits et sans inscription. Les calculs se font dans votre navigateur.
             </p>
           </div>
           <nav aria-label="Outils">

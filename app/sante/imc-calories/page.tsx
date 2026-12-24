@@ -37,7 +37,7 @@ const faqs: Faq[] = [
   {
     question: 'Mes données de santé sont-elles enregistrées ?',
     answer:
-      "Non. Le calcul s'exécute dans votre navigateur. Votre taille, votre poids et votre âge ne nous sont pas transmis et disparaissent quand vous fermez la page.",
+      "Non. Le calcul s'exécute dans votre navigateur. Votre taille, votre poids et votre âge ne nous sont pas transmis. Ils figurent seulement à la fin de l'adresse de la page, après le signe #, une partie que le navigateur n'envoie pas au site. Ne partagez ce lien qu'avec une personne de confiance.",
   },
 ];
 

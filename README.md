@@ -32,13 +32,15 @@ app/
   dates/                     difference-dates
   texte/                     compteur-mots, mot-de-passe
   lifestyle/                 cout-en-heures-de-vie
-  a-propos/  mentions-legales/  confidentialite/
+  a-propos/  contact/  mentions-legales/  politique-de-confidentialite/  conditions-utilisation/
   og/[slug]/route.tsx        Images de partage 1200 × 630
   sitemap.ts  robots.ts  not-found.tsx  icon.svg
 components/
-  AdBanner.tsx               Emplacements AdSense à hauteur réservée
-  AffiliateBox.tsx           Encart « Aller plus loin »
-  ToolLayout.tsx               Gabarit commun à toutes les pages outil
+  AdSlot.tsx                 Emplacements AdSense à hauteur réservée
+  AffiliateRecommendation.tsx  Offre partenaire par catégorie, ou renvoi vers un outil
+  RelatedCalculators.tsx     Maillage interne en bas de chaque outil
+  ShareResultBar.tsx         Lien de simulation, WhatsApp, image PNG, réseaux
+  ToolLayout.tsx             Gabarit commun à toutes les pages outil
   CommandSearch.tsx          Recherche de l'accueil (Ctrl+K / Cmd+K)
   Header, Footer, Breadcrumb, ToolCard, ToolIcon, Logo, JsonLd
   tools/                     Interface de chaque calculateur
@@ -47,8 +49,10 @@ components/
 lib/
   calc/                      Calculs purs, un fichier par outil
   tools.ts                   Registre des outils et catégories
+  ads.ts                     Réglages AdSense, lus dans l'environnement
+  share-url.ts  share-image.ts  Simulations dans l'adresse, image PNG
   site.ts  seo.ts  format.ts
-tests/                       calc.test.ts, tools.test.ts
+tests/                       calc.test.ts, tools.test.ts, share-url.test.ts
 ```
 
 ## Mettre à jour un barème
@@ -56,6 +60,12 @@ tests/                       calc.test.ts, tools.test.ts
 Les taux de salaire sont dans `lib/calc/salary.ts`, les taxes dans `lib/calc/vat.ts`.
 La plupart des textes et des tableaux lisent ces constantes. Les taux de TVA cités dans la FAQ
 et les titres de `app/finance/calculateur-tva/page.tsx` et `lib/tools.ts` sont à relire à la main.
+
+## Simulations partageables
+
+`useUrlState` (`components/ui/useUrlState.ts`) relie les champs d'un outil à son adresse, par exemple
+`/lifestyle/cout-en-heures-de-vie?prix=1200&salaire=2500&region=FR`. L'IMC et l'âge passent `confidential` :
+leurs valeurs suivent « # » et ne sont pas envoyées au serveur. Ne jamais y mettre un texte ou un mot de passe.
 
 ## Publier un nouvel outil
 
@@ -69,6 +79,13 @@ L'accueil, la navigation, le sitemap et le maillage interne suivent automatiquem
 ## Activer AdSense et l'affiliation
 
 Copier `.env.example` en `.env.local`, renseigner les identifiants, puis reconstruire le site.
+
+| Réglage | Effet |
+| --- | --- |
+| `NEXT_PUBLIC_ADSENSE_CLIENT_ID` seul | Balise de validation AdSense, sans script ni annonce |
+| et `NEXT_PUBLIC_ENABLE_ADS="true"` | Script AdSense chargé, emplacements avec identifiant affichés |
+
+Avec `npm run dev`, les emplacements inactifs apparaissent en pointillés ; en production, ils disparaissent.
 
 Avant d'activer AdSense :
 

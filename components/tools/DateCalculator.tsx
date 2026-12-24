@@ -4,22 +4,22 @@ import { useEffect, useState } from 'react';
 import { CheckField, DateField, FieldGrid, Segmented } from '../ui/fields';
 import { ToolFrame } from '../ui/ToolFrame';
 import { Breakdown, ResultPanel } from '../ui/ResultPanel';
-import { Meter, SplitGauge } from '../ui/gauges';
-import { useHashOption } from '../ui/useHashOption';
+import { Meter } from '../ui/gauges';
+import { choiceParam, dateParam, flagParam, useUrlState, when } from '../ui/useUrlState';
 import { calendarSpan, dateDiff, daysBetween, daysToBirthday, formatSpan, parseDate, toIsoLocal } from '@/lib/calc/dates';
 import { formatNumber } from '@/lib/format';
 
 type Mode = 'diff' | 'age';
 
 const PATH = '/dates/difference-dates';
-const HASHES: Record<Mode, string> = { diff: 'duree', age: 'age' };
+const MODES: Record<Mode, string> = { diff: 'duree', age: 'age' };
 const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
 const days = (n: number) => `${formatNumber(n)} jour${n > 1 ? 's' : ''}`;
 const long = (d: Date) => `${d.getUTCDate() === 1 ? '1er' : d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 
 export function DateCalculator() {
-  const [mode, setMode] = useHashOption<Mode>(HASHES, 'diff');
+  const [mode, setMode] = useState<Mode>('diff');
   const [start, setStart] = useState('2026-01-01');
   const [end, setEnd] = useState('2026-12-31');
   const [inclusive, setInclusive] = useState(false);
@@ -30,7 +30,17 @@ export function DateCalculator() {
   // La page est générée à l'avance : la date du jour n'est connue que dans le navigateur.
   useEffect(() => setAt((v) => v || toIsoLocal(new Date())), []);
 
-  const sharePath = `${PATH}#${HASHES[mode]}`;
+  // Une date de naissance reste après « # » : elle n'est pas envoyée au serveur.
+  const isAge = mode === 'age';
+  const sharePath = useUrlState(PATH, {
+    calcul: choiceParam(mode, setMode, MODES),
+    debut: when(!isAge, dateParam(start, setStart)),
+    fin: when(!isAge, dateParam(end, setEnd)),
+    ouvres: when(!isAge, flagParam(workOnly, setWorkOnly)),
+    inclus: when(!isAge, flagParam(inclusive, setInclusive)),
+    naissance: when(isAge, dateParam(birth, setBirth)),
+    au: when(isAge, dateParam(at, setAt)),
+  }, isAge);
   let result: React.ReactNode;
 
   if (mode === 'diff') {
@@ -44,16 +54,10 @@ export function DateCalculator() {
         title={workOnly ? 'Jours ouvrés' : 'Nombre de jours'}
         value={main}
         note={r ? `${period}${inclusive ? ' inclus' : ''}` : 'Choisissez deux dates valides.'}
-        gauge={
-          r && (
-            <SplitGauge
-              parts={[
-                { label: 'Du lundi au vendredi', value: r.workdays, display: days(r.workdays), tone: 'green' },
-                { label: 'Samedis et dimanches', value: r.days - r.workdays, display: days(r.days - r.workdays), tone: 'blue' },
-              ]}
-            />
-          )
-        }
+        split={r ? [
+          { label: 'Du lundi au vendredi', value: r.workdays, display: days(r.workdays), tone: 'green' },
+          { label: 'Samedis et dimanches', value: r.days - r.workdays, display: days(r.days - r.workdays), tone: 'blue' },
+        ] : undefined}
         copyText={r ? `${period}${inclusive ? ' inclus' : ''}\n${days(r.days)}, dont ${days(r.workdays)} du lundi au vendredi\nSoit ${formatSpan(r.span)}` : ''}
         shareText={r ? `${period}, il y a ${main}${workOnly ? ' ouvrés' : ''}. Et votre prochaine échéance ?` : 'Calculez le nombre de jours entre deux dates :'}
         sharePath={sharePath}
@@ -88,8 +92,10 @@ export function DateCalculator() {
         note={ok ? `Au ${long(t)}` : 'La date de naissance doit précéder la date du calcul.'}
         gauge={ok && <Meter label="Prochain anniversaire" display={next === 0 ? "Aujourd'hui" : `Dans ${days(next)}`} ratio={next === 0 ? 1 : 1 - next / 366} />}
         copyText={span ? `Âge : ${formatSpan(span)}\nSoit ${days(lived)}` : ''}
-        shareText={ok ? `J'ai vécu ${days(lived)}. Et vous, combien ?` : 'Calculez votre âge exact :'}
+        shareText={ok ? `J'ai vécu ${days(lived)} selon KALKULO. Et toi, combien ?` : 'Calculez votre âge exact :'}
         sharePath={sharePath}
+        messagePath={`${PATH}?calcul=age`}
+        imageRows={[{ label: 'Jours vécus', value: formatNumber(lived) }, { label: 'Prochain anniversaire', value: next === 0 ? "Aujourd'hui" : `Dans ${days(next)}` }]}
       >
         {span && (
           <Breakdown

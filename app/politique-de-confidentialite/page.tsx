@@ -5,7 +5,7 @@ import { COMPANY, SITE } from '@/lib/site';
 export const metadata = legalMetadata(
   'Politique de confidentialité',
   'Données, cookies et publicité Google AdSense sur Kalkulo : vos droits selon le RGPD, la Loi 25 au Québec et la nLPD en Suisse.',
-  '/confidentialite',
+  '/politique-de-confidentialite',
 );
 
 function Ext({ href, children }: { href: string; children: React.ReactNode }) {
@@ -18,14 +18,14 @@ export default function Page() {
     <LegalPage
       title="Politique de confidentialité"
       name="Confidentialité"
-      path="/confidentialite"
-      intro="Ce que vous saisissez dans nos outils reste sur votre appareil. Cette page explique quelles autres données peuvent être traitées, par qui, et comment exercer vos droits."
+      path="/politique-de-confidentialite"
+      intro="Les calculs se font sur votre appareil, sans compte ni base de données. Cette page explique quelles autres données peuvent être traitées, par qui, et comment exercer vos droits."
       dated
     >
       <h2>En bref</h2>
       <ul>
-        <li>Les calculs se font dans votre navigateur. Vos saisies ne nous sont pas transmises.</li>
-        <li>Le site ne propose ni compte, ni formulaire, ni lettre d&apos;information.</li>
+        <li>Les calculs se font dans votre navigateur. Nous n&apos;enregistrons ni vos saisies ni vos résultats.</li>
+        <li>Le site ne propose ni compte, ni formulaire d&apos;envoi, ni lettre d&apos;information.</li>
         <li>Les seuls cookies non essentiels sont liés à la publicité Google, et dépendent de vos choix.</li>
       </ul>
 
@@ -40,10 +40,27 @@ export default function Page() {
 
       <h2>Les données que vous saisissez</h2>
       <p>
-        Salaire, montants, poids, dates de naissance, textes, mots de passe : ces informations sont traitées uniquement par votre
-        navigateur. Elles ne sont ni envoyées à nos serveurs, ni enregistrées, et disparaissent quand vous fermez la page. Si vous
-        utilisez le bouton de partage, le message affiché est transmis au service que vous choisissez, par exemple WhatsApp, X ou
-        LinkedIn.
+        Les calculs et les images de résultat sont réalisés par votre navigateur. Nous ne tenons aucune base de données et
+        n&apos;enregistrons pas vos simulations.
+      </p>
+      <h3>Les simulations dans l&apos;adresse de la page</h3>
+      <p>Pour que vous puissiez enregistrer ou partager un calcul, l&apos;outil inscrit vos valeurs dans l&apos;adresse de la page :</p>
+      <ul>
+        <li>
+          <strong>Outils financiers, pourcentages, durées et coût en heures de vie :</strong> les valeurs suivent le signe « ? ». Si vous
+          rechargez la page ou ouvrez un lien de simulation, cette adresse parvient à notre hébergeur, comme pour tout site, et peut
+          figurer dans ses journaux techniques. Si la publicité est active, Google peut aussi recevoir l&apos;adresse de la page.
+        </li>
+        <li>
+          <strong>IMC, calories et âge :</strong> les valeurs suivent le signe « # ». Le navigateur n&apos;envoie pas cette partie à notre
+          hébergeur, et nos messages de partage ne la contiennent pas. Seul le bouton « Copier le lien de ma simulation » l&apos;inclut.
+        </li>
+        <li><strong>Textes et mots de passe :</strong> ils ne figurent jamais dans l&apos;adresse.</li>
+      </ul>
+      <p>
+        L&apos;adresse reste dans l&apos;historique de votre navigateur. Toute personne à qui vous donnez un lien de simulation peut lire les
+        valeurs qu&apos;il contient. Si vous utilisez un bouton de partage, le message affiché et son lien sont transmis au service
+        que vous choisissez, par exemple WhatsApp, X ou LinkedIn.
       </p>
 
       <h2>Les données techniques</h2>
@@ -89,7 +106,7 @@ export default function Page() {
 
       <h2>Liens partenaires</h2>
       <p>
-        Certains liens sont rémunérés et signalés par la mention « Lien partenaire ». Si vous cliquez, le site partenaire peut
+        Certains liens sont rémunérés et signalés par la mention « Publicité · Lien partenaire rémunéré ». Si vous cliquez, le site partenaire peut
         déposer ses propres cookies pour identifier l&apos;origine de la visite. Sa politique de confidentialité s&apos;applique alors.
       </p>
 
@@ -123,8 +140,8 @@ export default function Page() {
         <Ext href="https://www.edoeb.admin.ch">Préposé fédéral à la protection des données et à la transparence</Ext>.
       </p>
       <p>
-        Pour exercer vos droits, écrivez à {email}. Nous répondons dans un délai de 30 jours. Comme nous ne recevons pas vos saisies,
-        nous ne pouvons pas vous en fournir une copie.
+        Pour exercer vos droits, écrivez à {email}. Nous répondons dans un délai de 30 jours. Comme nous n&apos;enregistrons pas vos
+        simulations, nous ne pouvons pas vous en fournir une copie.
       </p>
 
       <h2>Mineurs</h2>
