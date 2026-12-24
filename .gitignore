@@ -1,0 +1,33 @@
+# Dépendances
+node_modules/
+
+# Compilation
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Variables d'environnement
+.env
+.env.local
+.env.*
+
+# Clés et identifiants
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+secrets.*
+.npmrc
+
+# Réglages locaux de Claude Code
+.claude/settings.local.json
+
+# Système et journaux
+.DS_Store
+Thumbs.db
+*.log

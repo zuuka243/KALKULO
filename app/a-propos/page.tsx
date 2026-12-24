@@ -1,0 +1,68 @@
+import Link from 'next/link';
+import { Info, LegalPage, legalMetadata } from '@/components/LegalPage';
+import { COMPANY, SITE } from '@/lib/site';
+import { LIVE_TOOLS, toolPath } from '@/lib/tools';
+
+export const metadata = legalMetadata(
+  'À propos de Kalkulo',
+  'Kalkulo, des calculateurs gratuits et sans inscription édités par Zuuka Investment Group SASU. Notre méthode, nos sources et notre modèle.',
+  '/a-propos',
+);
+
+export default function Page() {
+  return (
+    <LegalPage
+      title="À propos de Kalkulo"
+      name="À propos"
+      path="/a-propos"
+      intro="Kalkulo réunit des calculateurs gratuits, clairs et sans inscription, pour la France, la Suisse, le Québec et la Belgique."
+    >
+      <h2>Qui édite Kalkulo ?</h2>
+      <p>
+        Kalkulo est une initiative numérique développée et éditée par <strong>{SITE.publisher}</strong>. Notre objectif : donner une
+        réponse chiffrée fiable en quelques secondes, puis expliquer comment elle est obtenue.
+      </p>
+
+      <h2>Nos engagements</h2>
+      <h3>Un accès gratuit</h3>
+      <p>Tous les outils sont gratuits et complets. Il n&apos;y a ni compte à créer ni adresse e-mail à donner.</p>
+      <h3>Des calculs vérifiés</h3>
+      <p>
+        Les formules sont affichées sous chaque outil. Les calculs font l&apos;objet de tests automatiques, comparés à des
+        résultats connus ou recalculés séparément. Les barèmes fiscaux et sociaux sont ceux de l&apos;année indiquée et viennent des
+        administrations concernées.
+      </p>
+      <h3>Le respect de votre vie privée</h3>
+      <p>
+        Les calculs s&apos;exécutent entièrement dans votre navigateur. Votre salaire, votre poids, vos textes ou vos mots de passe
+        ne sont ni envoyés à nos serveurs ni enregistrés. Les détails figurent dans notre{' '}
+        <Link href="/confidentialite">politique de confidentialité</Link>.
+      </p>
+
+      <h2>Comment le site est financé</h2>
+      <p>
+        Kalkulo peut afficher des publicités et des liens partenaires. Ces espaces sont signalés comme tels. Ils n&apos;influencent
+        ni les formules ni les résultats, et vous ne payez rien de plus en passant par un lien partenaire.
+      </p>
+
+      <h2>Les limites de nos outils</h2>
+      <p>
+        Nos résultats sont des estimations, fournies à titre indicatif. Ils ne remplacent pas l&apos;avis d&apos;un comptable, d&apos;un
+        conseiller financier, d&apos;un juriste ou d&apos;un professionnel de santé. Les hypothèses de chaque calcul sont précisées sur
+        sa page.
+      </p>
+
+      <h2>Nos outils</h2>
+      <ul>
+        {LIVE_TOOLS.map((t) => (
+          <li key={t.slug}><Link href={toolPath(t)}>{t.name}</Link></li>
+        ))}
+      </ul>
+
+      <h2>Nous écrire</h2>
+      <p>
+        Une erreur, un barème à actualiser, une idée d&apos;outil ? Écrivez-nous : <Info value={COMPANY.email} label="email de contact" />.
+      </p>
+    </LegalPage>
+  );
+}

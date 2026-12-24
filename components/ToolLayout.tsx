@@ -1,0 +1,99 @@
+import { faqLd, toolLd, type Faq } from '@/lib/seo';
+import { getCategory, similarTools, toolPath, type Tool } from '@/lib/tools';
+import { AdBanner } from './AdBanner';
+import { AffiliateBox, type OfferId } from './AffiliateBox';
+import { Breadcrumb } from './Breadcrumb';
+import { JsonLd } from './JsonLd';
+import { ToolCard } from './ToolCard';
+
+/**
+ * Gabarit unique des pages outil : titre, publicité, grille 60/40 (saisie et
+ * carte de résultat, voir ToolFrame), puis guide, FAQ et outils similaires.
+ */
+export function ToolLayout({ tool, calculator, offer, howItWorks, examples, faqs }: {
+  tool: Tool;
+  calculator: React.ReactNode;
+  offer?: OfferId;
+  howItWorks: React.ReactNode;
+  examples: React.ReactNode;
+  faqs: Faq[];
+}) {
+  const category = getCategory(tool.category);
+  return (
+    <>
+      <div className="mx-auto max-w-6xl px-4 pt-6">
+        <Breadcrumb
+          crumbs={[
+            { name: 'Accueil', path: '/' },
+            { name: category.name, path: `/${category.slug}` },
+            { name: tool.name, path: toolPath(tool) },
+          ]}
+        />
+        <header className="mt-5 max-w-3xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">{tool.h1}</h1>
+          <p className="mt-3 text-lg text-slate-600">Gratuit, instantané et sans inscription</p>
+        </header>
+        <AdBanner placement="top" className="mt-6" />
+        {calculator}
+        {offer && <AffiliateBox offer={offer} />}
+
+        <article className="prose-k mx-auto mt-16 max-w-3xl">
+          <h2>Comment fonctionne ce calcul ?</h2>
+          {howItWorks}
+          <h2>Exemples concrets et tableau de référence</h2>
+          {examples}
+          <h2>Foire Aux Questions (FAQ)</h2>
+          <div className="divide-y divide-line rounded-2xl border border-line bg-white px-5 shadow-card">
+            {faqs.map((f) => (
+              <details key={f.question} className="group">
+                <summary className="py-4 font-semibold transition-colors duration-150 hover:text-trust">{f.question}</summary>
+                <p className="!mt-0 !mb-5">{f.answer}</p>
+              </details>
+            ))}
+          </div>
+        </article>
+      </div>
+
+      <section className="mx-auto mt-16 max-w-6xl px-4">
+        <h2 className="text-2xl font-bold tracking-tight">Outils similaires</h2>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {similarTools(tool).map((t) => (
+            <li key={t.slug}><ToolCard tool={t} /></li>
+          ))}
+        </ul>
+      </section>
+      <JsonLd data={toolLd(tool)} />
+      <JsonLd data={faqLd(faqs)} />
+    </>
+  );
+}
+
+export function RefTable({ caption, head, rows }: { caption: string; head: string[]; rows: string[][] }) {
+  return (
+    <div className="my-6 overflow-x-auto rounded-2xl border border-line bg-white shadow-card" tabIndex={0} role="region" aria-label={caption}>
+      <table className="w-full text-sm">
+        <caption className="px-4 py-3 text-left font-semibold">{caption}</caption>
+        <thead>
+          <tr className="border-y border-line text-slate-600">
+            {head.map((h, i) => (
+              <th key={h} scope="col" className={`px-4 py-2.5 font-medium ${i ? 'text-right' : 'text-left'}`}>{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.join('|')} className="border-t border-line first:border-t-0">
+              {r.map((cell, i) =>
+                i ? (
+                  <td key={i} className="px-4 py-2.5 text-right whitespace-nowrap">{cell}</td>
+                ) : (
+                  <th key={i} scope="row" className="px-4 py-2.5 text-left font-medium">{cell}</th>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
