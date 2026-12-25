@@ -30,8 +30,22 @@ jobs:
       - name: Installer les dépendances
         run: npm ci
 
+      # Valeurs publiques, intégrées dans les pages à la compilation (jamais de secret ici).
       - name: Générer le site statique
         run: npm run build
+        env:
+          # À remplacer par l'adresse définitive dès que le nom de domaine est relié.
+          NEXT_PUBLIC_SITE_URL: https://vital-powderblue-echidna-87.hostingersite.com
+          NEXT_PUBLIC_ENABLE_ADS: "false"
+          NEXT_PUBLIC_ADSENSE_CLIENT_ID: ""
+          NEXT_PUBLIC_ADSENSE_SLOT_TOP: ""
+          NEXT_PUBLIC_ADSENSE_SLOT_RESULT: ""
+          NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR: ""
+          NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE: ""
+          NEXT_PUBLIC_AFFILIATE_CREDIT_URL: ""
+          NEXT_PUBLIC_AFFILIATE_SAVINGS_URL: ""
+          NEXT_PUBLIC_AFFILIATE_INVOICING_URL: ""
+          NEXT_PUBLIC_AFFILIATE_HEALTH_URL: ""
 
       - name: Vérifier la présence de .htaccess
         run: |
