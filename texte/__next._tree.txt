@@ -2,4 +2,4 @@
 :HL["/_next/static/media/inter_latin_wght_normal-s.p.420__ss3dhcn3.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"categorie","t":"d","k":"texte","s":["a-propos","calcul","conditions-utilisation","contact","dates","finance","lifestyle","mentions-legales","og","politique-de-confidentialite","sante","texte"]},"h":131136,"c":"$Q2"}]]
-0:{"b":"fX5AXD1CTJzWyOSk4z_GN","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"P8NqtTzRspo0Avo-4HUEj","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
