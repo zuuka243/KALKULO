@@ -46,7 +46,7 @@ export default function Page() {
         les liens de simulation, décrits ci-dessous.
       </p>
       <h3>Les simulations dans l&apos;adresse de la page</h3>
-      <p>Pour que vous puissiez enregistrer ou partager un calcul, l&apos;outil inscrit vos valeurs dans l&apos;adresse de la page :</p>
+      <p>Pour que vous puissiez enregistrer ou partager un calcul, la plupart des outils inscrivent vos valeurs dans l&apos;adresse de la page :</p>
       <ul>
         <li>
           <strong>Outils financiers, pourcentages, durées et coût en heures de vie :</strong> les valeurs suivent le signe « ? ». Si vous
@@ -54,9 +54,14 @@ export default function Page() {
           figurer dans ses journaux techniques. Si la publicité est active, Google peut aussi recevoir l&apos;adresse de la page.
         </li>
         <li>
-          <strong>IMC, calories et âge :</strong> les valeurs suivent le signe « # ». Le navigateur n&apos;envoie pas cette partie à notre
+          <strong>IMC et calories :</strong> les valeurs suivent le signe « # ». Le navigateur n&apos;envoie pas cette partie à notre
           hébergeur, et nos messages de partage ne la contiennent pas. Seul le bouton « Copier le lien de ma simulation » l&apos;inclut. La page IMC et
           calories n&apos;affiche aucune annonce Google et ne charge pas son script.
+        </li>
+        <li>
+          <strong>Âge :</strong> votre date de naissance n&apos;est pas inscrite dans l&apos;adresse pendant le calcul. Elle figure
+          seulement dans le lien que vous copiez avec « Copier le lien de ma simulation ». À l&apos;ouverture de ce lien, le site la lit,
+          puis l&apos;efface de l&apos;adresse.
         </li>
         <li><strong>Textes et mots de passe :</strong> ils ne figurent jamais dans l&apos;adresse.</li>
       </ul>

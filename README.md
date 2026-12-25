@@ -75,8 +75,9 @@ et les titres de `app/finance/calculateur-tva/page.tsx` et `lib/tools.ts` sont �
 ## Simulations partageables
 
 `useUrlState` (`components/ui/useUrlState.ts`) relie les champs d'un outil à son adresse, par exemple
-`/lifestyle/cout-en-heures-de-vie?prix=1200&salaire=2500&region=FR`. L'IMC et l'âge passent `confidential` :
-leurs valeurs suivent « # » et ne sont pas envoyées au serveur. Ne jamais y mettre un texte ou un mot de passe.
+`/lifestyle/cout-en-heures-de-vie?prix=1200&salaire=2500&region=FR`. L'IMC passe `confidential` :
+ses valeurs suivent « # » et ne sont pas envoyées au serveur. La date de naissance passe par `linkOnly` : elle ne figure
+que dans le lien copié, et l'outil l'efface de l'adresse à l'ouverture, avant le chargement d'AdSense. Ne jamais y mettre un texte ou un mot de passe.
 
 ## Publier un nouvel outil
 

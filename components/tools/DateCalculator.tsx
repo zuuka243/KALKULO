@@ -5,7 +5,7 @@ import { CheckField, DateField, FieldGrid, Segmented } from '../ui/fields';
 import { ToolFrame } from '../ui/ToolFrame';
 import { Breakdown, ResultPanel } from '../ui/ResultPanel';
 import { Meter } from '../ui/gauges';
-import { choiceParam, dateParam, flagParam, useUrlState, when } from '../ui/useUrlState';
+import { choiceParam, dateParam, flagParam, linkOnly, useUrlState, when } from '../ui/useUrlState';
 import { calendarSpan, dateDiff, daysBetween, daysToBirthday, formatSpan, parseDate, toIsoLocal } from '@/lib/calc/dates';
 import { formatNumber } from '@/lib/format';
 
@@ -30,7 +30,7 @@ export function DateCalculator() {
   // La page est générée à l'avance : la date du jour n'est connue que dans le navigateur.
   useEffect(() => setAt((v) => v || toIsoLocal(new Date())), []);
 
-  // Une date de naissance reste après « # » : elle n'est pas envoyée au serveur.
+  // La date de naissance ne figure que dans le lien copié, après « # » : ni le serveur ni la publicité ne la lisent dans l'adresse.
   const isAge = mode === 'age';
   const sharePath = useUrlState(PATH, {
     calcul: choiceParam(mode, setMode, MODES),
@@ -38,9 +38,9 @@ export function DateCalculator() {
     fin: when(!isAge, dateParam(end, setEnd)),
     ouvres: when(!isAge, flagParam(workOnly, setWorkOnly)),
     inclus: when(!isAge, flagParam(inclusive, setInclusive)),
-    naissance: when(isAge, dateParam(birth, setBirth)),
-    au: when(isAge, dateParam(at, setAt)),
-  }, isAge);
+    naissance: when(isAge, linkOnly(dateParam(birth, setBirth))),
+    au: when(isAge, linkOnly(dateParam(at, setAt))),
+  });
   let result: React.ReactNode;
 
   if (mode === 'diff') {

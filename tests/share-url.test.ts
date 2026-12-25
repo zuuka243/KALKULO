@@ -36,3 +36,10 @@ test('chaque outil recommande trois autres outils publiés', () => {
     assert.ok(!slugs.includes(tool.slug));
   }
 });
+
+test('une date de naissance lue dans un lien est effacée de l\'adresse, le reste est gardé', () => {
+  assert.equal(
+    nextUrl({ path: '/d/', search: '?utm_source=x', hash: '#calcul=age&naissance=1985-04-12&au=2026-12-25', keys: ['calcul', 'naissance', 'au'], query: 'calcul=age', confidential: false }),
+    '/d/?utm_source=x&calcul=age',
+  );
+});

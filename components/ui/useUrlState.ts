@@ -10,6 +10,8 @@ export interface UrlParam {
   /** Valeur à écrire ; vide, le paramètre est omis. */
   value: string;
   set: (raw: string, read: UrlReader) => void;
+  /** Valeur absente de l'adresse affichée : elle ne figure que dans le lien copié. */
+  linkOnly?: boolean;
 }
 
 export const numberParam = (state: NumberState): UrlParam => ({
@@ -44,6 +46,9 @@ export const dateParam = (value: string, set: (v: string) => void): UrlParam => 
   set: (raw) => { if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) set(raw); },
 });
 
+/** Donnée personnelle : lue dans un lien partagé, puis effacée de l'adresse, que les scripts tiers peuvent lire. */
+export const linkOnly = (param: UrlParam): UrlParam => ({ ...param, linkOnly: true });
+
 /** Un paramètre masqué est encore lu à l'ouverture, mais n'est plus écrit. */
 export const when = (active: boolean, param: UrlParam): UrlParam => (active ? param : { ...param, value: '' });
 
@@ -56,19 +61,35 @@ export const when = (active: boolean, param: UrlParam): UrlParam => (active ? pa
  * tant que rien n'a changé. `path` se termine par « / », comme les pages exportées.
  *
  * `confidential` écrit après « # » : cette partie n'est pas envoyée au serveur.
+ * Un lien qui contient une valeur `linkOnly` place aussi toute la simulation après « # ».
  */
 export function useUrlState(path: string, params: Record<string, UrlParam>, confidential = false): string {
-  const query = buildQuery(Object.fromEntries(Object.entries(params).map(([k, p]) => [k, p.value])));
+  const entries = Object.entries(params);
+  const toQuery = (list: typeof entries) => buildQuery(Object.fromEntries(list.map(([k, p]) => [k, p.value])));
+  const query = toQuery(entries.filter(([, p]) => !p.linkOnly));
+  const shared = toQuery(entries);
   const keys = Object.keys(params).join(' ');
   const written = useRef(query);
 
   useLayoutEffect(() => {
-    const read = urlReader(window.location.search, window.location.hash);
-    for (const [key, param] of Object.entries(params)) {
-      const raw = read(key);
-      if (raw !== null) param.set(raw, read);
-    }
-    // Lecture unique à l'ouverture : ensuite, c'est l'outil qui pilote l'adresse.
+    const load = (search: string, hash: string) => {
+      const read = urlReader(search, hash);
+      const found = entries.flatMap(([key, param]) => {
+        const raw = read(key);
+        return raw === null ? [] : [{ key, param, raw }];
+      });
+      for (const { param, raw } of found) param.set(raw, read);
+      if (!found.some(({ param }) => param.linkOnly)) return;
+      // Avant tout effet, donc avant l'insertion du script publicitaire (voir AdsScript).
+      const visible = buildQuery(Object.fromEntries(found.filter(({ param }) => !param.linkOnly).map(({ key, raw }) => [key, raw])));
+      window.history.replaceState(window.history.state, '', nextUrl({ path, search: window.location.search, hash, keys: keys.split(' '), query: visible, confidential: false }));
+    };
+    load(window.location.search, window.location.hash);
+    // Lien de simulation collé alors que l'outil est déjà ouvert : la page n'est pas rechargée.
+    const onHash = () => load('', window.location.hash);
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+    // Lecture à l'ouverture d'un lien : ensuite, c'est l'outil qui pilote l'adresse.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -84,5 +105,5 @@ export function useUrlState(path: string, params: Record<string, UrlParam>, conf
     return () => clearTimeout(timer);
   }, [path, query, keys, confidential]);
 
-  return query ? `${path}${confidential ? '#' : '?'}${query}` : path;
+  return shared ? `${path}${confidential || shared !== query ? '#' : '?'}${shared}` : path;
 }

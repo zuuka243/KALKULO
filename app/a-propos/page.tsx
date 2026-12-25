@@ -46,8 +46,8 @@ export default function Page() {
       <h3>Le respect de votre vie privée</h3>
       <p>
         Les calculs s&apos;exécutent entièrement dans votre navigateur et nous n&apos;enregistrons aucun résultat. Vos textes, vos mots
-        de passe et vos données de santé ne sont jamais envoyés à nos serveurs. Pour être partageables, les autres simulations
-        figurent dans l&apos;adresse de la page. Les détails figurent dans notre{' '}
+        de passe et vos données de santé ne sont jamais envoyés à nos serveurs. Pour être partageables, la plupart des autres
+        simulations figurent dans l&apos;adresse de la page. Les détails figurent dans notre{' '}
         <Link href="/politique-de-confidentialite">politique de confidentialité</Link>.
       </p>
 
