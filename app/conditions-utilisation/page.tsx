@@ -14,7 +14,7 @@ export default function Page() {
       title="Conditions d'utilisation"
       name="Conditions d'utilisation"
       path="/conditions-utilisation"
-      intro={`Les règles d'usage du site kalkulo.com, édité par ${COMPANY_INFO.legalName}. En utilisant le site, vous les acceptez.`}
+      intro={`Les règles d'usage du site monkalkulo.com, édité par ${COMPANY_INFO.legalName}. En utilisant le site, vous les acceptez.`}
       dated
     >
       <h2>Le service</h2>

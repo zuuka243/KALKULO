@@ -57,7 +57,7 @@ export function ResultPanel({ title, value, note, split, gauge, stats, imageRows
           </div>
           <div className="p-5 sm:p-6">
             <ShareResultBar {...actions} image={image} />
-            <p className="mt-1 text-center text-xs text-slate-400">Calculé sur kalkulo.com</p>
+            <p className="mt-1 text-center text-xs text-slate-400">Calculé sur monkalkulo.com</p>
           </div>
         </section>
       </div>

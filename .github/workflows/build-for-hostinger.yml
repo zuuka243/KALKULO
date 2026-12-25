@@ -34,8 +34,7 @@ jobs:
       - name: Générer le site statique
         run: npm run build
         env:
-          # À remplacer par l'adresse définitive dès que le nom de domaine est relié.
-          NEXT_PUBLIC_SITE_URL: https://vital-powderblue-echidna-87.hostingersite.com
+          NEXT_PUBLIC_SITE_URL: https://monkalkulo.com
           NEXT_PUBLIC_ENABLE_ADS: "false"
           NEXT_PUBLIC_ADSENSE_CLIENT_ID: ""
           NEXT_PUBLIC_ADSENSE_SLOT_TOP: ""

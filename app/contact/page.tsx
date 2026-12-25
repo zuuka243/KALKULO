@@ -23,7 +23,7 @@ export default function Page() {
       </p>
       <ul>
         <li>Siège social : {COMPANY_INFO.address}</li>
-        <li>Email : <a href={COMPANY_LINKS.mail('Message depuis kalkulo.com')}>{COMPANY_INFO.email}</a></li>
+        <li>Email : <a href={COMPANY_LINKS.mail('Message depuis monkalkulo.com')}>{COMPANY_INFO.email}</a></li>
         <li>Téléphone : <a href={COMPANY_LINKS.phone}>{COMPANY_INFO.phone}</a></li>
         <li>
           WhatsApp : <a href={COMPANY_LINKS.whatsapp} target="_blank" rel="noopener noreferrer">{COMPANY_INFO.phone}</a>

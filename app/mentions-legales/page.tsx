@@ -23,7 +23,7 @@ function Details({ rows }: { rows: [string, React.ReactNode][] }) {
 
 export default function Page() {
   return (
-    <LegalPage title="Mentions légales" name="Mentions légales" path="/mentions-legales" intro="Les informations relatives à l'éditeur et à l'hébergeur du site kalkulo.com." dated>
+    <LegalPage title="Mentions légales" name="Mentions légales" path="/mentions-legales" intro="Les informations relatives à l'éditeur et à l'hébergeur du site monkalkulo.com." dated>
       <h2>Éditeur du site</h2>
       <Details
         rows={[
@@ -39,7 +39,7 @@ export default function Page() {
           ['Acte notarié', COMPANY_INFO.notarialAct],
           ['Objet social', COMPANY_INFO.businessScope],
           ['Directeur de la publication', `Monsieur ${COMPANY_INFO.director}, Président`],
-          ['Email', <a key="mail" href={COMPANY_LINKS.mail('Message depuis kalkulo.com')}>{COMPANY_INFO.email}</a>],
+          ['Email', <a key="mail" href={COMPANY_LINKS.mail('Message depuis monkalkulo.com')}>{COMPANY_INFO.email}</a>],
           ['Téléphone', <a key="tel" href={COMPANY_LINKS.phone}>{COMPANY_INFO.phone}</a>],
         ]}
       />

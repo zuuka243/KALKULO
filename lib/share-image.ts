@@ -143,7 +143,7 @@ export async function renderShareImage(data: ShareImage): Promise<Blob> {
   ctx.fillText('Faites le calcul avec vos chiffres, gratuitement :', PAD, H - 142);
   font(800, 60);
   ctx.fillStyle = COLOR.green;
-  ctx.fillText('kalkulo.com', PAD, H - 72);
+  ctx.fillText('monkalkulo.com', PAD, H - 72);
 
   return new Promise((resolve, reject) =>
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Image vide'))), 'image/png'),

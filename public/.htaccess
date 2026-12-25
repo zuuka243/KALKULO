@@ -6,16 +6,17 @@ DirectorySlash On
 ErrorDocument 403 /404.html
 ErrorDocument 404 /404.html
 
-# --- Adresse unique : https://kalkulo.com ---
+# --- Adresse unique : https://monkalkulo.com ---
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
 # Laisse passer la validation du certificat SSL.
 RewriteRule ^\.well-known/ - [L]
 
-# www vers sans www, directement en HTTPS (une seule redirection).
-RewriteCond %{HTTP_HOST} ^www\.kalkulo\.com$ [NC]
-RewriteRule ^ https://kalkulo.com%{REQUEST_URI} [R=301,L]
+# www et adresse provisoire Hostinger vers le domaine, directement en HTTPS (une seule redirection).
+RewriteCond %{HTTP_HOST} ^www\.monkalkulo\.com$ [NC,OR]
+RewriteCond %{HTTP_HOST} \.hostingersite\.com$ [NC]
+RewriteRule ^ https://monkalkulo.com%{REQUEST_URI} [R=301,L]
 
 # HTTP vers HTTPS. X-Forwarded-Proto évite une boucle derrière un CDN.
 RewriteCond %{HTTPS} !=on

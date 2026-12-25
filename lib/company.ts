@@ -26,7 +26,7 @@ export interface CompanyInfo {
 
 export const COMPANY_INFO: CompanyInfo = {
   brandName: 'KALKULO',
-  domain: 'https://kalkulo.com',
+  domain: 'https://monkalkulo.com',
   legalName: 'ZUUKA INVESTMENT GROUP SASU',
   acronym: 'ZINVEST GROUP SASU',
   legalForm: "Société par Actions Simplifiée Unipersonnelle (SASU) régie par l'Acte Uniforme de l'OHADA",
@@ -44,7 +44,7 @@ export const COMPANY_INFO: CompanyInfo = {
   directorTitle: 'Président & Directeur de la publication',
   businessScope:
     'Conception et vente de solutions numériques et technologiques, conseils, études, investissement et services digitaux',
-  email: 'contact@kalkulo.com',
+  email: 'contact@monkalkulo.com',
   phone: '+243 999 178 605',
   hostingProvider: 'Hostinger International Ltd. (61 Lordou Vironos Street, 6023 Larnaca, Chypre)',
   // Année du build : chaque mise en ligne l'actualise.

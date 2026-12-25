@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'Kalkulo',
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://kalkulo.com').replace(/\/$/, ''),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://monkalkulo.com').replace(/\/$/, ''),
   description:
     'Calculateurs, simulateurs et convertisseurs gratuits, instantanés et sans inscription pour la France, la Suisse et le Québec.',
 } as const;
