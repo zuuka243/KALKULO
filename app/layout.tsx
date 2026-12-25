@@ -5,6 +5,7 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
 import { ADS_ENABLED, AD_CLIENT } from '@/lib/ads';
+import { organizationLd, publisherRef } from '@/lib/seo';
 import { SITE, absoluteUrl } from '@/lib/site';
 import './globals.css';
 
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="contenu">{children}</main>
         <Footer />
+        <JsonLd data={organizationLd} />
         <JsonLd
           data={{
             '@context': 'https://schema.org',
@@ -45,7 +47,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             url: absoluteUrl('/'),
             inLanguage: 'fr',
             description: SITE.description,
-            publisher: { '@type': 'Organization', name: SITE.publisher },
+            publisher: publisherRef,
+            creator: publisherRef,
           }}
         />
         {ADS_ENABLED && (

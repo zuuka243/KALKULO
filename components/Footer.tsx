@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { LEGAL_PAGES, SITE } from '@/lib/site';
+import { COMPANY_INFO } from '@/lib/company';
+import { LEGAL_PAGES } from '@/lib/site';
 import { LIVE_TOOLS, toolPath } from '@/lib/tools';
 import { Logo } from './Logo';
 
@@ -38,10 +39,16 @@ export function Footer() {
             </nav>
           )}
         </div>
-        <p className="mt-10 border-t border-line pt-6 text-xs leading-5 text-slate-600">
-          © 2026 Kalkulo — Une plateforme éditée par {SITE.publisher}. Tous droits réservés. Les résultats sont fournis à
-          titre indicatif et ne remplacent pas l&apos;avis d&apos;un professionnel.
-        </p>
+        <div className="mt-10 space-y-2 border-t border-line pt-6 text-xs leading-5 text-slate-600">
+          <p>
+            © {COMPANY_INFO.copyrightYear} {COMPANY_INFO.brandName} — Une plateforme éditée par {COMPANY_INFO.legalName} (
+            {COMPANY_INFO.acronym}). Tous droits réservés.
+          </p>
+          <p>
+            RCCM : {COMPANY_INFO.rccm} | ID NAT : {COMPANY_INFO.idNat} | N° Impôt : {COMPANY_INFO.taxId}
+          </p>
+          <p>Les résultats sont fournis à titre indicatif et ne remplacent pas l&apos;avis d&apos;un professionnel.</p>
+        </div>
       </div>
     </footer>
   );

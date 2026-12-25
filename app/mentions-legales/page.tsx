@@ -1,20 +1,20 @@
 import Link from 'next/link';
-import { Info, LegalPage, legalMetadata } from '@/components/LegalPage';
-import { COMPANY, SITE } from '@/lib/site';
+import { LegalPage, legalMetadata } from '@/components/LegalPage';
+import { COMPANY_INFO, COMPANY_LINKS } from '@/lib/company';
 
 export const metadata = legalMetadata(
   'Mentions légales',
-  'Mentions légales de Kalkulo : éditeur Zuuka Investment Group SASU, hébergeur, propriété intellectuelle et responsabilité.',
+  `Mentions légales de Kalkulo : éditeur ${COMPANY_INFO.legalName}, hébergeur, propriété intellectuelle et responsabilité.`,
   '/mentions-legales',
 );
 
-function Details({ rows }: { rows: [string, string, string][] }) {
+function Details({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
     <dl className="my-5 divide-y divide-line rounded-lg border border-line">
-      {rows.map(([term, value, label]) => (
+      {rows.map(([term, value]) => (
         <div key={term} className="grid gap-1 px-4 py-3 sm:grid-cols-[14rem_1fr]">
           <dt className="text-sm text-slate-600">{term}</dt>
-          <dd className="font-medium"><Info value={value} label={label} /></dd>
+          <dd className="font-medium">{value}</dd>
         </div>
       ))}
     </dl>
@@ -27,31 +27,35 @@ export default function Page() {
       <h2>Éditeur du site</h2>
       <Details
         rows={[
-          ['Raison sociale', 'Zuuka Investment Group', 'raison sociale'],
-          ['Forme juridique', 'Société par actions simplifiée unipersonnelle (SASU)', 'forme juridique'],
-          ['Capital social', COMPANY.capital, 'capital social'],
-          ['Siège social', COMPANY.headOffice, 'adresse du siège social'],
-          ["Numéro d'immatriculation", COMPANY.registration, 'registre du commerce et numéro'],
-          ['Numéro de TVA', COMPANY.vatNumber, 'numéro de TVA, si applicable'],
-          ['Directeur de la publication', COMPANY.publicationDirector, 'nom du directeur de la publication'],
-          ['Email', COMPANY.email, 'email de contact'],
-          ['Téléphone', COMPANY.phone, 'téléphone'],
+          ['Raison sociale', `${COMPANY_INFO.legalName}, en sigle ${COMPANY_INFO.acronym}`],
+          ['Forme juridique', COMPANY_INFO.legalForm],
+          ['Capital social', COMPANY_INFO.capital],
+          ['Date de création', COMPANY_INFO.creationDate],
+          ['Siège social', COMPANY_INFO.address],
+          ['RCCM', COMPANY_INFO.rccm],
+          ['Identification nationale', COMPANY_INFO.idNat],
+          ['Numéro Impôt', COMPANY_INFO.taxId],
+          ['Centre des impôts', COMPANY_INFO.taxOffice],
+          ['Acte notarié', COMPANY_INFO.notarialAct],
+          ['Objet social', COMPANY_INFO.businessScope],
+          ['Directeur de la publication', `Monsieur ${COMPANY_INFO.director}, Président`],
+          ['Email', <a key="mail" href={COMPANY_LINKS.mail('Message depuis kalkulo.com')}>{COMPANY_INFO.email}</a>],
+          ['Téléphone', <a key="tel" href={COMPANY_LINKS.phone}>{COMPANY_INFO.phone}</a>],
         ]}
       />
 
       <h2>Hébergeur</h2>
       <Details
         rows={[
-          ['Nom', COMPANY.hostName, "nom de l'hébergeur"],
-          ['Adresse', COMPANY.hostAddress, "adresse de l'hébergeur"],
-          ['Contact', COMPANY.hostContact, "téléphone ou site de l'hébergeur"],
+          ['Hébergeur', COMPANY_INFO.hostingProvider],
+          ['Site web', <a key="web" href="https://www.hostinger.com" target="_blank" rel="noopener noreferrer">www.hostinger.com</a>],
         ]}
       />
 
       <h2>Propriété intellectuelle</h2>
       <p>
-        Les textes, le logo, l&apos;interface et le code de Kalkulo appartiennent à {SITE.publisher}, sauf mention contraire. Vous
-        pouvez partager librement les liens et vos résultats. Toute autre reproduction, totale ou importante, demande un accord
+        La marque {COMPANY_INFO.brandName}, le logo, l&apos;interface, le code source, la mise en œuvre des algorithmes de calcul et
+        les contenus éditoriaux sont protégés et appartiennent à {COMPANY_INFO.legalName}, sauf mention contraire. Vous pouvez partager librement les liens et vos résultats. Toute autre reproduction, totale ou importante, demande un accord
         écrit. La police Inter et les icônes Lucide sont utilisées selon leurs licences libres respectives.
       </p>
 
@@ -66,7 +70,7 @@ export default function Page() {
 
       <h2>Publicité et liens externes</h2>
       <p>
-        Le site peut contenir des publicités et des liens partenaires, signalés comme tels. {SITE.publisher} ne contrôle pas le
+        Le site peut contenir des publicités et des liens partenaires, signalés comme tels. {COMPANY_INFO.legalName} ne contrôle pas le
         contenu des sites tiers et n&apos;en est pas responsable.
       </p>
 
@@ -79,7 +83,7 @@ export default function Page() {
 
       <h2>Droit applicable</h2>
       <p>
-        Ces mentions sont soumises au droit du pays où se trouve le siège social de l&apos;éditeur. Si vous êtes un consommateur, vous
+        Ces mentions sont soumises au droit de la {COMPANY_INFO.country}, où se trouve le siège social de l&apos;éditeur. Si vous êtes un consommateur, vous
         conservez les droits que la loi de votre pays de résidence vous accorde.
       </p>
     </LegalPage>

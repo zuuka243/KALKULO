@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { COMPANY_INFO } from './company';
 import { SITE, absoluteUrl } from './site';
 import { getCategory, toolPath, type Tool } from './tools';
 
@@ -25,6 +26,43 @@ export function pageMetadata(o: { title: string; description: string; path: stri
 
 export const toolMetadata = (tool: Tool): Metadata =>
   pageMetadata({ title: tool.metaTitle, description: tool.metaDescription, path: toolPath(tool), ogSlug: tool.slug });
+
+/** Renvoie à la fiche complète (organizationLd), présente sur chaque page. */
+export const publisherRef = {
+  '@type': 'Organization',
+  '@id': `${COMPANY_INFO.domain}/#organization`,
+  name: COMPANY_INFO.legalName,
+};
+
+export const organizationLd = {
+  '@context': 'https://schema.org',
+  ...publisherRef,
+  alternateName: COMPANY_INFO.acronym,
+  legalName: COMPANY_INFO.legalName,
+  url: COMPANY_INFO.domain,
+  description: COMPANY_INFO.businessScope,
+  brand: { '@type': 'Brand', name: COMPANY_INFO.brandName },
+  foundingDate: '2022-09-28',
+  taxID: COMPANY_INFO.taxId,
+  identifier: [
+    { '@type': 'PropertyValue', propertyID: 'RCCM', value: COMPANY_INFO.rccm },
+    { '@type': 'PropertyValue', propertyID: 'ID NAT', value: COMPANY_INFO.idNat },
+  ],
+  founder: { '@type': 'Person', name: COMPANY_INFO.director },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '3A, Avenue Transversal, Commune de Ngaliema',
+    addressLocality: COMPANY_INFO.city,
+    addressCountry: 'CD',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer support',
+    email: COMPANY_INFO.email,
+    telephone: COMPANY_INFO.phone,
+    availableLanguage: 'fr',
+  },
+};
 
 export const breadcrumbLd = (crumbs: Crumb[]) => ({
   '@context': 'https://schema.org',
@@ -55,5 +93,6 @@ export const toolLd = (tool: Tool) => ({
   inLanguage: 'fr',
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-  publisher: { '@type': 'Organization', name: SITE.publisher },
+  publisher: publisherRef,
+  creator: publisherRef,
 });

@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { LegalPage, legalMetadata } from '@/components/LegalPage';
-import { SITE } from '@/lib/site';
+import { COMPANY_INFO } from '@/lib/company';
 import { LIVE_TOOLS, toolPath } from '@/lib/tools';
 
 export const metadata = legalMetadata(
   'À propos de Kalkulo',
-  'Kalkulo, des calculateurs gratuits et sans inscription édités par Zuuka Investment Group SASU. Notre méthode, nos sources et notre modèle.',
+  `Kalkulo, des calculateurs gratuits et sans inscription édités par ${COMPANY_INFO.legalName}. Notre mission, notre méthode et notre modèle.`,
   '/a-propos',
 );
 
@@ -17,10 +17,21 @@ export default function Page() {
       path="/a-propos"
       intro="Kalkulo réunit des calculateurs gratuits, clairs et sans inscription, pour la France, la Suisse, le Québec et la Belgique."
     >
+      <h2>Notre mission</h2>
+      <p>
+        Offrir des outils de calcul gratuits, rapides, fiables et respectueux de la vie privée à toute la francophonie : France,
+        Suisse, Québec, Belgique et Afrique francophone. Chaque outil donne une réponse chiffrée en quelques secondes, puis explique
+        comment elle est obtenue.
+      </p>
+
       <h2>Qui édite Kalkulo ?</h2>
       <p>
-        Kalkulo est une initiative numérique développée et éditée par <strong>{SITE.publisher}</strong>. Notre objectif : donner une
-        réponse chiffrée fiable en quelques secondes, puis expliquer comment elle est obtenue.
+        Kalkulo est développé et édité par <strong>{COMPANY_INFO.legalName}</strong> ({COMPANY_INFO.acronym}), une société fondée en
+        2022 à {COMPANY_INFO.city}, en {COMPANY_INFO.country}. Elle est spécialisée dans la conception et le développement de solutions
+        numériques, de plateformes technologiques et de services de conseil. Elle est présidée par {COMPANY_INFO.director}.
+      </p>
+      <p>
+        Ses informations officielles figurent dans les <Link href="/mentions-legales">mentions légales</Link>.
       </p>
 
       <h2>Nos engagements</h2>

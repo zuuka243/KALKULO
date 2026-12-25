@@ -20,8 +20,3 @@ export function LegalPage({ title, name, path, intro, dated = false, children }:
     </div>
   );
 }
-
-/** Valeur légale, ou repère bien visible tant qu'elle n'est pas renseignée dans lib/site.ts. */
-export function Info({ value, label }: { value: string; label: string }) {
-  return value ? <>{value}</> : <mark className="rounded bg-amber-200 px-1.5 py-0.5 text-navy">[À compléter : {label}]</mark>;
-}

@@ -1,20 +1,13 @@
 import Link from 'next/link';
-import { Info, LegalPage, legalMetadata } from '@/components/LegalPage';
-import { COMPANY, SITE } from '@/lib/site';
+import { ContactForm } from '@/components/ContactForm';
+import { LegalPage, legalMetadata } from '@/components/LegalPage';
+import { COMPANY_INFO, COMPANY_LINKS } from '@/lib/company';
 
 export const metadata = legalMetadata(
   'Contact',
   "Contacter l'équipe de Kalkulo : signaler une erreur de calcul, proposer un outil, exercer vos droits ou discuter d'un partenariat.",
   '/contact',
 );
-
-function Email({ subject }: { subject: string }) {
-  return COMPANY.email ? (
-    <a href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}`}>{COMPANY.email}</a>
-  ) : (
-    <Info value="" label="email de contact" />
-  );
-}
 
 export default function Page() {
   return (
@@ -24,12 +17,21 @@ export default function Page() {
       path="/contact"
       intro="Une erreur, un barème à actualiser, une idée d'outil ? Écrivez-nous, chaque message est lu."
     >
-      <h2>Nous écrire</h2>
-      <p>Email : <Email subject="Message depuis kalkulo.com" /></p>
-      {COMPANY.phone && <p>Téléphone : {COMPANY.phone}</p>}
+      <h2>Nos coordonnées</h2>
       <p>
-        Adresse postale : {SITE.publisher}, <Info value={COMPANY.headOffice} label="adresse du siège social" />
+        <strong>{COMPANY_INFO.legalName}</strong> ({COMPANY_INFO.acronym})
       </p>
+      <ul>
+        <li>Siège social : {COMPANY_INFO.address}</li>
+        <li>Email : <a href={COMPANY_LINKS.mail('Message depuis kalkulo.com')}>{COMPANY_INFO.email}</a></li>
+        <li>Téléphone : <a href={COMPANY_LINKS.phone}>{COMPANY_INFO.phone}</a></li>
+        <li>
+          WhatsApp : <a href={COMPANY_LINKS.whatsapp} target="_blank" rel="noopener noreferrer">{COMPANY_INFO.phone}</a>
+        </li>
+      </ul>
+
+      <h2>Nous écrire</h2>
+      <ContactForm />
 
       <h2>Pour une réponse plus rapide</h2>
       <h3>Signaler une erreur de calcul</h3>

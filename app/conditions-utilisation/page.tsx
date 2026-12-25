@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { LegalPage, legalMetadata } from '@/components/LegalPage';
-import { SITE } from '@/lib/site';
+import { COMPANY_INFO } from '@/lib/company';
 
 export const metadata = legalMetadata(
   "Conditions d'utilisation",
@@ -14,7 +14,7 @@ export default function Page() {
       title="Conditions d'utilisation"
       name="Conditions d'utilisation"
       path="/conditions-utilisation"
-      intro={`Les règles d'usage du site kalkulo.com, édité par ${SITE.publisher}. En utilisant le site, vous les acceptez.`}
+      intro={`Les règles d'usage du site kalkulo.com, édité par ${COMPANY_INFO.legalName}. En utilisant le site, vous les acceptez.`}
       dated
     >
       <h2>Le service</h2>
@@ -49,20 +49,35 @@ export default function Page() {
       <h2>Publicité et liens partenaires</h2>
       <p>
         Le site peut afficher des annonces et des liens rémunérés, signalés par la mention « Publicité ». Les offres des partenaires
-        relèvent de leurs propres conditions. {SITE.publisher} n&apos;est pas partie au contrat que vous concluez avec eux.
+        relèvent de leurs propres conditions. {COMPANY_INFO.legalName} n&apos;est pas partie au contrat que vous concluez avec eux.
       </p>
 
       <h2>Propriété intellectuelle</h2>
       <p>
-        Les textes, le logo, l&apos;interface et le code appartiennent à {SITE.publisher}, sauf mention contraire. Les règles de
+        Les textes, le logo, l&apos;interface et le code appartiennent à {COMPANY_INFO.legalName}, sauf mention contraire. Les règles de
         reproduction figurent dans les <Link href="/mentions-legales">mentions légales</Link>.
       </p>
 
-      <h2>Responsabilité</h2>
+      <h2>Absence de responsabilité financière, fiscale et médicale</h2>
+      <p>Les résultats de {COMPANY_INFO.brandName} sont donnés à titre purement indicatif. Cela vaut en particulier pour :</p>
+      <ul>
+        <li>
+          <strong>la fiscalité et les salaires :</strong> les cotisations, l&apos;impôt et la TVA en France, en Suisse, au Québec et en
+          Belgique dépendent de votre situation exacte ;
+        </li>
+        <li>
+          <strong>les prêts et l&apos;épargne :</strong> une simulation n&apos;est ni une offre de crédit, ni une promesse de rendement ;
+        </li>
+        <li>
+          <strong>la santé :</strong> l&apos;IMC et les besoins en calories ne sont pas un diagnostic et ne remplacent pas une
+          consultation médicale.
+        </li>
+      </ul>
       <p>
         Nous apportons du soin aux calculs, mais une erreur ou un barème dépassé reste possible. Dans les limites permises par la
-        loi, {SITE.publisher} ne répond pas des conséquences d&apos;une décision prise sur la seule base d&apos;un résultat. Cette
-        clause ne limite aucun droit que la loi vous garantit, notamment en tant que consommateur.
+        loi, l&apos;utilisation des résultats ne saurait engager la responsabilité de <strong>{COMPANY_INFO.legalName}</strong>, notamment
+        pour une décision prise sur leur seule base. Cette clause ne limite aucun droit que la loi vous garantit, notamment en tant
+        que consommateur.
       </p>
 
       <h2>Données personnelles</h2>

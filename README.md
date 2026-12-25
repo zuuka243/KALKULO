@@ -1,6 +1,6 @@
 # Kalkulo
 
-Calculateurs gratuits et sans inscription, édités par Zuuka Investment Group SASU.
+Calculateurs gratuits et sans inscription, édités par ZUUKA INVESTMENT GROUP SASU.
 Next.js (App Router), React, Tailwind CSS, Lucide.
 
 ## Commandes
@@ -100,6 +100,6 @@ Avec `npm run dev`, les emplacements inactifs apparaissent en pointillés ; en p
 
 Avant d'activer AdSense :
 
-- compléter `COMPANY` dans `lib/site.ts` : les champs vides s'affichent en jaune sur les pages légales ;
-- activer dans AdSense la rubrique « Confidentialité et messages » (consentement pour l'EEE et la Suisse) ;
+- vérifier l'identité de l'éditeur dans `lib/company.ts`, seule source du footer, des pages légales et des données structurées ;
+- activer dans AdSense la rubrique « Confidentialité et messages » (consentement pour l'EEE, la Suisse et le Québec, comme l'annonce la politique de confidentialité) ;
 - ajouter `public/ads.txt` avec la ligne fournie par AdSense.
