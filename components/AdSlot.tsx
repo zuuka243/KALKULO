@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { AD_CLIENT, AD_PLACEMENTS, adMode, type AdPlacement } from '@/lib/ads';
+import { usePathname } from 'next/navigation';
+import { AD_CLIENT, AD_PLACEMENTS, adMode, isAdFree, type AdPlacement } from '@/lib/ads';
 
 declare global {
   interface Window {
@@ -15,7 +16,7 @@ declare global {
  * entre un emplacement et tout bouton.
  */
 export function AdSlot({ placement, className = '' }: { placement: AdPlacement; className?: string }) {
-  const mode = adMode(placement);
+  const mode = isAdFree(usePathname()) ? 'off' : adMode(placement);
   const { slot, height, box } = AD_PLACEMENTS[placement];
   const frame = useRef<HTMLDivElement>(null);
   const requested = useRef(false);

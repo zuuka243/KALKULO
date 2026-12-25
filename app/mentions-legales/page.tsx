@@ -54,9 +54,10 @@ export default function Page() {
 
       <h2>Propriété intellectuelle</h2>
       <p>
-        La marque {COMPANY_INFO.brandName}, le logo, l&apos;interface, le code source, la mise en œuvre des algorithmes de calcul et
-        les contenus éditoriaux sont protégés et appartiennent à {COMPANY_INFO.legalName}, sauf mention contraire. Vous pouvez partager librement les liens et vos résultats. Toute autre reproduction, totale ou importante, demande un accord
-        écrit. La police Inter et les icônes Lucide sont utilisées selon leurs licences libres respectives.
+        Le nom {COMPANY_INFO.brandName}, le logo, l&apos;interface, le code source, la mise en œuvre des algorithmes de calcul et les
+        contenus éditoriaux sont protégés et appartiennent à {COMPANY_INFO.legalName}, sauf mention contraire. Vous pouvez partager
+        librement les liens et vos résultats. Toute autre reproduction, totale ou importante, demande un accord écrit. La police
+        Inter et les icônes Lucide sont utilisées selon leurs licences libres respectives.
       </p>
 
       <h2>Responsabilité</h2>

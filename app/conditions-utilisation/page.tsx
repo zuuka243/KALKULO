@@ -14,7 +14,7 @@ export default function Page() {
       title="Conditions d'utilisation"
       name="Conditions d'utilisation"
       path="/conditions-utilisation"
-      intro={`Les règles d'usage du site monkalkulo.com, édité par ${COMPANY_INFO.legalName}. En utilisant le site, vous les acceptez.`}
+      intro={`Les règles d'usage du site monkalkulo.com, édité par ${COMPANY_INFO.legalName}. Merci de les lire avant de vous appuyer sur un résultat.`}
       dated
     >
       <h2>Le service</h2>
@@ -58,7 +58,7 @@ export default function Page() {
         reproduction figurent dans les <Link href="/mentions-legales">mentions légales</Link>.
       </p>
 
-      <h2>Absence de responsabilité financière, fiscale et médicale</h2>
+      <h2>Limites de responsabilité financière, fiscale et médicale</h2>
       <p>Les résultats de {COMPANY_INFO.brandName} sont donnés à titre purement indicatif. Cela vaut en particulier pour :</p>
       <ul>
         <li>
@@ -75,9 +75,13 @@ export default function Page() {
       </ul>
       <p>
         Nous apportons du soin aux calculs, mais une erreur ou un barème dépassé reste possible. Dans les limites permises par la
-        loi, l&apos;utilisation des résultats ne saurait engager la responsabilité de <strong>{COMPANY_INFO.legalName}</strong>, notamment
-        pour une décision prise sur leur seule base. Cette clause ne limite aucun droit que la loi vous garantit, notamment en tant
-        que consommateur.
+        loi, <strong>{COMPANY_INFO.legalName}</strong> n&apos;est pas responsable d&apos;une décision prise sur la seule base d&apos;un
+        résultat, sans vérification auprès d&apos;un professionnel ou de l&apos;administration.
+      </p>
+      <p>
+        Cette limite ne s&apos;applique ni en cas de faute lourde ou intentionnelle, ni en cas de dommage corporel, ni lorsque la loi
+        interdit de limiter la responsabilité. Elle ne retire aucun droit que la loi vous garantit, notamment en tant que
+        consommateur.
       </p>
 
       <h2>Données personnelles</h2>
@@ -88,8 +92,8 @@ export default function Page() {
 
       <h2>Modifications et droit applicable</h2>
       <p>
-        Ces conditions peuvent être mises à jour ; la date figure en haut de la page. Elles sont soumises au droit du pays où se
-        trouve le siège social de l&apos;éditeur. Si vous êtes un consommateur, vous conservez les protections et les tribunaux
+        Ces conditions peuvent être mises à jour ; la date figure en haut de la page. Elles sont soumises au droit de la{' '}
+        {COMPANY_INFO.country}, où se trouve le siège social de l&apos;éditeur. Si vous êtes un consommateur, vous conservez les protections et les tribunaux
         compétents que prévoit la loi de votre pays de résidence.
       </p>
       <p>Une question ? Consultez la page <Link href="/contact">Contact</Link>.</p>

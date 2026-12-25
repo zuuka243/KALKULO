@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
-import Script from 'next/script';
+import { AdsScript } from '@/components/AdsScript';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
@@ -51,15 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             creator: publisherRef,
           }}
         />
-        {ADS_ENABLED && (
-          <Script
-            id="adsense"
-            async
-            strategy="afterInteractive"
-            crossOrigin="anonymous"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}`}
-          />
-        )}
+        {ADS_ENABLED && <AdsScript />}
       </body>
     </html>
   );

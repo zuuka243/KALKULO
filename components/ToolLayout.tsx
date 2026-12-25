@@ -1,5 +1,5 @@
 import { faqLd, toolLd, type Faq } from '@/lib/seo';
-import { adMode } from '@/lib/ads';
+import { adMode, isAdFree } from '@/lib/ads';
 import { getCategory, toolPath, type Tool } from '@/lib/tools';
 import { AdSlot } from './AdSlot';
 import { AffiliateRecommendation, type OfferId } from './AffiliateRecommendation';
@@ -21,7 +21,7 @@ export function ToolLayout({ tool, calculator, offer, howItWorks, examples, faqs
 }) {
   const category = getCategory(tool.category);
   // La barre latérale accompagne la lecture : à côté du calculateur, elle écraserait la grille 60/40.
-  const sidebar = (tool.category === 'finance' || tool.category === 'sante') && adMode('sidebar') !== 'off';
+  const sidebar = (tool.category === 'finance' || tool.category === 'sante') && adMode('sidebar') !== 'off' && !isAdFree(toolPath(tool));
   return (
     <>
       <div className="mx-auto max-w-6xl px-4 pt-6">

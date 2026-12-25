@@ -98,8 +98,11 @@ Copier `.env.example` en `.env.local`, renseigner les identifiants, puis reconst
 
 Avec `npm run dev`, les emplacements inactifs apparaissent en pointillés ; en production, ils disparaissent.
 
+La page IMC et calories ne charge ni annonce ni script Google (`AD_FREE_PATHS` dans `lib/ads.ts`), car son adresse
+peut contenir des données de santé.
+
 Avant d'activer AdSense :
 
 - vérifier l'identité de l'éditeur dans `lib/company.ts`, seule source du footer, des pages légales et des données structurées ;
-- activer dans AdSense la rubrique « Confidentialité et messages » (consentement pour l'EEE, la Suisse et le Québec, comme l'annonce la politique de confidentialité) ;
+- activer dans AdSense la rubrique « Confidentialité et messages » (consentement pour l'EEE, le Royaume-Uni, la Suisse et le Québec, comme l'annonce la politique de confidentialité) ;
 - ajouter `public/ads.txt` avec la ligne fournie par AdSense.

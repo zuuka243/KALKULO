@@ -13,6 +13,11 @@ export const AD_PLACEMENTS = {
   article: { slot: process.env.NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE, height: 250, box: 'min-h-[250px]' },
 } as const;
 
+/** Pages sans aucune publicité : leur adresse peut contenir des données de santé. */
+const AD_FREE_PATHS = ['/sante/imc-calories/'];
+
+export const isAdFree = (path: string) => AD_FREE_PATHS.includes(path.endsWith('/') ? path : `${path}/`);
+
 export type AdPlacement = keyof typeof AD_PLACEMENTS;
 
 const isLive = (p: AdPlacement) => ADS_ENABLED && Boolean(AD_PLACEMENTS[p].slot);

@@ -55,7 +55,8 @@ export default function Page() {
         </li>
         <li>
           <strong>IMC, calories et âge :</strong> les valeurs suivent le signe « # ». Le navigateur n&apos;envoie pas cette partie à notre
-          hébergeur, et nos messages de partage ne la contiennent pas. Seul le bouton « Copier le lien de ma simulation » l&apos;inclut.
+          hébergeur, et nos messages de partage ne la contiennent pas. Seul le bouton « Copier le lien de ma simulation » l&apos;inclut. La page IMC et
+          calories n&apos;affiche aucune annonce Google et ne charge pas son script.
         </li>
         <li><strong>Textes et mots de passe :</strong> ils ne figurent jamais dans l&apos;adresse.</li>
       </ul>
@@ -76,8 +77,12 @@ export default function Page() {
         ]}
       />
       <p>
-        L&apos;hébergeur conserve les journaux techniques pendant une durée limitée, pour assurer la sécurité et le bon
-        fonctionnement du site. Les messages sont conservés le temps de traiter votre demande, puis trois ans au maximum.
+        Notre intérêt légitime est, pour l&apos;hébergement, d&apos;assurer la sécurité et le bon fonctionnement du site et, pour vos
+        messages, de pouvoir vous répondre. Aucune décision automatisée n&apos;est prise à votre sujet.
+      </p>
+      <p>
+        Hostinger conserve les journaux techniques selon ses propres règles, le temps nécessaire à la sécurité et au dépannage du
+        service. Les messages sont conservés le temps de traiter votre demande, puis trois ans au maximum.
       </p>
 
       <h2>Cookies et publicité Google AdSense</h2>
@@ -102,8 +107,8 @@ export default function Page() {
         </li>
       </ul>
       <p>
-        Dans l&apos;Espace économique européen (RGPD), en Suisse (nLPD) et au Québec (Loi 25), un message vous demande votre accord avant tout cookie publicitaire non
-        essentiel. Vous pouvez refuser aussi facilement qu&apos;accepter et changer d&apos;avis à tout moment depuis ce message. Un
+        Dans l&apos;Espace économique européen (RGPD), au Royaume-Uni, en Suisse (nLPD) et au Québec (Loi 25), un message vous demande
+        votre accord avant tout cookie publicitaire non essentiel. Vous pouvez refuser aussi facilement qu&apos;accepter et changer d&apos;avis à tout moment depuis ce message. Un
         refus ne limite pas l&apos;accès aux outils. Vous pouvez aussi bloquer ou supprimer les cookies dans votre navigateur.
       </p>
 
@@ -114,21 +119,43 @@ export default function Page() {
       </p>
 
       <h2>Destinataires et transferts</h2>
+      <p>Nous ne vendons pas vos données. Selon votre usage du site, elles peuvent être traitées par :</p>
+      <ul>
+        <li>
+          <strong>{COMPANY_INFO.legalName}</strong>, en {COMPANY_INFO.country} : les messages que vous nous envoyez ;
+        </li>
+        <li>
+          <strong>Hostinger International Ltd.</strong>, établie à Chypre, dans l&apos;Union européenne : l&apos;hébergement du site et de
+          notre messagerie ;
+        </li>
+        <li>
+          <strong>WhatsApp (groupe Meta)</strong>, notamment aux États-Unis : votre message, si vous choisissez ce moyen pour nous
+          écrire ;
+        </li>
+        <li>
+          <strong>Google</strong>, notamment en Irlande et aux États-Unis : les données publicitaires, si la publicité est active.
+        </li>
+      </ul>
       <p>
-        {COMPANY_INFO.legalName} est établie en {COMPANY_INFO.country} : les messages que vous nous envoyez y sont traités. Vos données
-        techniques peuvent être traitées par notre hébergeur et, si la publicité est active, par Google. Google peut les
-        transférer hors de votre pays, notamment aux États-Unis. Ces transferts sont encadrés par des mécanismes reconnus, comme le
-        cadre de protection des données entre l&apos;Union européenne et les États-Unis, son équivalent suisse ou les clauses
-        contractuelles types. Nous ne vendons pas vos données.
+        <strong>Transfert vers la {COMPANY_INFO.country}.</strong> À notre connaissance, la Commission européenne n&apos;a pas reconnu ce
+        pays comme offrant un niveau de protection équivalent à celui de l&apos;Union européenne. Nous limitons donc ce transfert aux
+        informations que vous choisissez de nous écrire, et nous ne les utilisons que pour traiter votre demande. N&apos;y ajoutez pas
+        de données sensibles, comme des informations de santé.
+      </p>
+      <p>
+        <strong>Transferts par Google et Meta.</strong> Ces sociétés décrivent dans leurs propres politiques les garanties qu&apos;elles
+        appliquent, comme le cadre de protection des données entre l&apos;Union européenne et les États-Unis ou les clauses
+        contractuelles types.
       </p>
 
       <h2>Vos droits</h2>
-      <h3>France et Union européenne (RGPD)</h3>
+      <h3>Union européenne et Royaume-Uni (RGPD)</h3>
       <p>
         Vous disposez d&apos;un droit d&apos;accès, de rectification, d&apos;effacement, de limitation, d&apos;opposition et de
         portabilité. Vous pouvez retirer votre consentement à tout moment et introduire une réclamation auprès de la{' '}
-        <Ext href="https://www.cnil.fr">CNIL</Ext> ou, en Belgique, de l&apos;
-        <Ext href="https://www.autoriteprotectiondonnees.be">Autorité de protection des données</Ext>.
+        <Ext href="https://www.cnil.fr">CNIL</Ext> en France, de l&apos;
+        <Ext href="https://www.autoriteprotectiondonnees.be">Autorité de protection des données</Ext> en Belgique ou de l&apos;
+        <Ext href="https://ico.org.uk">ICO</Ext> au Royaume-Uni.
       </p>
       <h3>Québec (Loi 25)</h3>
       <p>
