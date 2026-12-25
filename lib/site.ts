@@ -37,4 +37,7 @@ export const LEGAL_PAGES = [
   { href: '/contact', label: 'Contact', live: true },
 ];
 
-export const absoluteUrl = (path: string) => `${SITE.url}${path === '/' ? '' : path}`;
+/** Les pages exportées se terminent par « / » : liens, canonical et sitemap doivent l'écrire pareil. */
+export const withSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`);
+
+export const absoluteUrl = (path: string) => `${SITE.url}${withSlash(path)}`;

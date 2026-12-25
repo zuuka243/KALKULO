@@ -13,7 +13,7 @@ import { formatNumber } from '@/lib/format';
 
 type Mode = 'test' | 'generate';
 
-const PATH = '/texte/mot-de-passe';
+const PATH = '/texte/mot-de-passe/';
 const MODES: Record<Mode, string> = { test: 'test', generate: 'generateur' };
 const BAR = ['bg-red-600', 'bg-orange-500', 'bg-amber-400', 'bg-emerald-500', 'bg-emerald-600'];
 const MIN_LENGTH = 8;

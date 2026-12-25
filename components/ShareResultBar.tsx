@@ -63,7 +63,7 @@ export function ShareResultBar({
     if (!image || busy) return;
     setBusy(true);
     try {
-      const slug = sharePath.split(/[?#]/)[0]!.split('/').pop();
+      const slug = sharePath.split(/[?#]/)[0]!.split('/').filter(Boolean).pop();
       downloadBlob(await renderShareImage(image), `kalkulo-${slug}.png`);
       notify('Image téléchargée');
     } catch {

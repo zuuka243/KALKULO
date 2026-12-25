@@ -9,7 +9,7 @@ import { choiceParam, numberParam, textParam, useUrlState } from '../ui/useUrlSt
 import { formatHours, lifeCost, type IncomePeriod } from '@/lib/calc/lifetime';
 import { CURRENCY_LABEL, formatMoney, formatNumber, formatPercent, type Currency } from '@/lib/format';
 
-const PATH = '/lifestyle/cout-en-heures-de-vie';
+const PATH = '/lifestyle/cout-en-heures-de-vie/';
 const ITEM_MAX = 40;
 const INCOME_SLIDER: Record<IncomePeriod, SliderRange> = {
   hour: { max: 150, step: 1 },

@@ -15,7 +15,7 @@ import { parseUrlNumber } from '@/lib/share-url';
 type Country = 'FR' | 'CH' | 'QC';
 type Period = 'month' | 'year';
 
-const PATH = '/finance/salaire-brut-net';
+const PATH = '/finance/salaire-brut-net/';
 const PERIOD_CODES: Record<Period, string> = { month: 'mois', year: 'an' };
 const CURRENCIES: Record<Country, Currency> = { FR: 'EUR', CH: 'CHF', QC: 'CAD' };
 

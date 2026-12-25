@@ -61,7 +61,7 @@ export function TextCounter() {
         ]}
         copyText={`${words}\n${n(s.characters)} caractères (${n(s.charactersNoSpaces)} sans les espaces)\nTemps de lecture : ${reading}`}
         shareText={s.words ? `Mon texte fait ${words} et se lit en ${reading}. Comptez le vôtre ici :` : 'Un compteur de mots et de caractères gratuit, pour X, LinkedIn et Instagram :'}
-        sharePath="/texte/compteur-mots"
+        sharePath="/texte/compteur-mots/"
         linkLabel="Copier le lien de l'outil"
       />
     </ToolFrame>

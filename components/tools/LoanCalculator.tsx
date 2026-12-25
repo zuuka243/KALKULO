@@ -10,7 +10,7 @@ import { CURRENCY_LABEL, formatMoney, formatNumber, formatPercent, type Currency
 
 type Market = 'FR' | 'CH' | 'QC';
 
-const PATH = '/finance/pret-immobilier';
+const PATH = '/finance/pret-immobilier/';
 const CURRENCIES: Record<Market, Currency> = { FR: 'EUR', CH: 'CHF', QC: 'CAD' };
 const PREVIEW_ROWS = 5;
 

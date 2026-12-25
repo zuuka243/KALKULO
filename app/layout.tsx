@@ -5,7 +5,7 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
 import { ADS_ENABLED, AD_CLIENT } from '@/lib/ads';
-import { SITE } from '@/lib/site';
+import { SITE, absoluteUrl } from '@/lib/site';
 import './globals.css';
 
 // Inter (OFL) est servie par le site : ni le build ni le navigateur n'appellent Google.
@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             '@context': 'https://schema.org',
             '@type': 'WebSite',
             name: SITE.name,
-            url: SITE.url,
+            url: absoluteUrl('/'),
             inLanguage: 'fr',
             description: SITE.description,
             publisher: { '@type': 'Organization', name: SITE.publisher },

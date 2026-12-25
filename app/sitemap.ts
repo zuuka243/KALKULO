@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 import { CONTENT_UPDATED, LEGAL_PAGES, absoluteUrl } from '@/lib/site';
 import { CATEGORIES, LIVE_TOOLS, isCategoryLive, toolPath } from '@/lib/tools';
 
+export const dynamic = 'force-static';
+
 /** Toutes les pages HTML indexables. Les images et fichiers techniques n'ont pas leur place ici. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: [path: string, priority: number][] = [

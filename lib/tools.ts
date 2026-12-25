@@ -169,7 +169,7 @@ export const TOOLS: Tool[] = [
 
 export const LIVE_TOOLS = TOOLS.filter((t) => t.live);
 
-export const toolPath = (tool: Tool) => `/${tool.category}/${tool.slug}`;
+export const toolPath = (tool: Tool) => `/${tool.category}/${tool.slug}/`;
 
 export function getTool(slug: string): Tool {
   const tool = TOOLS.find((t) => t.slug === slug);

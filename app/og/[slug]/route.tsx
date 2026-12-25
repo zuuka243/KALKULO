@@ -4,12 +4,13 @@ import { LIVE_TOOLS } from '@/lib/tools';
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 
-export const generateStaticParams = () => [{ slug: 'accueil' }, ...LIVE_TOOLS.map((t) => ({ slug: t.slug }))];
+export const generateStaticParams = () =>
+  ['accueil', ...LIVE_TOOLS.map((t) => t.slug)].map((slug) => ({ slug: `${slug}.png` }));
 
-/** Image de partage 1200 × 630, générée à la compilation. */
+/** Image de partage 1200 × 630, générée à la compilation. L'extension permet à l'hébergeur d'envoyer le bon type. */
 export async function GET(_: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const tool = LIVE_TOOLS.find((t) => t.slug === slug);
+  const tool = LIVE_TOOLS.find((t) => `${t.slug}.png` === slug);
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#0f172a', color: '#fff', padding: 72 }}>

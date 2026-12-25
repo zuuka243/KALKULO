@@ -30,7 +30,7 @@ export function CompoundCalculator() {
   const duration = useNumber('25', 60);
   const expenses = useNumber('', 1e7);
 
-  const sharePath = useUrlState('/finance/interets-composes', {
+  const sharePath = useUrlState('/finance/interets-composes/', {
     region: choiceParam(currency, setCurrency, { EUR: 'FR', CHF: 'CH', CAD: 'QC' }),
     capital: numberParam(initial),
     versement: numberParam(monthly),

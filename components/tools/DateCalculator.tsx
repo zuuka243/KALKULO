@@ -11,7 +11,7 @@ import { formatNumber } from '@/lib/format';
 
 type Mode = 'diff' | 'age';
 
-const PATH = '/dates/difference-dates';
+const PATH = '/dates/difference-dates/';
 const MODES: Record<Mode, string> = { diff: 'duree', age: 'age' };
 const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 

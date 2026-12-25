@@ -8,7 +8,7 @@ import { choiceParam, numberParam, useUrlState } from '../ui/useUrlState';
 import { VAT_RATES, computeVat, type VatCountry, type VatDirection } from '@/lib/calc/vat';
 import { CURRENCY_LABEL, formatMoney, formatPercent, type Currency } from '@/lib/format';
 
-const PATH = '/finance/calculateur-tva';
+const PATH = '/finance/calculateur-tva/';
 const CURRENCIES: Record<VatCountry, Currency> = { FR: 'EUR', CH: 'CHF', QC: 'CAD', BE: 'EUR' };
 
 export function VatCalculator() {

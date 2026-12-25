@@ -10,7 +10,18 @@ Next.js (App Router), React, Tailwind CSS, Lucide.
 | `npm run dev` | Serveur de développement sur http://localhost:3000 |
 | `npm test` | Tests des moteurs de calcul |
 | `npm run typecheck` | Vérification TypeScript |
-| `npm run build` puis `npm start` | Version de production |
+| `npm run build` | Génère le site statique dans `out/` |
+| `npm start` | Sert `out/` en local, comme l'hébergeur |
+
+## Mise en ligne sur Hostinger
+
+1. Renseigner `.env.local` si besoin : les réglages sont figés au moment du build.
+2. Lancer `npm run build`.
+3. Envoyer le **contenu** de `out/` dans `public_html`, y compris le fichier caché `.htaccess`.
+4. Activer le certificat SSL dans hPanel avant d'ouvrir le site : le `.htaccess` force HTTPS.
+
+Les redirections, le cache, la compression et les en-têtes sont dans `public/.htaccess`, car un export
+statique ignore `redirects` et `headers` de `next.config.ts`.
 
 ## Système de design
 

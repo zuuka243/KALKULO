@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { formatNumber } from '@/lib/format';
 import { buildQuery, nextUrl, parseUrlNumber, urlReader, type UrlReader } from '@/lib/share-url';
+import { withSlash } from '@/lib/site';
 import type { NumberState } from './fields';
 
 export interface UrlParam {
@@ -52,7 +53,7 @@ export const when = (active: boolean, param: UrlParam): UrlParam => (active ? pa
  * Le HTML généré à la compilation contient les valeurs par défaut. Le premier
  * rendu du navigateur est donc identique (pas d'erreur d'hydratation), puis les
  * paramètres sont appliqués avant l'affichage suivant. L'adresse reste propre
- * tant que rien n'a changé.
+ * tant que rien n'a changé. `path` se termine par « / », comme les pages exportées.
  *
  * `confidential` écrit après « # » : cette partie n'est pas envoyée au serveur.
  */
@@ -76,7 +77,7 @@ export function useUrlState(path: string, params: Record<string, UrlParam>, conf
     // Regroupe les écritures : Safari bloque au-delà de 100 par 30 secondes.
     const timer = setTimeout(() => {
       const { pathname, search, hash } = window.location;
-      if (pathname !== path) return;
+      if (withSlash(pathname) !== path) return;
       written.current = query;
       window.history.replaceState(window.history.state, '', nextUrl({ path, search, hash, keys: keys.split(' '), query, confidential }));
     }, 350);

@@ -11,7 +11,7 @@ import { formatNumber, formatPercent } from '@/lib/format';
 
 type Mode = 'part' | 'variation' | 'discount';
 
-const PATH = '/calcul/calculateur-pourcentage';
+const PATH = '/calcul/calculateur-pourcentage/';
 const MODES: Record<Mode, string> = { part: 'part', variation: 'variation', discount: 'remise' };
 
 /** Au plus deux décimales, sans zéros inutiles. */

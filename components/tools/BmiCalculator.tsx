@@ -13,7 +13,7 @@ import { formatNumber } from '@/lib/format';
 
 type Units = 'metric' | 'imperial';
 
-const PATH = '/sante/imc-calories';
+const PATH = '/sante/imc-calories/';
 const GAUGE = { min: 15, max: 45 };
 const COLORS: Record<string, string> = {
   under: 'bg-sky-500', normal: 'bg-emerald-500', over: 'bg-amber-400', ob1: 'bg-orange-500', ob2: 'bg-red-600', ob3: 'bg-red-800',
