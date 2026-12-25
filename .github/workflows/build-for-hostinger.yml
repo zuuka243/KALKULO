@@ -1,0 +1,50 @@
+# Compile le site à chaque push sur main et publie le contenu de out/ sur la branche hostinger-deploy.
+name: Build pour Hostinger
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+# Un nouveau push remplace la publication en cours.
+concurrency:
+  group: hostinger-deploy
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Générer le site statique
+        run: npm run build
+
+      - name: Vérifier la présence de .htaccess
+        run: |
+          if [ ! -s out/.htaccess ]; then
+            echo "::error::out/.htaccess est absent ou vide, publication annulée."
+            exit 1
+          fi
+
+      - name: Publier out/ sur hostinger-deploy
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./out
+          publish_branch: hostinger-deploy
+          # Évite l'ajout d'un fichier .nojekyll, inutile hors de GitHub Pages.
+          enable_jekyll: true
