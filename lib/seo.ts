@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import type { Post } from './blog';
 import { COMPANY_INFO } from './company';
 import { SITE, absoluteUrl } from './site';
-import { getCategory, toolPath, type Tool } from './tools';
+import { LIVE_TOOLS, getCategory, toolPath, type Tool } from './tools';
 
 export interface Faq {
   question: string;
@@ -79,6 +80,28 @@ export const faqLd = (faqs: Faq[]) => ({
     acceptedAnswer: { '@type': 'Answer', text: f.answer },
   })),
 });
+
+export const postLd = (post: Post) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.excerpt,
+  url: absoluteUrl(`/blog/${post.slug}`),
+  mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
+  image: `${SITE.url}/og/blog-${post.slug}.png`,
+  datePublished: post.publishedAt,
+  dateModified: post.publishedAt,
+  articleSection: post.category,
+  inLanguage: 'fr',
+  author: publisherRef,
+  publisher: publisherRef,
+});
+
+export const toolListLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: LIVE_TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: absoluteUrl(toolPath(t)) })),
+};
 
 export const toolLd = (tool: Tool) => ({
   '@context': 'https://schema.org',

@@ -7,7 +7,7 @@ export function buildQuery(values: UrlValues): string {
   return new URLSearchParams(Object.entries(values).filter(([, v]) => v !== '')).toString();
 }
 
-/** Cherche un paramètre après « ? », puis après « # » (outils confidentiels). */
+/** Cherche un paramètre après « ? », puis après « # » (« ? » : liens créés avant le 28/12/2026). */
 export function urlReader(search: string, hash: string): UrlReader {
   const query = new URLSearchParams(search);
   const fragment = new URLSearchParams(hash.replace(/^#/, ''));
@@ -19,16 +19,18 @@ export function parseUrlNumber(raw: string): number | null {
   return /^\d{1,13}([.,]\d{1,6})?$/.test(raw) ? Number(raw.replace(',', '.')) : null;
 }
 
-/** Remplace les paramètres de l'outil et garde ceux qu'il ne connaît pas (utm_source…). */
+/**
+ * Écrit la simulation après « # », que le navigateur n'envoie pas au serveur, retire les
+ * anciens paramètres de l'outil et garde ceux qu'il ne connaît pas (utm_source…).
+ */
 export function nextUrl(o: {
-  path: string; search: string; hash: string; keys: string[]; query: string; confidential: boolean;
+  path: string; search: string; hash: string; keys: string[]; query: string;
 }): string {
   const search = new URLSearchParams(o.search);
   const fragment = new URLSearchParams(o.hash.replace(/^#/, ''));
   const ownsHash = o.keys.some((k) => fragment.has(k));
   for (const k of o.keys) search.delete(k);
-  if (!o.confidential) new URLSearchParams(o.query).forEach((v, k) => search.set(k, v));
   const q = search.toString();
-  const hash = o.confidential ? (o.query ? `#${o.query}` : '') : ownsHash ? '' : o.hash;
+  const hash = o.query ? `#${o.query}` : ownsHash ? '' : o.hash;
   return `${o.path}${q ? `?${q}` : ''}${hash}`;
 }

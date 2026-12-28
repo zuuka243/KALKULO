@@ -42,7 +42,8 @@ app/
   sante/                     imc-calories
   dates/                     difference-dates
   texte/                     compteur-mots, mot-de-passe
-  lifestyle/                 cout-en-heures-de-vie
+  lifestyle/                 cout-en-heures-de-vie, cout-trajet
+  outils/                    Recherche et filtres sur tous les outils
   a-propos/  contact/  mentions-legales/  politique-de-confidentialite/  conditions-utilisation/
   og/[slug]/route.tsx        Images de partage 1200 × 630
   sitemap.ts  robots.ts  not-found.tsx  icon.svg
@@ -53,6 +54,8 @@ components/
   ShareResultBar.tsx         Lien de simulation, WhatsApp, image PNG, réseaux
   ToolLayout.tsx             Gabarit commun à toutes les pages outil
   CommandSearch.tsx          Recherche de l'accueil (Ctrl+K / Cmd+K)
+  HeroSimulator.tsx          Mini-simulateur de l'accueil
+  ToolExplorer.tsx           Grille des outils avec filtres et recherche
   Header, Footer, Breadcrumb, ToolCard, ToolIcon, Logo, JsonLd
   tools/                     Interface de chaque calculateur
   LegalPage.tsx              Gabarit des pages légales
@@ -60,6 +63,7 @@ components/
 lib/
   calc/                      Calculs purs, un fichier par outil
   tools.ts                   Registre des outils et catégories
+  examples.ts                Exemple chiffré de chaque carte
   ads.ts                     Réglages AdSense, lus dans l'environnement
   share-url.ts  share-image.ts  Simulations dans l'adresse, image PNG
   site.ts  seo.ts  format.ts
@@ -68,15 +72,17 @@ tests/                       calc.test.ts, tools.test.ts, share-url.test.ts
 
 ## Mettre à jour un barème
 
-Les taux de salaire sont dans `lib/calc/salary.ts`, les taxes dans `lib/calc/vat.ts`.
+Les taux de salaire sont dans `lib/calc/salary.ts`, les taxes dans `lib/calc/vat.ts`, l'impôt français et les
+parités de pouvoir d'achat dans `lib/calc/job-offer.ts`, l'impôt à la source suisse dans `lib/calc/swiss-tax.ts`,
+les règles des prêteurs dans `lib/calc/borrowing.ts` et les cotisations des indépendants dans `lib/calc/freelance.ts`.
 La plupart des textes et des tableaux lisent ces constantes. Les taux de TVA cités dans la FAQ
 et les titres de `app/finance/calculateur-tva/page.tsx` et `lib/tools.ts` sont à relire à la main.
 
 ## Simulations partageables
 
 `useUrlState` (`components/ui/useUrlState.ts`) relie les champs d'un outil à son adresse, par exemple
-`/lifestyle/cout-en-heures-de-vie?prix=1200&salaire=2500&region=FR`. L'IMC passe `confidential` :
-ses valeurs suivent « # » et ne sont pas envoyées au serveur. La date de naissance passe par `linkOnly` : elle ne figure
+`/lifestyle/cout-en-heures-de-vie/#prix=1200&salaire=2500&region=FR`. Les valeurs suivent « # » : elles ne
+sont pas envoyées au serveur. Les anciens liens en « ? » restent lus. La date de naissance passe par `linkOnly` : elle ne figure
 que dans le lien copié, et l'outil l'efface de l'adresse à l'ouverture, avant le chargement d'AdSense. Ne jamais y mettre un texte ou un mot de passe.
 
 ## Publier un nouvel outil
@@ -85,6 +91,7 @@ que dans le lien copié, et l'outil l'efface de l'adresse à l'ouverture, avant 
 2. Créer l'interface dans `components/tools/` avec `ToolFrame` et `ResultPanel`.
 3. Créer `app/<categorie>/<slug>/page.tsx` avec `ToolLayout`.
 4. Compléter l'entrée de `lib/tools.ts` et passer `live` à `true`.
+5. Ajouter son icône dans `components/ToolIcon.tsx` et son exemple dans `lib/examples.ts`.
 
 L'accueil, la navigation, le sitemap et le maillage interne suivent automatiquement.
 
@@ -107,3 +114,13 @@ Avant d'activer AdSense :
 - vérifier l'identité de l'éditeur dans `lib/company.ts`, seule source du footer, des pages légales et des données structurées ;
 - activer dans AdSense la rubrique « Confidentialité et messages » (consentement pour l'EEE, le Royaume-Uni, la Suisse et le Québec, comme l'annonce la politique de confidentialité) ;
 - ajouter `public/ads.txt` avec la ligne fournie par AdSense.
+
+## Blog programmé
+
+- Un article = un fichier Markdown dans `content/blog/`. Il paraît à la première compilation à partir de sa date `publishedAt`.
+- `.github/workflows/daily-publish.yml` recompile et publie le site chaque jour à 6 h UTC. Il se lance aussi à la main depuis l'onglet Actions.
+- Relire les articles à venir en local : `NEXT_PUBLIC_SHOW_ALL_POSTS=true` dans `.env.local`, puis `npm run dev`.
+- Liens vers les outils : adresses courtes (`/salaire-brut-net`), traduites par `TOOL_LINKS` dans `lib/blog.ts`. Un outil prévu mais pas encore en ligne y vaut `null` et s'affiche en simple texte.
+- Guides mis en avant sur l'accueil : constante `PILLARS` dans `lib/blog.ts`.
+- Encarts partenaires : `lib/affiliates.ts`, désactivés par défaut (`enabled: false`).
+- Le dépôt étant public, les articles programmés y sont lisibles avant leur parution sur le site.

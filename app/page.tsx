@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight, Check, Globe, Lock, Sigma, type LucideIcon } from 'lucide-react';
 import { CommandSearch } from '@/components/CommandSearch';
-import { ToolCard } from '@/components/ToolCard';
-import { Flag, type FlagCode } from '@/components/ui/Flag';
-import { formatHours, lifeCost } from '@/lib/calc/lifetime';
-import { computeLoan } from '@/lib/calc/loan';
-import { computeFrance, computeQuebec, computeSwiss } from '@/lib/calc/salary';
-import { formatMoney } from '@/lib/format';
+import { HeroSimulator } from '@/components/HeroSimulator';
+import { PostCard } from '@/components/PostCard';
+import { ToolExplorer } from '@/components/ToolExplorer';
+import { getPillarPosts } from '@/lib/blog';
+import { TOOL_EXAMPLES } from '@/lib/examples';
 import { pageMetadata } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 import { LIVE_TOOLS } from '@/lib/tools';
@@ -15,98 +16,79 @@ export const metadata: Metadata = {
   title: { absolute: 'Kalkulo : calculateurs et simulateurs gratuits, sans inscription' },
 };
 
-/** Largeur des cartes dans la grille Bento de 4 colonnes ; 1 colonne par défaut. */
-const SPAN: Record<string, string> = {
-  'salaire-brut-net': 'sm:col-span-2 lg:row-span-2',
-  'pret-immobilier': 'sm:col-span-2',
-  'mot-de-passe': 'sm:col-span-2',
-  'cout-en-heures-de-vie': 'sm:col-span-2',
-};
+const BADGES = ['100\u00a0% Gratuit & Sans compte', 'Calculs locaux (Zéro donnée envoyée)', 'Barèmes France, Suisse & Québec'];
 
 export default function HomePage() {
+  const count = LIVE_TOOLS.length;
+  const guides = getPillarPosts();
   return (
     <>
-      <section className="mx-auto max-w-2xl px-4 pt-16 pb-14 text-center sm:pt-24 sm:pb-20">
-        <h1 className="text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">Le bon calcul, tout de suite.</h1>
-        <p className="mx-auto mt-5 mb-9 max-w-xl text-lg leading-8 text-pretty text-slate-600">
-          Salaire net, crédit, épargne, taxes : des calculateurs gratuits et sans inscription pour la France, la Suisse et le
-          Québec.
-        </p>
-        <CommandSearch />
+      <section className="mx-auto grid max-w-6xl gap-10 px-4 pt-10 pb-16 sm:pt-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-14">
+        <div>
+          <h1 className="text-4xl leading-[1.1] font-extrabold tracking-tight text-balance sm:text-5xl">
+            Prenez de meilleures décisions financières et quotidiennes en 10 secondes.
+          </h1>
+          <p className="mt-5 text-lg leading-8 text-pretty text-slate-600">
+            {count} calculateurs et simulateurs gratuits, sans inscription et 100&nbsp;% confidentiels (vos chiffres restent dans votre
+            navigateur), adaptés aux règles officielles de la France, de la Suisse et du Québec.
+          </p>
+          <div className="mt-7"><CommandSearch /></div>
+          <Link href="/outils" className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-action px-6 font-semibold text-navy transition-colors duration-150 hover:bg-action-hover sm:w-auto">
+            Explorer les {count} outils <ArrowRight aria-hidden="true" className="size-5" />
+          </Link>
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-slate-700">
+            {BADGES.map((b) => (
+              <li key={b} className="flex items-center gap-1.5"><Check aria-hidden="true" className="size-4 shrink-0 text-emerald-700" />{b}</li>
+            ))}
+          </ul>
+        </div>
+        <HeroSimulator />
       </section>
 
-      <section id="outils" className="mx-auto max-w-6xl px-4">
-        <h2 className="text-2xl font-bold tracking-tight">Les {LIVE_TOOLS.length} outils</h2>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {LIVE_TOOLS.map((t) => (
-            <li key={t.slug} className={SPAN[t.slug]}>
-              <ToolCard tool={t} large={t.slug === 'salaire-brut-net'} dark={t.slug === 'cout-en-heures-de-vie'}>
-                {PREVIEWS[t.slug]}
-              </ToolCard>
-            </li>
-          ))}
-        </ul>
+      <section id="outils" className="mx-auto max-w-6xl scroll-mt-20 px-4">
+        <h2 className="mb-5 text-2xl font-bold tracking-tight">Les {count} outils</h2>
+        <ToolExplorer by="theme" examples={TOOL_EXAMPLES} />
       </section>
 
-      <section className="mx-auto mt-20 grid max-w-6xl gap-10 px-4 md:grid-cols-3">
-        <Point title="Vos chiffres restent chez vous">
-          Chaque calcul s&apos;exécute dans votre navigateur. Les montants que vous saisissez ne sont pas envoyés à nos serveurs.
-        </Point>
-        <Point title="Des barèmes locaux">
-          AVS et LPP en Suisse, RRQ, TPS et TVQ au Québec, prélèvement à la source en France : chaque pays a ses propres règles.
-        </Point>
-        <Point title="Des formules expliquées">
-          Sous chaque outil, vous trouvez la méthode de calcul, des exemples chiffrés et les limites de l&apos;estimation.
-        </Point>
+      <section className="mx-auto mt-20 max-w-6xl px-4">
+        <h2 className="text-2xl font-bold tracking-tight">Pourquoi utiliser MonKalkulo ?</h2>
+        <div className="mt-6 grid gap-8 md:grid-cols-3">
+          <Pillar icon={Lock} title="Vos chiffres restent dans votre navigateur">
+            Chaque calcul s&apos;exécute sur votre appareil. Vos salaires, vos crédits et vos projets ne sont ni envoyés à nos serveurs, ni
+            enregistrés dans une base de données.
+          </Pillar>
+          <Pillar icon={Globe} title="Des barèmes locaux à jour">
+            AVS et impôt à la source en Suisse, RRQ et RQAP au Québec, règle des 35 % en France : chaque pays garde ses propres règles, avec
+            les barèmes 2026.
+          </Pillar>
+          <Pillar icon={Sigma} title="Des formules transparentes">
+            Sous chaque outil, vous trouvez la formule, des exemples chiffrés, des tableaux et les limites de l&apos;estimation. Vous pouvez
+            tout vérifier.
+          </Pillar>
+        </div>
       </section>
+
+      {guides.length > 0 && (
+        <section className="mx-auto mt-20 max-w-6xl px-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h2 className="text-2xl font-bold tracking-tight">Derniers guides du Blog</h2>
+            <Link href="/blog" className="inline-flex min-h-11 items-center gap-2 font-semibold text-trust hover:underline">Tous les guides <ArrowRight aria-hidden="true" className="size-4" /></Link>
+          </div>
+          <ul className="mt-4 grid gap-4 md:grid-cols-3">
+            {guides.map((p) => <li key={p.slug}><PostCard post={p} /></li>)}
+          </ul>
+        </section>
+      )}
     </>
   );
 }
 
-function Point({ title, children }: { title: string; children: React.ReactNode }) {
+function Pillar({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="font-semibold">{title}</h2>
+      <Icon aria-hidden="true" className="size-6 text-trust" />
+      <h3 className="mt-3 font-semibold">{title}</h3>
       <p className="mt-2 leading-7 text-slate-600">{children}</p>
     </div>
   );
 }
-
-// Aperçus calculés par les mêmes moteurs que les outils : ils suivent les barèmes.
-const SALARIES: { flag: FlagCode; gross: string; net: string }[] = [
-  { flag: 'FR', gross: `${formatMoney(3000, 'EUR', 0)} par mois`, net: `${formatMoney(computeFrance(36_000, 'non-cadre', 0).netBeforeTax / 12, 'EUR', 0)} net` },
-  { flag: 'CH', gross: `${formatMoney(7000, 'CHF', 0)} par mois`, net: `${formatMoney(computeSwiss(84_000, '35-44').net / 12, 'CHF', 0)} net` },
-  { flag: 'QC', gross: `${formatMoney(65_000, 'CAD', 0)} par an`, net: `${formatMoney(computeQuebec(65_000).netAnnual, 'CAD', 0)} net` },
-];
-const loan = computeLoan({ principal: 250_000, annualRate: 0.035, years: 20, insuranceRate: 0.0034, compounding: 'monthly' });
-const phone = lifeCost(1200, 2000, 'month', 35);
-
-const PREVIEWS: Record<string, React.ReactNode> = {
-  'salaire-brut-net': (
-    <span className="block divide-y divide-line border-t border-line">
-      {SALARIES.map((s) => (
-        <span key={s.flag} className="flex items-center gap-3 py-3">
-          <Flag code={s.flag} />
-          <span className="flex flex-1 flex-col sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-sm text-slate-600">{s.gross}</span>
-            <span className="text-lg font-semibold">{s.net}</span>
-          </span>
-        </span>
-      ))}
-    </span>
-  ),
-  'pret-immobilier': (
-    <span className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-line pt-3">
-      <span className="text-sm text-slate-600">{formatMoney(250_000, 'EUR', 0)} sur 20 ans à 3,5 %</span>
-      <span className="text-lg font-semibold">{formatMoney(loan.totalMonthly, 'EUR', 0)} par mois</span>
-    </span>
-  ),
-  'cout-en-heures-de-vie': phone && (
-    <span className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-slate-800 pt-3">
-      <span className="text-sm text-slate-300">
-        {formatMoney(1200, 'EUR', 0)} avec {formatMoney(2000, 'EUR', 0)} net par mois
-      </span>
-      <span className="text-2xl font-extrabold">{formatHours(phone.hours)} de travail</span>
-    </span>
-  ),
-};

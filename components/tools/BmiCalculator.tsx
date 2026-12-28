@@ -35,7 +35,7 @@ export function BmiCalculator() {
   const [activity, setActivity] = useState<ActivityId>('light');
 
   const metric = units === 'metric';
-  // Données de santé : écrites après « # », jamais envoyées au serveur ni jointes aux messages publics.
+  // Données de santé : jamais jointes aux messages publics.
   const sharePath = useUrlState(PATH, {
     unites: choiceParam(units, setUnits, { metric: 'metrique', imperial: 'imperial' }),
     taille: when(metric, numberParam(cm)),
@@ -46,7 +46,7 @@ export function BmiCalculator() {
     age: numberParam(age),
     sexe: choiceParam(sex, setSex, { female: 'femme', male: 'homme' }),
     activite: choiceParam(activity, setActivity, ACTIVITY_CODES),
-  }, true);
+  });
 
   const heightCm = metric ? cm.value : (ft.value * 12 + inches.value) * IN_TO_CM;
   const weightKg = metric ? kg.value : lb.value * LB_TO_KG;

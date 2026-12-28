@@ -5,13 +5,13 @@ import type { CompoundYear } from '@/lib/calc/compound';
 import { formatMoney, formatNumber, type Currency } from '@/lib/format';
 
 /** Arrondit le haut de l'axe à 1, 2, 2,5 ou 5 × 10ⁿ. */
-function niceMax(value: number): number {
+export function niceMax(value: number): number {
   if (value <= 0) return 1;
   const power = 10 ** Math.floor(Math.log10(value));
   return ([1, 2, 2.5, 5, 10].find((s) => s * power >= value) ?? 10) * power;
 }
 
-function compact(n: number): string {
+export function compact(n: number): string {
   const [divisor, suffix] = n >= 1e9 ? [1e9, 'Md'] : n >= 1e6 ? [1e6, 'M'] : n >= 1e4 ? [1e3, 'k'] : [1, ''];
   const v = n / divisor;
   return `${formatNumber(v, Number.isInteger(v) ? 0 : v * 10 === Math.round(v * 10) ? 1 : 2)}${suffix && `\u00a0${suffix}`}`;

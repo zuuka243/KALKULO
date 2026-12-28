@@ -115,7 +115,10 @@ test('Coût en temps de vie', () => {
 });
 
 test('Recherche instantanée', () => {
-  assert.equal(searchTools('').length, 10);
+  assert.equal(searchTools('').length, 16);
+  assert.ok(searchTools('suisse').some((t) => t.slug === 'capacite-emprunt'));
+  assert.ok(!searchTools('quebec').some((t) => t.slug === 'mot-de-passe'));
+  assert.equal(searchTools('loyer appartement')[0]?.slug, 'louer-ou-acheter');
   assert.equal(searchTools('pret')[0]?.slug, 'pret-immobilier');
   assert.equal(searchTools('  PRÊT ')[0]?.slug, 'pret-immobilier');
   assert.equal(searchTools('avs lpp')[0]?.slug, 'salaire-brut-net');

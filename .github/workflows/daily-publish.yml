@@ -1,0 +1,17 @@
+# Recompile et republie le site chaque matin : les articles de blog arrivés à leur date paraissent.
+name: Publication quotidienne
+
+on:
+  schedule:
+    # 6 h UTC, soit 7 h à Paris l'hiver et 8 h l'été. GitHub peut démarrer avec un peu de retard.
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Même compilation que lors d'un push (npm run build, puis out/ vers hostinger-deploy) :
+# les réglages du site ne sont ainsi écrits qu'à un seul endroit.
+jobs:
+  publier:
+    uses: ./.github/workflows/build-for-hostinger.yml

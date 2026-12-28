@@ -4,7 +4,7 @@ import { ToolCard } from './ToolCard';
 
 /**
  * Maillage interne : trois outils choisis en cartes, puis tous les autres par
- * thème. Chaque calculateur pointe ainsi vers les neuf autres et les catégories.
+ * thème. Chaque calculateur pointe ainsi vers tous les autres et vers les catégories.
  */
 export function RelatedCalculators({ tool }: { tool: Tool }) {
   const featured = similarTools(tool);

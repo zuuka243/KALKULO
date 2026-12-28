@@ -5,6 +5,7 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
 import { ADS_ENABLED, AD_CLIENT } from '@/lib/ads';
+import { getPublishedPosts } from '@/lib/blog';
 import { organizationLd, publisherRef } from '@/lib/seo';
 import { SITE, absoluteUrl } from '@/lib/site';
 import './globals.css';
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">
           Aller au contenu
         </a>
-        <Header />
+        <Header showBlog={getPublishedPosts().length > 0} />
         <main id="contenu">{children}</main>
         <Footer />
         <JsonLd data={organizationLd} />

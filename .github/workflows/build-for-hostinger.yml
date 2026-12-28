@@ -4,6 +4,8 @@ name: Build pour Hostinger
 on:
   push:
     branches: [main]
+  # Réutilisé chaque matin par daily-publish.yml.
+  workflow_call:
 
 permissions:
   contents: write

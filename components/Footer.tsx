@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { getPublishedPosts } from '@/lib/blog';
 import { COMPANY_INFO } from '@/lib/company';
 import { LEGAL_PAGES } from '@/lib/site';
 import { LIVE_TOOLS, toolPath } from '@/lib/tools';
@@ -12,11 +13,12 @@ const identifiers = [
 
 /** Chiffres proportionnels : les chiffres tabulaires du site écartent les tirets (numéros officiels, « tout-en-un »). */
 export function Footer() {
-  const legal = LEGAL_PAGES.filter((p) => p.live);
+  const blog = getPublishedPosts().length > 0 ? [{ href: '/blog', label: 'Blog & Guides' }] : [];
+  const legal = [...blog, ...LEGAL_PAGES.filter((p) => p.live)];
   return (
     <footer className="mt-24 border-t border-line bg-white text-slate-600 proportional-nums">
       <div className="mx-auto max-w-6xl px-4 py-12">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-[1fr_1.8fr_1fr]">
           <div>
             <Logo />
             <p className="mt-4 max-w-sm text-sm leading-6">
@@ -24,8 +26,8 @@ export function Footer() {
             </p>
           </div>
           <nav aria-label="Outils">
-            <p className="font-semibold text-navy">Outils</p>
-            <ul className="mt-3 text-sm">
+            <p className="font-semibold text-navy"><Link href="/outils" className="hover:underline">Nos outils</Link></p>
+            <ul className="mt-3 grid text-sm sm:grid-cols-2 sm:gap-x-6">
               {LIVE_TOOLS.map((t) => (
                 <li key={t.slug}>
                   <Link href={toolPath(t)} className="inline-block py-1.5 hover:text-navy hover:underline">{t.name}</Link>

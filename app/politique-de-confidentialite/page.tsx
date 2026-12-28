@@ -49,14 +49,17 @@ export default function Page() {
       <p>Pour que vous puissiez enregistrer ou partager un calcul, la plupart des outils inscrivent vos valeurs dans l&apos;adresse de la page :</p>
       <ul>
         <li>
-          <strong>Outils financiers, pourcentages, durées et coût en heures de vie :</strong> les valeurs suivent le signe « ? ». Si vous
-          rechargez la page ou ouvrez un lien de simulation, cette adresse parvient à notre hébergeur, comme pour tout site, et peut
-          figurer dans ses journaux techniques. Si la publicité est active, Google peut aussi recevoir l&apos;adresse de la page.
+          <strong>Tous les outils concernés :</strong> les valeurs suivent le signe « # ». Le navigateur n&apos;envoie pas cette partie à
+          notre hébergeur, même quand vous rechargez la page ou ouvrez un lien de simulation. Si la publicité est active, le script de
+          Google chargé dans la page peut toutefois lire l&apos;adresse complète.
         </li>
         <li>
-          <strong>IMC et calories :</strong> les valeurs suivent le signe « # ». Le navigateur n&apos;envoie pas cette partie à notre
-          hébergeur, et nos messages de partage ne la contiennent pas. Seul le bouton « Copier le lien de ma simulation » l&apos;inclut. La page IMC et
-          calories n&apos;affiche aucune annonce Google et ne charge pas son script.
+          <strong>Anciens liens :</strong> un lien de simulation créé avant le 28 décembre 2026 peut contenir les valeurs après le signe
+          « ? ». Il fonctionne encore, mais cette adresse parvient alors à notre hébergeur et peut figurer dans ses journaux techniques.
+        </li>
+        <li>
+          <strong>IMC et calories :</strong> nos messages de partage ne contiennent pas vos valeurs. Seul le bouton « Copier le lien de
+          ma simulation » les inclut. La page IMC et calories n&apos;affiche aucune annonce Google et ne charge pas son script.
         </li>
         <li>
           <strong>Âge :</strong> votre date de naissance n&apos;est pas inscrite dans l&apos;adresse pendant le calcul. Elle figure

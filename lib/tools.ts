@@ -5,6 +5,18 @@
  */
 export type CategorySlug = 'finance' | 'calcul' | 'sante' | 'dates' | 'texte' | 'lifestyle';
 
+/** Regroupement par usage, pour les filtres de l'accueil. */
+export const THEMES = {
+  finance: 'Finance',
+  immobilier: 'Immobilier',
+  pratique: 'Vie pratique',
+  'sante-temps': 'Santé & Temps',
+} as const;
+export type Theme = keyof typeof THEMES;
+
+export const COUNTRY_NAMES = { FR: 'France', CH: 'Suisse', QC: 'Québec', BE: 'Belgique' } as const;
+export type CountryCode = keyof typeof COUNTRY_NAMES;
+
 export interface Category {
   slug: CategorySlug;
   name: string;
@@ -23,6 +35,9 @@ export interface Tool {
   metaDescription: string;
   tagline: string;
   keywords: string[];
+  theme: Theme;
+  /** Pays dont l'outil applique les règles ou la monnaie ; absent pour un outil universel. */
+  countries?: CountryCode[];
   popular?: boolean;
   /** Outils proposés en bas de page ; à défaut, ceux de la même catégorie. */
   related?: string[];
@@ -30,12 +45,12 @@ export interface Tool {
 }
 
 export const CATEGORIES: Category[] = [
-  { slug: 'finance', name: 'Finance', title: 'Calculateurs financiers gratuits', description: 'Salaire net, prêt immobilier, intérêts composés, TVA et taxes : des simulateurs gratuits pour la France, la Suisse, le Québec et la Belgique.' },
+  { slug: 'finance', name: 'Finance', title: 'Calculateurs financiers gratuits', description: 'Salaire net, crédit et achat immobilier, épargne, TJM, TVA : des simulateurs gratuits pour la France, la Suisse, le Québec et la Belgique.' },
   { slug: 'calcul', name: 'Calcul', title: 'Outils de calcul gratuits', description: "Calculez un pourcentage, une hausse, une baisse ou un prix après remise, avec les formules et des exemples. Gratuit et sans inscription." },
   { slug: 'sante', name: 'Santé', title: 'Calculateurs santé gratuits', description: "Calculez votre IMC et estimez vos besoins caloriques, en kilos ou en livres, avec les repères de l'OMS. Gratuit, confidentiel et sans inscription." },
   { slug: 'dates', name: 'Dates et temps', title: 'Calculateurs de dates gratuits', description: 'Comptez les jours entre deux dates, les jours ouvrés du lundi au vendredi et votre âge exact. Gratuit, instantané et sans inscription.' },
   { slug: 'texte', name: 'Texte et sécurité', title: 'Outils texte et sécurité gratuits', description: 'Comptez les mots et les caractères d’un texte, testez la force d’un mot de passe et créez-en un plus sûr. Tout reste dans votre navigateur.' },
-  { slug: 'lifestyle', name: 'Lifestyle', title: 'Outils du quotidien gratuits', description: 'Découvrez combien d’heures de travail coûte un achat, en euros, en francs suisses ou en dollars canadiens. Un autre regard sur vos dépenses.' },
+  { slug: 'lifestyle', name: 'Lifestyle', title: 'Outils du quotidien gratuits', description: 'Convertissez un achat en heures de travail et calculez le coût d’un trajet en voiture, en euros, en francs suisses ou en dollars canadiens.' },
 ];
 
 export const TOOLS: Tool[] = [
@@ -50,6 +65,9 @@ export const TOOLS: Tool[] = [
     tagline: 'Votre salaire net en France, en Suisse et au Québec, cotisation par cotisation.',
     keywords: ['paie', 'cotisations', 'AVS', 'LPP', 'RRQ', 'impôt', 'prélèvement à la source', 'cadre', 'fiche de paie', 'revenu'],
     popular: true,
+    theme: 'finance',
+    countries: ['FR', 'CH', 'QC'],
+    related: ['comparateur-offre-emploi', 'tjm-freelance', 'cout-en-heures-de-vie'],
     live: true,
   },
   {
@@ -63,6 +81,54 @@ export const TOOLS: Tool[] = [
     tagline: "Mensualité, coût des intérêts, assurance et tableau d'amortissement.",
     keywords: ['crédit', 'hypothèque', 'mensualité', 'emprunt', 'maison', 'amortissement', 'assurance emprunteur', 'taux'],
     popular: true,
+    theme: 'immobilier',
+    countries: ['FR', 'CH', 'QC'],
+    related: ['capacite-emprunt', 'louer-ou-acheter', 'rentabilite-locative'],
+    live: true,
+  },
+  {
+    slug: 'capacite-emprunt',
+    category: 'finance',
+    name: "Capacité d'emprunt",
+    h1: "Calculateur de capacité d'emprunt immobilier : France, Suisse et Québec",
+    metaTitle: "Capacité d'emprunt immobilier : France, Suisse, Québec",
+    metaDescription:
+      "Combien pouvez-vous emprunter ? Règle des 35 % en France, charges théoriques à 5 % en Suisse, ratios ABD et ATD au Québec. Gratuit, sans inscription.",
+    tagline: 'Le montant que la banque peut vous prêter, selon les règles de votre pays.',
+    keywords: ['crédit', 'hypothèque', 'endettement', '35 %', 'HCSF', 'ABD', 'ATD', 'apport', 'fonds propres', 'banque', 'maison', 'achat'],
+    theme: 'immobilier',
+    countries: ['FR', 'CH', 'QC'],
+    related: ['pret-immobilier', 'louer-ou-acheter', 'salaire-brut-net'],
+    live: true,
+  },
+  {
+    slug: 'louer-ou-acheter',
+    category: 'finance',
+    name: 'Louer ou acheter',
+    h1: 'Louer ou acheter : le simulateur qui calcule votre point mort',
+    metaTitle: 'Louer ou acheter ? Simulateur et année de rentabilité',
+    metaDescription:
+      "Trouvez l'année où l'achat devient plus avantageux que la location et comparez les patrimoines à 5, 10, 15 et 20 ans. Gratuit et sans inscription.",
+    tagline: "L'année où l'achat dépasse la location, et le patrimoine dans les deux cas.",
+    keywords: ['loyer', 'propriétaire', 'locataire', 'résidence principale', 'point mort', 'immobilier', 'patrimoine', 'maison', 'appartement'],
+    theme: 'immobilier',
+    countries: ['FR', 'CH', 'QC'],
+    related: ['capacite-emprunt', 'pret-immobilier', 'interets-composes'],
+    live: true,
+  },
+  {
+    slug: 'rentabilite-locative',
+    category: 'finance',
+    name: 'Rentabilité locative',
+    h1: 'Calculateur de rentabilité locative : brute, nette et cashflow',
+    metaTitle: 'Rentabilité locative nette et cashflow : calculateur',
+    metaDescription:
+      'Calculez la rentabilité brute et nette de charges et le cashflow mensuel d’un investissement locatif, vacance et crédit compris. Gratuit, sans inscription.',
+    tagline: 'Rendement brut, rendement net et cashflow mensuel d’un bien loué.',
+    keywords: ['investissement', 'locatif', 'rendement', 'loyer', 'cash-flow', 'immobilier', 'vacance', 'PNO', 'taxe foncière', 'bailleur'],
+    theme: 'immobilier',
+    countries: ['FR', 'CH', 'QC'],
+    related: ['pret-immobilier', 'capacite-emprunt', 'interets-composes'],
     live: true,
   },
   {
@@ -76,6 +142,8 @@ export const TOOLS: Tool[] = [
     tagline: 'Visualisez la part de vos versements et celle des intérêts, année par année.',
     keywords: ['épargne', 'placement', 'bourse', 'ETF', 'retraite', 'indépendance financière', 'capital', 'rendement'],
     popular: true,
+    theme: 'finance',
+    related: ['louer-ou-acheter', 'salaire-brut-net', 'cout-en-heures-de-vie'],
     live: true,
   },
   {
@@ -89,6 +157,39 @@ export const TOOLS: Tool[] = [
     tagline: 'HT vers TTC et TTC vers HT, avec les taux officiels de quatre pays.',
     keywords: ['TVA', 'TPS', 'TVQ', 'hors taxes', 'taxe', 'facture', 'prix', 'MWST'],
     popular: true,
+    theme: 'finance',
+    countries: ['FR', 'CH', 'QC', 'BE'],
+    related: ['tjm-freelance', 'calculateur-pourcentage', 'salaire-brut-net'],
+    live: true,
+  },
+  {
+    slug: 'tjm-freelance',
+    category: 'finance',
+    name: 'TJM et revenu freelance',
+    h1: 'Calculateur de TJM freelance : du tarif journalier au revenu net',
+    metaTitle: 'Calculateur TJM freelance 2026 : France, Suisse, Québec',
+    metaDescription:
+      'Convertissez votre TJM en revenu net, ou trouvez le tarif minimum à facturer : micro, EURL, SASU, raison individuelle, Sàrl, travailleur autonome.',
+    tagline: 'Du tarif journalier au revenu net, ou du revenu voulu au tarif à facturer.',
+    keywords: ['indépendant', 'taux journalier', 'micro-entreprise', 'auto-entrepreneur', 'EURL', 'SASU', 'Sàrl', 'autonome', 'incorporé', 'facturer', 'honoraires'],
+    theme: 'finance',
+    countries: ['FR', 'CH', 'QC'],
+    related: ['calculateur-tva', 'salaire-brut-net', 'comparateur-offre-emploi'],
+    live: true,
+  },
+  {
+    slug: 'comparateur-offre-emploi',
+    category: 'finance',
+    name: "Comparateur d'offres d'emploi",
+    h1: "Comparateur d'offres d'emploi : France, Suisse ou Québec",
+    metaTitle: "Comparer deux offres d'emploi : France, Suisse, Québec",
+    metaDescription:
+      'Comparez deux salaires bruts entre la France, la Suisse et le Québec : net après impôt, assurance maladie et pouvoir d’achat. Gratuit, sans inscription.',
+    tagline: "Deux salaires comparés après impôt, cotisations et coût de la vie.",
+    keywords: ['salaire', 'expatriation', 'travailler', 'étranger', 'coût de la vie', 'pouvoir d’achat', 'EUR', 'CHF', 'CAD', 'change', 'devise', 'impôt', 'LAMal'],
+    theme: 'finance',
+    countries: ['FR', 'CH', 'QC'],
+    related: ['salaire-brut-net', 'cout-en-heures-de-vie', 'tjm-freelance'],
     live: true,
   },
   {
@@ -101,7 +202,8 @@ export const TOOLS: Tool[] = [
     tagline: "X % de Y, variation entre deux valeurs et prix après remise.",
     keywords: ["solde", "remise", "réduction", "variation", "augmentation", "rabais", "promotion"],
     popular: true,
-    related: ["calculateur-tva", "cout-en-heures-de-vie", "salaire-brut-net"],
+    theme: 'pratique',
+    related: ['calculateur-tva', 'cout-en-heures-de-vie', 'cout-trajet'],
     live: true,
   },
   {
@@ -114,6 +216,7 @@ export const TOOLS: Tool[] = [
     tagline: "Votre IMC sur l'échelle de l'OMS et votre métabolisme de base.",
     keywords: ["poids", "BMI", "calories", "métabolisme", "taille", "corpulence", "kcal"],
     related: ["calculateur-pourcentage", "difference-dates", "cout-en-heures-de-vie"],
+    theme: 'sante-temps',
     live: true,
   },
   {
@@ -126,6 +229,7 @@ export const TOOLS: Tool[] = [
     tagline: "Jours totaux, jours ouvrés et âge exact.",
     keywords: ["jours ouvrés", "âge", "durée", "calendrier", "anniversaire", "délai", "naissance"],
     related: ["cout-en-heures-de-vie", "compteur-mots", "calculateur-pourcentage"],
+    theme: 'sante-temps',
     live: true,
   },
   {
@@ -138,6 +242,7 @@ export const TOOLS: Tool[] = [
     tagline: "Temps de lecture et limites de X, LinkedIn et Instagram.",
     keywords: ["texte", "signes", "twitter", "rédaction", "instagram", "linkedin", "lecture"],
     related: ["mot-de-passe", "calculateur-pourcentage", "difference-dates"],
+    theme: 'pratique',
     live: true,
   },
   {
@@ -150,6 +255,7 @@ export const TOOLS: Tool[] = [
     tagline: "Évaluez la force de vos mots de passe et créez-en de plus sûrs.",
     keywords: ["sécurité", "password", "entropie", "piratage", "générateur", "craquage"],
     related: ["compteur-mots", "difference-dates", "calculateur-pourcentage"],
+    theme: 'pratique',
     live: true,
   },
   {
@@ -162,7 +268,23 @@ export const TOOLS: Tool[] = [
     tagline: "Le prix d'un achat converti en heures de travail.",
     keywords: ["achat", "heures", "travail", "budget", "temps", "tiktok", "dépense"],
     popular: true,
-    related: ["salaire-brut-net", "interets-composes", "calculateur-pourcentage"],
+    theme: 'pratique',
+    related: ['cout-trajet', 'salaire-brut-net', 'interets-composes'],
+    live: true,
+  },
+  {
+    slug: 'cout-trajet',
+    category: 'lifestyle',
+    name: "Coût d'un trajet",
+    h1: "Calculateur du coût d'un trajet : essence, diesel ou électrique",
+    metaTitle: "Coût d'un trajet en voiture : essence, diesel, électrique",
+    metaDescription:
+      "Calculez le coût d'un trajet en voiture : carburant ou recharge, péages et part de chaque passager. En euros, francs suisses ou dollars canadiens.",
+    tagline: 'Carburant ou recharge, péages et part de chaque passager.',
+    keywords: ['voiture', 'carburant', 'essence', 'diesel', 'électrique', 'recharge', 'péage', 'covoiturage', 'kilomètres', 'consommation', 'route'],
+    theme: 'pratique',
+    countries: ['FR', 'CH', 'QC'],
+    related: ['cout-en-heures-de-vie', 'calculateur-pourcentage', 'difference-dates'],
     live: true,
   },
 ];

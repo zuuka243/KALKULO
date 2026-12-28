@@ -60,10 +60,10 @@ export const when = (active: boolean, param: UrlParam): UrlParam => (active ? pa
  * paramètres sont appliqués avant l'affichage suivant. L'adresse reste propre
  * tant que rien n'a changé. `path` se termine par « / », comme les pages exportées.
  *
- * `confidential` écrit après « # » : cette partie n'est pas envoyée au serveur.
- * Un lien qui contient une valeur `linkOnly` place aussi toute la simulation après « # ».
+ * La simulation est écrite après « # » : le navigateur n'envoie jamais cette partie au serveur.
+ * Les anciens liens en « ?… » restent lus.
  */
-export function useUrlState(path: string, params: Record<string, UrlParam>, confidential = false): string {
+export function useUrlState(path: string, params: Record<string, UrlParam>): string {
   const entries = Object.entries(params);
   const toQuery = (list: typeof entries) => buildQuery(Object.fromEntries(list.map(([k, p]) => [k, p.value])));
   const query = toQuery(entries.filter(([, p]) => !p.linkOnly));
@@ -82,7 +82,7 @@ export function useUrlState(path: string, params: Record<string, UrlParam>, conf
       if (!found.some(({ param }) => param.linkOnly)) return;
       // Avant tout effet, donc avant l'insertion du script publicitaire (voir AdsScript).
       const visible = buildQuery(Object.fromEntries(found.filter(({ param }) => !param.linkOnly).map(({ key, raw }) => [key, raw])));
-      window.history.replaceState(window.history.state, '', nextUrl({ path, search: window.location.search, hash, keys: keys.split(' '), query: visible, confidential: false }));
+      window.history.replaceState(window.history.state, '', nextUrl({ path, search: window.location.search, hash, keys: keys.split(' '), query: visible }));
     };
     load(window.location.search, window.location.hash);
     // Lien de simulation collé alors que l'outil est déjà ouvert : la page n'est pas rechargée.
@@ -100,10 +100,10 @@ export function useUrlState(path: string, params: Record<string, UrlParam>, conf
       const { pathname, search, hash } = window.location;
       if (withSlash(pathname) !== path) return;
       written.current = query;
-      window.history.replaceState(window.history.state, '', nextUrl({ path, search, hash, keys: keys.split(' '), query, confidential }));
+      window.history.replaceState(window.history.state, '', nextUrl({ path, search, hash, keys: keys.split(' '), query }));
     }, 350);
     return () => clearTimeout(timer);
-  }, [path, query, keys, confidential]);
+  }, [path, query, keys]);
 
-  return shared ? `${path}${confidential || shared !== query ? '#' : '?'}${shared}` : path;
+  return shared ? `${path}#${shared}` : path;
 }

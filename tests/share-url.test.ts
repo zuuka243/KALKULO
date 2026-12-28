@@ -20,13 +20,13 @@ test('un nombre invalide dans un lien est ignoré', () => {
 });
 
 test("l'adresse garde les paramètres inconnus et remplace ceux de l'outil", () => {
-  const base = { path: '/x', keys: ['prix', 'poids'], confidential: false };
-  assert.equal(nextUrl({ ...base, search: '?utm_source=a&prix=1', hash: '#guide', query: 'prix=2' }), '/x?utm_source=a&prix=2#guide');
-  assert.equal(nextUrl({ ...base, search: '', hash: '#poids=70', query: 'prix=2' }), '/x?prix=2');
+  const base = { path: '/x', keys: ['prix', 'poids'] };
+  assert.equal(nextUrl({ ...base, search: '?utm_source=a&prix=1', hash: '#guide', query: 'prix=2' }), '/x?utm_source=a#prix=2');
+  assert.equal(nextUrl({ ...base, search: '', hash: '#poids=70', query: 'prix=2' }), '/x#prix=2');
 });
 
-test('une simulation confidentielle ne laisse rien avant le #', () => {
-  assert.equal(nextUrl({ path: '/x', search: '?poids=70', hash: '', keys: ['poids'], query: 'poids=71', confidential: true }), '/x#poids=71');
+test('une simulation ne laisse rien avant le #', () => {
+  assert.equal(nextUrl({ path: '/x', search: '?poids=70', hash: '', keys: ['poids'], query: 'poids=71' }), '/x#poids=71');
 });
 
 test('chaque outil recommande trois autres outils publiés', () => {
@@ -39,7 +39,7 @@ test('chaque outil recommande trois autres outils publiés', () => {
 
 test('une date de naissance lue dans un lien est effacée de l\'adresse, le reste est gardé', () => {
   assert.equal(
-    nextUrl({ path: '/d/', search: '?utm_source=x', hash: '#calcul=age&naissance=1985-04-12&au=2026-12-25', keys: ['calcul', 'naissance', 'au'], query: 'calcul=age', confidential: false }),
-    '/d/?utm_source=x&calcul=age',
+    nextUrl({ path: '/d/', search: '?utm_source=x', hash: '#calcul=age&naissance=1985-04-12&au=2026-12-25', keys: ['calcul', 'naissance', 'au'], query: 'calcul=age' }),
+    '/d/?utm_source=x#calcul=age',
   );
 });

@@ -98,6 +98,28 @@
   .prose-k ul {
     @apply my-4 list-disc space-y-2 pl-5 leading-7 text-slate-700;
   }
+  .prose-k ol {
+    @apply my-4 list-decimal space-y-2 pl-5 leading-7 text-slate-700;
+  }
+  .prose-k blockquote {
+    @apply my-6 rounded-lg border border-line bg-trust-soft px-4 text-navy;
+  }
+  .prose-k .table-scroll {
+    @apply my-6 block overflow-x-auto rounded-lg border border-line bg-white;
+  }
+  .prose-k table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+  .prose-k thead th {
+    @apply bg-slate-50 px-4 py-3 align-bottom font-semibold text-navy;
+  }
+  .prose-k tbody th,
+  .prose-k td {
+    @apply min-w-28 border-t border-line px-4 py-3 align-top font-normal text-slate-700;
+  }
+  .prose-k tbody th {
+    @apply font-medium text-navy;
+  }
   .prose-k strong {
     @apply font-semibold text-navy;
   }
