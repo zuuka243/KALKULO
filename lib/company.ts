@@ -21,6 +21,8 @@ export interface CompanyInfo {
   email: string;
   phone: string;
   hostingProvider: string;
+  /** Représentant dans l'Union européenne (RGPD, article 27). */
+  euRepresentative: { name: string; address: string };
   copyrightYear: number;
 }
 
@@ -47,6 +49,7 @@ export const COMPANY_INFO: CompanyInfo = {
   email: 'contact@monkalkulo.com',
   phone: '+243 999 178 605',
   hostingProvider: 'Hostinger International Ltd. (61 Lordou Vironos Street, 6023 Larnaca, Chypre)',
+  euRepresentative: { name: 'Gloire MUSIMWA BALOLAGE', address: 'Markgravelei 142, 2018 Anvers, Belgique' },
   // Année du build : chaque mise en ligne l'actualise.
   copyrightYear: new Date().getFullYear(),
 };

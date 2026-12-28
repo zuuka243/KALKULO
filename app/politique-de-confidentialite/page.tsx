@@ -37,6 +37,12 @@ export default function Page() {
         Responsable de la protection des renseignements personnels, au sens de la Loi 25 :{' '}
         {COMPANY_INFO.director}, président, joignable à la même adresse.
       </p>
+      <p>
+        Représentant dans l&apos;Union européenne, au sens de l&apos;article 27 du RGPD :{' '}
+        <strong>{COMPANY_INFO.euRepresentative.name}</strong>, {COMPANY_INFO.euRepresentative.address}. Si vous vous trouvez dans
+        l&apos;Union européenne, vous pouvez lui écrire à cette adresse, ou nous contacter directement, pour toute question sur vos
+        données.
+      </p>
 
       <h2>Les données que vous saisissez</h2>
       <p>
