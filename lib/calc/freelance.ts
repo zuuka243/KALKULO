@@ -3,7 +3,7 @@ import { CH, QC, computeSwiss } from './salary.ts';
 export type FreelanceStatus = 'fr-micro' | 'fr-eurl' | 'fr-sasu' | 'ch-raison' | 'ch-sarl' | 'qc-autonome' | 'qc-inc';
 export type MicroActivity = 'liberal' | 'services' | 'vente';
 
-/** Micro-entreprise 2026 : cotisations sur le chiffre d'affaires, plafond du régime et seuil de franchise de TVA. */
+/** Micro-entreprise 2027 : cotisations sur le chiffre d'affaires, plafond du régime et seuil de franchise de TVA. */
 export const MICRO: Record<MicroActivity, { rate: number; ceiling: number; vatThreshold: number }> = {
   liberal: { rate: 0.256, ceiling: 83_600, vatThreshold: 37_500 },
   services: { rate: 0.212, ceiling: 83_600, vatThreshold: 37_500 },
@@ -13,10 +13,10 @@ export const MICRO: Record<MicroActivity, { rate: number; ceiling: number; vatTh
 /** Ordres de grandeur : cotisations rapportées au revenu net versé, tout le bénéfice étant versé en rémunération. */
 export const FR_COMPANY = { 'fr-eurl': 0.45, 'fr-sasu': 0.8 } as const;
 
-/** AVS/AI/APG des indépendants, 2026. */
-export const CH_SELF = { rate: 0.1, minRate: 0.05371, from: 10_100, fullFrom: 60_500, minimum: 530, familyFund: 0.0225, vatThreshold: 100_000 } as const;
+/** AVS/AI/APG des indépendants, 2027. */
+export const CH_SELF = { rate: 0.1, minRate: 0.05371, from: 10_300, fullFrom: 61_500, minimum: 541, familyFund: 0.0225, vatThreshold: 100_000 } as const;
 
-/** Cotisations des travailleurs autonomes et des employeurs, Québec 2026. */
+/** Cotisations des travailleurs autonomes et des employeurs, Québec 2027. */
 export const QC_SELF = { qpip: 0.00764, employerQpip: 0.00602, healthFund: 0.0165, taxThreshold: 30_000 } as const;
 
 export function swissSelfContribution(income: number): number {

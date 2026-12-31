@@ -1,5 +1,6 @@
 ---
 title: "S'installer au Québec en 2026 : comprendre sa fiche de paie (RRQ, RQAP, AE et impôts)"
+seoTitle: "Fiche de paie au Québec : RRQ, RQAP et impôts"
 slug: fiche-de-paie-quebec-rrq-rqap-impot-2026
 excerpt: "Chaque ligne d'un talon de paie québécois expliquée, avec un exemple complet à 65 000 $ et les plafonds 2026 qui font varier votre net en cours d'année."
 publishedAt: 2026-12-31
@@ -95,6 +96,8 @@ Une dernière vérification est utile : comparez le total cumulé depuis janvier
 ## Ce qui change au 1er janvier 2027
 
 Les taux de cet article sont ceux de 2026. En 2027, le plafond principal du RRQ passe à 76 700 $ et le plafond supplémentaire à 87 400 $. Le maximum assurable du RQAP monte à 106 000 $, avec un taux inchangé de 0,430 %. L'assurance-emploi s'applique jusqu'à 70 800 $, au taux de 1,29 % au Québec.
+
+Nos outils appliquent les barèmes 2027 : leurs résultats diffèrent donc un peu des exemples ci-dessus.
 
 ## Vérifier sa paie en deux minutes
 

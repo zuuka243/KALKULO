@@ -1,5 +1,6 @@
 ---
 title: "Mouvement FIRE : calculer son chiffre d'indépendance financière avec la règle des 4 %"
+seoTitle: "Mouvement FIRE : la règle des 4 % expliquée"
 slug: mouvement-fire-francophonie-regle-des-4-pourcent
 excerpt: "Multiplier ses dépenses annuelles par 25 : la formule est simple, ses limites le sont moins. Calculs, durées et adaptations à la France, à la Suisse et au Québec."
 publishedAt: 2027-01-20

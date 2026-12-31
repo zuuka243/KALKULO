@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { Post } from './blog';
 import { COMPANY_INFO } from './company';
-import { SITE, absoluteUrl } from './site';
+import { FEED_PATH, SITE, absoluteUrl } from './site';
 import { LIVE_TOOLS, getCategory, toolPath, type Tool } from './tools';
 
 export interface Faq {
@@ -14,12 +14,13 @@ export interface Crumb {
   path: string;
 }
 
-export function pageMetadata(o: { title: string; description: string; path: string; ogSlug: string }): Metadata {
+/** `seoTitle` : titre court pour Google ; `title` reste celui des cartes de partage. */
+export function pageMetadata(o: { title: string; seoTitle?: string; description: string; path: string; ogSlug: string }): Metadata {
   const image = { url: `/og/${o.ogSlug}.png`, width: 1200, height: 630, alt: o.title };
   return {
-    title: o.title,
+    title: o.seoTitle ?? o.title,
     description: o.description,
-    alternates: { canonical: absoluteUrl(o.path) },
+    alternates: { canonical: absoluteUrl(o.path), types: { 'application/rss+xml': [{ url: `${SITE.url}${FEED_PATH}`, title: 'Blog Kalkulo' }] } },
     openGraph: { type: 'website', siteName: SITE.name, title: o.title, description: o.description, url: absoluteUrl(o.path), locale: 'fr_FR', alternateLocale: ['fr_CH', 'fr_CA', 'fr_BE'], images: [image] },
     twitter: { card: 'summary_large_image', title: o.title, description: o.description, images: [image.url] },
   };
@@ -81,14 +82,14 @@ export const faqLd = (faqs: Faq[]) => ({
   })),
 });
 
-export const postLd = (post: Post) => ({
+export const postLd = (post: Post, photo?: string) => ({
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: post.title,
   description: post.excerpt,
   url: absoluteUrl(`/blog/${post.slug}`),
   mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
-  image: `${SITE.url}/og/blog-${post.slug}.png`,
+  image: [...(photo ? [`${SITE.url}${photo}`] : []), `${SITE.url}/og/blog-${post.slug}.png`],
   datePublished: post.publishedAt,
   dateModified: post.publishedAt,
   articleSection: post.category,

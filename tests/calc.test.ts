@@ -67,27 +67,27 @@ test('Salaire France', () => {
 
 test('Salaire Suisse : 84 000 CHF, 35-44 ans', () => {
   const r = computeSwiss(84_000, '35-44');
-  near(r.coordinatedSalary, 57_540);
-  near(r.contributions, 4452 + 924 + 1008 + 2877);
+  near(r.coordinatedSalary, 57_120);
+  near(r.contributions, 4452 + 924 + 1008 + 2856);
 });
 
 test('Salaire Suisse : seuils et plafonds', () => {
-  assert.equal(computeSwiss(22_679, '25-34').coordinatedSalary, 0);
-  assert.equal(computeSwiss(22_680, '25-34').coordinatedSalary, 3_780);
-  assert.equal(computeSwiss(200_000, '55-65').coordinatedSalary, 64_260);
-  assert.equal(computeSwiss(200_000, '55-65', true).coordinatedSalary, 173_540);
+  assert.equal(computeSwiss(23_039, '25-34').coordinatedSalary, 0);
+  assert.equal(computeSwiss(23_040, '25-34').coordinatedSalary, 3_840);
+  assert.equal(computeSwiss(200_000, '55-65').coordinatedSalary, 65_280);
+  assert.equal(computeSwiss(200_000, '55-65', true).coordinatedSalary, 173_120);
   near(computeSwiss(200_000, '55-65').lines[1]!.amount, 1630.2);
 });
 
-test('Québec : cotisations maximales officielles 2026', () => {
+test('Québec : cotisations maximales officielles 2027', () => {
   const r = computeQuebec(150_000);
-  near(r.lines[0]!.amount, 4479.3 + 416);
-  near(r.lines[1]!.amount, 895.7);
-  near(r.lines[2]!.amount, 442.9);
+  near(r.lines[0]!.amount, 4611.6 + 428);
+  near(r.lines[1]!.amount, 913.32);
+  near(r.lines[2]!.amount, 455.8);
 });
 
 test('Québec : impôt progressif et salaire net croissant', () => {
-  near(progressiveTax(60_000, QC.provincial.brackets), 54_345 * 0.14 + 5_655 * 0.19);
+  near(progressiveTax(60_000, QC.provincial.brackets), 56_055 * 0.14 + 3_945 * 0.19);
   assert.equal(computeQuebec(0).netAnnual, 0);
   assert.equal(computeQuebec(15_000).federalTax, 0);
   let previous = 0;
@@ -102,10 +102,10 @@ test('Québec : 60 000 $ recalculé à la main', () => {
   const r = computeQuebec(60_000);
   const base = 56_500 * 0.053;
   const enhanced = 565;
-  const ei = 780;
+  const ei = 774;
   const qpip = 60_000 * QC.qpip.rate;
-  const fed = (58_523 * 0.14 + (59_435 - 58_523) * 0.205 - 0.14 * (16_452 + 1_501 + base + ei + qpip)) * 0.835;
-  const prov = 54_345 * 0.14 + (60_000 - 565 - 1_450 - 54_345) * 0.19 - 18_952 * 0.14;
+  const fed = (59_435 * 0.14 - 0.14 * (16_879 + 1_540 + base + ei + qpip)) * 0.835;
+  const prov = 56_055 * 0.14 + (60_000 - 565 - 1_495 - 56_055) * 0.19 - 19_549 * 0.14;
   near(r.federalTax, fed);
   near(r.provincialTax, prov);
   near(r.netAnnual, 60_000 - base - enhanced - ei - qpip - fed - prov);

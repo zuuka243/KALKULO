@@ -1,5 +1,6 @@
 ---
 title: "CELIAPP, REER (Québec), Pilier 3a (Suisse) ou PEL (France) : quel levier pour son apport ?"
+seoTitle: "CELIAPP, REER, pilier 3a, PEL : quel apport ?"
 slug: celiapp-reer-pilier-3a-pel-apport-immobilier
 excerpt: "Quatre produits d'épargne, trois pays et une même question : lequel aide vraiment à constituer un apport immobilier ? Avantages, limites et chiffres."
 publishedAt: 2027-01-09

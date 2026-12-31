@@ -8,22 +8,22 @@ export type Family = 'single' | 'couple' | 'couple1' | 'couple2' | 'couple3';
 const FAMILY_ROW: Record<Family, number> = { single: 0, couple: 1, couple1: 2, couple2: 3, couple3: 4 };
 const FR_PARTS: Record<Family, number> = { single: 1, couple: 2, couple1: 2.5, couple2: 3, couple3: 4 };
 
-/** Barème 2026 de l'impôt sur le revenu (revenus de 2025). */
+/** Barème 2027 de l'impôt sur le revenu (revenus de 2026), loi de finances pour 2027. */
 export const FR_TAX = {
   brackets: [
-    { upTo: 11_600, rate: 0 },
-    { upTo: 29_579, rate: 0.11 },
-    { upTo: 84_577, rate: 0.3 },
-    { upTo: 181_917, rate: 0.41 },
+    { upTo: 11_855, rate: 0 },
+    { upTo: 30_230, rate: 0.11 },
+    { upTo: 86_438, rate: 0.3 },
+    { upTo: 185_919, rate: 0.41 },
     { upTo: Infinity, rate: 0.45 },
   ] as Bracket[],
   allowance: 0.1,
-  halfPartCap: 1_807,
-  discount: { single: 897, couple: 1_483, rate: 0.4525 },
+  halfPartCap: 1_847,
+  discount: { single: 915, couple: 1_513, rate: 0.4525 },
 } as const;
 
-/** Primes moyennes d'assurance maladie de base 2026, par mois (OFSP). */
-export const LAMAL = { adult: 465.3, child: 122.5 } as const;
+/** Primes moyennes d'assurance maladie de base 2027, par mois (OFSP). */
+export const LAMAL = { adult: 487.6, child: 128.1 } as const;
 
 /** Parités de pouvoir d'achat 2025, consommation des ménages (Banque mondiale). Le Québec utilise la valeur du Canada. */
 export const PPP: Record<OfferCountry, number> = { FR: 0.7325, CH: 1.0655, QC: 1.2605 };

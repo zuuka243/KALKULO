@@ -77,7 +77,7 @@ test("TJM : exemples de l'article et aller-retour pour chaque statut", () => {
   near(freelanceNet('fr-eurl', 80_000, 10_000).net, 48_276, 1);
   near(freelanceNet('fr-sasu', 80_000, 10_000).net, 38_889, 1);
   near(swissSelfContribution(80_000), 8000);
-  assert.equal(swissSelfContribution(5000), 530);
+  assert.equal(swissSelfContribution(5000), 541);
   const all: FreelanceStatus[] = ['fr-micro', 'fr-eurl', 'fr-sasu', 'ch-raison', 'ch-sarl', 'qc-autonome', 'qc-inc'];
   for (const s of all) {
     for (const net of [20_000, 60_000, 150_000]) near(freelanceNet(s, revenueForNet(s, net, 5000), 5000).net, net, 0.5);
@@ -108,15 +108,15 @@ test("Coût d'un trajet : exemples de l'article", () => {
 });
 
 test("Offres d'emploi : impôts et familles", () => {
-  near(frenchIncomeTax(34_875, 'single'), 2520, 1);
-  near(frenchIncomeTax(23_250, 'single'), 593, 1);
-  near(frenchIncomeTax(46_500, 'single'), 5659, 1);
-  // Plafond du quotient familial : 1 807 € par demi-part, donc 3 614 € pour deux enfants.
-  near(frenchIncomeTax(150_000, 'couple') - frenchIncomeTax(150_000, 'couple2'), 3614);
-  near(swissTaxRate('GE', 0, 96_000), 0.1294, 1e-9);
-  near(swissTaxRate('ZH', 3, 120_000), 0.0402, 1e-9);
+  near(frenchIncomeTax(34_875, 'single'), 2368.5, 1);
+  near(frenchIncomeTax(23_250, 'single'), 534.2, 1);
+  near(frenchIncomeTax(46_500, 'single'), 5507.25, 1);
+  // Plafond du quotient familial : 1 847 € par demi-part, donc 3 694 € pour deux enfants.
+  near(frenchIncomeTax(150_000, 'couple') - frenchIncomeTax(150_000, 'couple2'), 3694);
+  near(swissTaxRate('GE', 0, 96_000), 0.1285, 1e-9);
+  near(swissTaxRate('ZH', 3, 120_000), 0.0395, 1e-9);
   const offer = { canton: 'GE', executive: false } as const;
-  near(computeOffer({ ...offer, country: 'QC', gross: 75_000, family: 'single' }).net, 53_965, 1);
+  near(computeOffer({ ...offer, country: 'QC', gross: 75_000, family: 'single' }).net, 54_253, 1);
   for (const country of ['FR', 'CH', 'QC'] as const) {
     let previous = -Infinity;
     for (const family of ['single', 'couple'] as const) for (let gross = 30_000; gross <= 300_000; gross += 5000) {

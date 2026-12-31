@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { PartnerBlock } from '@/components/PartnerBlock';
 import { PostCard } from '@/components/PostCard';
 import { ToolCard } from '@/components/ToolCard';
-import { REGIONS, formatDate, getPublishedPosts, postPath, postTools, relatedPosts, renderPost } from '@/lib/blog';
+import { REGIONS, formatDate, getPublishedPosts, postPath, postPhoto, postTools, relatedPosts, renderPost } from '@/lib/blog';
 import { faqLd, pageMetadata, postLd } from '@/lib/seo';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -30,7 +30,7 @@ async function load({ params }: Props) {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const post = await load(props);
   if (!post) return { title: 'Article à venir', robots: { index: false } };
-  const base = pageMetadata({ title: post.title, description: post.excerpt, path: postPath(post), ogSlug: `blog-${post.slug}` });
+  const base = pageMetadata({ title: post.title, seoTitle: post.seoTitle, description: post.excerpt, path: postPath(post), ogSlug: `blog-${post.slug}` });
   return { ...base, openGraph: { ...base.openGraph, type: 'article', publishedTime: post.publishedAt } };
 }
 
@@ -44,6 +44,7 @@ export default async function PostPage(props: Props) {
       </div>
     );
   }
+  const photo = postPhoto(post);
   const tools = postTools(post);
   const more = relatedPosts(post);
   return (
@@ -56,6 +57,23 @@ export default async function PostPage(props: Props) {
           Kalkulo · <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time> · {post.readingTime} min de lecture ·{' '}
           {post.regions.map((r) => REGIONS[r]).join(', ')}
         </p>
+        {photo && (
+          <figure className="mt-8">
+            <img
+              src={photo.large}
+              srcSet={`${photo.small} 640w, ${photo.large} 1280w`}
+              sizes="(min-width: 768px) 736px, 100vw"
+              alt={photo.alt}
+              width={1280}
+              height={720}
+              fetchPriority="high"
+              className="aspect-video w-full rounded-2xl object-cover"
+            />
+            <figcaption className="mt-2 text-sm text-slate-600">
+              Photo : <a href={`https://unsplash.com/photos/${photo.id}`} rel="noopener noreferrer" target="_blank" className="underline">@{photo.author}, Unsplash</a>
+            </figcaption>
+          </figure>
+        )}
         <div className="prose-k mt-10" dangerouslySetInnerHTML={{ __html: renderPost(post) }} />
         <PartnerBlock category={post.affiliateCategory} />
         <section aria-labelledby="faq" className="prose-k mt-12">
@@ -88,7 +106,7 @@ export default async function PostPage(props: Props) {
           </ul>
         </section>
       )}
-      <JsonLd data={postLd(post)} />
+      <JsonLd data={postLd(post, photo?.large)} />
       <JsonLd data={faqLd(post.faq)} />
     </div>
   );

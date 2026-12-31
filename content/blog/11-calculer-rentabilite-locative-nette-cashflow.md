@@ -1,5 +1,6 @@
 ---
 title: "Rentabilité locative brute, nette et cashflow : évaluer un investissement immobilier en 10 minutes"
+seoTitle: "Rentabilité locative brute, nette et cashflow"
 slug: calculer-rentabilite-locative-nette-cashflow
 excerpt: "Un rendement brut de 6 % peut cacher une perte de 384 € par mois. Trois calculs simples pour juger un bien avant de le visiter."
 publishedAt: 2027-01-08

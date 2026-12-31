@@ -59,7 +59,7 @@ export default function HomePage() {
           </Pillar>
           <Pillar icon={Globe} title="Des barèmes locaux à jour">
             AVS et impôt à la source en Suisse, RRQ et RQAP au Québec, règle des 35 % en France : chaque pays garde ses propres règles, avec
-            les barèmes 2026.
+            les barèmes 2027.
           </Pillar>
           <Pillar icon={Sigma} title="Des formules transparentes">
             Sous chaque outil, vous trouvez la formule, des exemples chiffrés, des tableaux et les limites de l&apos;estimation. Vous pouvez

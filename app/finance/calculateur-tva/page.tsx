@@ -53,7 +53,7 @@ const faqs: Faq[] = [
       'Non. Depuis 2013, la TPS de 5 % et la TVQ de 9,975 % portent toutes les deux sur le prix avant taxes. Il suffit donc de les additionner, ce qui donne un taux combiné de 14,975 %.',
   },
   {
-    question: 'Quels sont les taux de TVA en Suisse en 2026 ?',
+    question: 'Quels sont les taux de TVA en Suisse en 2027 ?',
     answer:
       "Le taux normal est de 8,1 %, le taux réduit de 2,6 % et le taux spécial pour l'hébergement de 3,8 %. Ces taux s'appliquent depuis le 1er janvier 2024.",
   },
@@ -109,8 +109,8 @@ export default function Page() {
               {formatMoney(qc.parts[1]!.amount, 'CAD')} de TVQ.
             </li>
           </ul>
-          <RefTable caption="Taux 2026 et prix TTC pour 100 HT" head={['Pays et taux', 'Exemples', 'Prix TTC']} rows={rows} />
-          <h3>À savoir pour 2026</h3>
+          <RefTable caption="Taux 2027 et prix TTC pour 100 HT" head={['Pays et taux', 'Exemples', 'Prix TTC']} rows={rows} />
+          <h3>À savoir pour 2027</h3>
           <p>
             En Belgique, les nuits d&apos;hôtel et de camping sont passées de 6 % à 12 % le 1er mars 2026. Au Québec, les produits
             alimentaires de base sont détaxés : ni TPS ni TVQ ne s&apos;appliquent. Certaines activités sont aussi exonérées dans

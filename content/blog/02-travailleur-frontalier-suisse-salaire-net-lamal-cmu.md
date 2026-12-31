@@ -1,5 +1,6 @@
 ---
 title: "Travailleur frontalier en Suisse (2026) : calculer son vrai salaire net après LAMal, CMU et impôt"
+seoTitle: "Frontalier en Suisse : son vrai salaire net"
 slug: travailleur-frontalier-suisse-salaire-net-lamal-cmu
 excerpt: "Du brut en francs suisses au budget en euros : cotisations, choix entre LAMal et CMU, impôt selon le canton et effet du taux de change."
 publishedAt: 2026-12-30
@@ -85,6 +86,8 @@ Le revenu horaire réel se calcule alors ainsi : net après impôt et assurance,
 ## Ce qui change au 1er janvier 2027
 
 Les barèmes ci-dessus sont ceux de 2026. En 2027, le seuil d'entrée LPP passe à 23 040 CHF et la déduction de coordination à 26 880 CHF. L'abattement de la CMU doit aussi suivre le nouveau plafond de la Sécurité sociale. Attendez l'appel de cotisation pour connaître le montant exact.
+
+Nos outils appliquent les barèmes 2027 : leurs résultats diffèrent donc un peu des exemples ci-dessus.
 
 ## Votre liste de contrôle
 

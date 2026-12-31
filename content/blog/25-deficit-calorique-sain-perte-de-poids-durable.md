@@ -1,5 +1,6 @@
 ---
 title: "Déficit calorique sain : combien de calories réduire par jour pour perdre du poids durablement ?"
+seoTitle: "Déficit calorique sain : combien par jour ?"
 slug: deficit-calorique-sain-perte-de-poids-durable
 excerpt: "Un déficit modéré, un exemple chiffré et les signaux qui doivent vous faire ralentir : une approche prudente, sans régime extrême."
 publishedAt: 2027-01-22

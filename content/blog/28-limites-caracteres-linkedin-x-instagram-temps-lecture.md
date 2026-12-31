@@ -1,5 +1,6 @@
 ---
 title: "Limites de caractères et temps de lecture (X, LinkedIn, Instagram) : optimiser ses publications"
+seoTitle: "Limites de caractères : X, LinkedIn, Instagram"
 slug: limites-caracteres-linkedin-x-instagram-temps-lecture
 excerpt: "280, 3 000 ou 2 200 caractères : les limites, ce que chaque réseau montre vraiment avant « voir plus » et comment calculer un temps de lecture."
 publishedAt: 2027-01-25

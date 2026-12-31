@@ -1,5 +1,5 @@
 /**
- * Barèmes 2026. Toutes les constantes sont regroupées ici : les textes et les
+ * Barèmes 2027. Toutes les constantes sont regroupées ici : les textes et les
  * tableaux des pages les lisent directement, une mise à jour suffit donc ici.
  */
 export interface Line {
@@ -48,11 +48,11 @@ export const CH = {
   aanp: 0.012,
   /** Plafond du gain assuré AC et LAA. */
   insuredCeiling: 148_200,
-  lppThreshold: 22_680,
-  lppCoordination: 26_460,
-  lppMinCoordinated: 3_780,
+  lppThreshold: 23_040,
+  lppCoordination: 26_880,
+  lppMinCoordinated: 3_840,
   /** Salaire annuel maximal pris en compte par la LPP obligatoire. */
-  lppUpperLimit: 90_720,
+  lppUpperLimit: 92_160,
   /** Part employé : moitié de la bonification de vieillesse légale. */
   lppRates: { under25: 0, '25-34': 0.035, '35-44': 0.05, '45-54': 0.075, '55-65': 0.09 } satisfies Record<ChAge, number>,
 } as const;
@@ -92,37 +92,37 @@ export const QC = {
     /** Régime de base 5,3 % + supplémentaire 1 % = 6,3 %. */
     baseRate: 0.053,
     enhancedRate: 0.01,
-    ceiling: 74_600,
+    ceiling: 76_700,
     /** Seconde cotisation supplémentaire, entre les deux plafonds. */
     secondRate: 0.04,
-    secondCeiling: 85_000,
+    secondCeiling: 87_400,
   },
-  ei: { rate: 0.013, ceiling: 68_900 },
-  qpip: { rate: 0.0043, ceiling: 103_000 },
+  ei: { rate: 0.0129, ceiling: 70_800 },
+  qpip: { rate: 0.0043, ceiling: 106_000 },
   federal: {
     brackets: [
-      { upTo: 58_523, rate: 0.14 },
-      { upTo: 117_045, rate: 0.205 },
-      { upTo: 181_440, rate: 0.26 },
-      { upTo: 258_482, rate: 0.29 },
+      { upTo: 60_044, rate: 0.14 },
+      { upTo: 120_088, rate: 0.205 },
+      { upTo: 186_157, rate: 0.26 },
+      { upTo: 265_203, rate: 0.29 },
       { upTo: Infinity, rate: 0.33 },
     ] as Bracket[],
-    basicMax: 16_452,
-    basicMin: 14_829,
-    employmentAmount: 1_501,
+    basicMax: 16_879,
+    basicMin: 15_214,
+    employmentAmount: 1_540,
     /** Abattement du Québec remboursable. */
     abatement: 0.165,
   },
   provincial: {
     brackets: [
-      { upTo: 54_345, rate: 0.14 },
-      { upTo: 108_680, rate: 0.19 },
-      { upTo: 132_245, rate: 0.24 },
+      { upTo: 56_055, rate: 0.14 },
+      { upTo: 112_105, rate: 0.19 },
+      { upTo: 136_410, rate: 0.24 },
       { upTo: Infinity, rate: 0.2575 },
     ] as Bracket[],
-    basic: 18_952,
+    basic: 19_549,
     workerDeductionRate: 0.06,
-    workerDeductionMax: 1_450,
+    workerDeductionMax: 1_495,
   },
   payPeriods: 26,
 } as const;

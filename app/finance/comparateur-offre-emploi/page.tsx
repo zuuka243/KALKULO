@@ -37,7 +37,7 @@ const faqs: Faq[] = [
   {
     question: "Quel impôt l'outil applique-t-il en Suisse ?",
     answer:
-      "Le barème officiel 2026 de l'impôt à la source du canton choisi, sans impôt ecclésiastique : barème A pour une personne seule, B pour un couple avec un seul revenu. L'impôt ordinaire peut différer selon la commune et vos déductions.",
+      "Le barème officiel 2027 de l'impôt à la source du canton choisi, sans impôt ecclésiastique : barème A pour une personne seule, B pour un couple avec un seul revenu. L'impôt ordinaire peut différer selon la commune et vos déductions.",
   },
   {
     question: 'Les allocations familiales sont-elles comptées ?',
@@ -68,11 +68,11 @@ export default function Page() {
           <ul>
             <li>
               <strong>France</strong> : environ 22,5 % de cotisations pour une personne non cadre, 25 % pour un cadre, puis le barème de
-              l&apos;impôt 2026 avec l&apos;abattement de 10 %, le quotient familial et la décote.
+              l&apos;impôt 2027 avec l&apos;abattement de 10 %, le quotient familial et la décote.
             </li>
             <li>
               <strong>Suisse</strong> : cotisations sociales et 2e pilier pour une personne de 35 à 44 ans, impôt à la source du canton,
-              puis primes moyennes d&apos;assurance maladie, soit {chf(LAMAL.adult, 2)} par mois et par adulte en 2026.
+              puis primes moyennes d&apos;assurance maladie, soit {chf(LAMAL.adult, 2)} par mois et par adulte en 2027.
             </li>
             <li>
               <strong>Québec</strong> : RRQ, RQAP et assurance-emploi, puis impôts fédéral et provincial, avec les montants pour conjoint
@@ -100,7 +100,7 @@ export default function Page() {
             <strong>{Math.round((offer('CH', 90_000).realNet / offer('FR', 45_000).realNet - 1) * 100)} %</strong>.
           </p>
           <RefTable
-            caption="Personne seule, en 2026"
+            caption="Personne seule, en 2027"
             head={['Pays', 'Brut annuel', 'Net par mois', "Pouvoir d'achat par mois"]}
             rows={OFFERS.map(([c, g]) => row(c, g))}
           />

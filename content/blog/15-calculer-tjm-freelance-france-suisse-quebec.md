@@ -1,5 +1,6 @@
 ---
 title: "Comment fixer son TJM en freelance (France, Suisse, Québec) sans sous-estimer ses charges ?"
+seoTitle: "Fixer son TJM freelance sans se tromper"
 slug: calculer-tjm-freelance-france-suisse-quebec
 excerpt: "Partir du revenu voulu, compter les vrais jours facturables et ajouter les charges : la méthode du taux journalier, avec un exemple complet par pays."
 publishedAt: 2026-12-28

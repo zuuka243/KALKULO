@@ -1,5 +1,6 @@
 ---
 title: "Taux nominal vs TAEG : comment comparer deux offres de prêt immobilier sans se faire piéger"
+seoTitle: "Taux nominal ou TAEG : comparer deux prêts"
 slug: taux-nominal-vs-taeg-comparer-pret-immobilier
 excerpt: "L'offre au taux le plus bas peut coûter 6 700 € de plus. Apprenez à lire le TAEG, à comparer l'assurance et à poser les bonnes questions."
 publishedAt: 2027-01-10

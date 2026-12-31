@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
-import { CONTENT_UPDATED } from '@/lib/site';
+import { LEGAL_UPDATED } from '@/lib/site';
 import { Breadcrumb } from './Breadcrumb';
 
 export const legalMetadata = (title: string, description: string, path: string): Metadata =>
@@ -9,7 +9,7 @@ export const legalMetadata = (title: string, description: string, path: string):
 export function LegalPage({ title, name, path, intro, dated = false, children }: {
   title: string; name: string; path: string; intro: string; dated?: boolean; children: React.ReactNode;
 }) {
-  const [y, m, d] = CONTENT_UPDATED.split('-');
+  const [y, m, d] = LEGAL_UPDATED.split('-');
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6">
       <Breadcrumb crumbs={[{ name: 'Accueil', path: '/' }, { name, path }]} />

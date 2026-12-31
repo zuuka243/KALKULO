@@ -1,5 +1,6 @@
 ---
 title: "Calculer ses marges, remises et taux de marque : le guide pratique e-commerce et commerce"
+seoTitle: "Marge, taux de marque et remise : le guide"
 slug: calculer-marge-commerciale-taux-de-marque-remise
 excerpt: "Taux de marge ou taux de marque ? Une confusion entre les deux peut vous faire vendre à perte. Formules, tableaux et effet réel d'une promotion."
 publishedAt: 2027-01-18

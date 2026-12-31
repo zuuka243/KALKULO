@@ -1,5 +1,6 @@
 ---
 title: "Indépendant en Suisse : cotisations AVS, Pilier 3a majoré (36 288 CHF) et seuil TVA"
+seoTitle: "Indépendant en Suisse : AVS, pilier 3a et TVA"
 slug: independant-suisse-raison-individuelle-avs-pilier-3a
 excerpt: "Raison individuelle : combien coûte l'AVS, combien verser dans le pilier 3a et quand facturer la TVA. Les règles 2026 avec des exemples."
 publishedAt: 2027-01-16
@@ -112,6 +113,8 @@ Les frais, les assurances et le versement 3a sont des hypothèses à adapter. Le
 ## Ce qui change au 1er janvier 2027
 
 Le plafond du 3a sans deuxième pilier passe à **36 864 CHF**, et celui des salariés affiliés à 7 373 CHF. La rente AVS maximale atteint 2 560 CHF par mois. Les plafonds 2026 valaient pour les versements effectués avant la fin de décembre.
+
+Nos outils appliquent les barèmes 2027 : leurs résultats diffèrent donc un peu des exemples ci-dessus.
 
 ## Par où commencer
 

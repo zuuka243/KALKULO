@@ -1,7 +1,8 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { isAffiliateCategory, type AffiliateCategory } from './affiliates.ts';
 import { parseFrontmatter, renderMarkdown, type FrontValue } from './markdown.ts';
+import { POST_PHOTOS, type PostPhoto } from './post-photos.ts';
 import { TOOLS, toolPath, type Tool } from './tools.ts';
 
 /** Lit content/blog/ à la compilation. À n'importer que depuis du code serveur. */
@@ -12,6 +13,8 @@ export type Region = keyof typeof REGIONS;
 
 export interface Post {
   title: string;
+  /** Titre court pour Google et l'onglet, 50 caractères au plus. */
+  seoTitle: string;
   slug: string;
   excerpt: string;
   /** AAAA-MM-JJ : l'article paraît à la première compilation à partir de cette date (minuit UTC). */
@@ -78,6 +81,7 @@ export function parsePost(source: string, file: string): Post {
     relatedTools.forEach(linkedTool);
     return {
       title: text('title'),
+      seoTitle: text('seoTitle'),
       slug: text('slug'),
       excerpt: text('excerpt'),
       publishedAt,
@@ -111,6 +115,13 @@ const PILLARS = ['france-suisse-quebec-salaire-net-2026', 'acheter-ou-louer-resi
 export const getPillarPosts = (): Post[] => getPublishedPosts().filter((p) => PILLARS.includes(p.slug)).sort((a, b) => PILLARS.indexOf(a.slug) - PILLARS.indexOf(b.slug));
 
 export const postPath = (post: Post) => `/blog/${post.slug}/`;
+
+/** Photo de l'article en deux largeurs, ou null tant que ses fichiers ne sont pas dans public/blog/photos/. */
+export function postPhoto(post: Post): (PostPhoto & { small: string; large: string }) | null {
+  const photo = POST_PHOTOS[post.slug];
+  const [small, large] = [`/blog/photos/${post.slug}-640.webp`, `/blog/photos/${post.slug}.webp`];
+  return photo && existsSync(join(process.cwd(), 'public', large)) ? { ...photo, small, large } : null;
+}
 
 export const postTools = (post: Post): Tool[] =>
   post.relatedTools.map(linkedTool).filter((t): t is Tool => t !== null);

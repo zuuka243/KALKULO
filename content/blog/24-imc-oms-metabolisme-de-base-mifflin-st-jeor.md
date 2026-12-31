@@ -1,5 +1,6 @@
 ---
 title: "IMC et besoins caloriques : interpréter les seuils OMS et calculer son métabolisme de base"
+seoTitle: "IMC et métabolisme de base : bien les lire"
 slug: imc-oms-metabolisme-de-base-mifflin-st-jeor
 excerpt: "Ce que l'IMC mesure, ce qu'il ignore et comment estimer ses besoins caloriques avec l'équation de Mifflin-St Jeor. Exemples complets pour adultes."
 publishedAt: 2027-01-21

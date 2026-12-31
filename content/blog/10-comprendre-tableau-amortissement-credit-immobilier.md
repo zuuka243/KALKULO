@@ -1,5 +1,6 @@
 ---
 title: "Comprendre un tableau d'amortissement : comment réduire le coût total de son crédit de 20 %"
+seoTitle: "Tableau d'amortissement : réduire son crédit"
 slug: comprendre-tableau-amortissement-credit-immobilier
 excerpt: "Capital, intérêts, capital restant dû : apprenez à lire votre échéancier et trouvez le levier qui réduit vraiment le coût de votre prêt."
 publishedAt: 2027-01-07

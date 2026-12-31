@@ -1,5 +1,6 @@
 ---
 title: "Facturer un client étranger (UE, Suisse, Canada) : comment gérer la TVA sans erreur ?"
+seoTitle: "Facturer un client étranger : gérer la TVA"
 slug: facturer-client-etranger-tva-autoliquidation
 excerpt: "Entreprise ou particulier, service ou marchandise, Europe ou reste du monde : trois questions suffisent pour choisir la bonne règle et la bonne mention."
 publishedAt: 2027-01-14

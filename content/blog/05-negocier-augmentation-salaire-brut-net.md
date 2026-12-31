@@ -1,5 +1,6 @@
 ---
 title: "Négocier son salaire en 2026 : comment convertir une augmentation brute en gain net réel"
+seoTitle: "Négocier son salaire : du brut au gain net"
 slug: negocier-augmentation-salaire-brut-net
 excerpt: "3 000 € de plus par an, cela fait combien chaque mois sur votre compte ? La méthode, trois exemples par pays et le chiffre à demander."
 publishedAt: 2027-01-02

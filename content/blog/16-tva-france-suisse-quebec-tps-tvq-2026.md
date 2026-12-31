@@ -1,5 +1,6 @@
 ---
 title: "TVA en France, Suisse et Québec (TPS/TVQ) en 2026 : taux officiels et règles de calcul"
+seoTitle: "Taux de TVA : France, Suisse, Québec (TPS/TVQ)"
 slug: tva-france-suisse-quebec-tps-tvq-2026
 excerpt: "Tous les taux 2026, les formules pour passer du HT au TTC et l'erreur la plus courante quand on retire la taxe d'un prix."
 publishedAt: 2027-01-13

@@ -1,5 +1,6 @@
 ---
 title: "Voiture électrique vs essence/diesel en 2026 : le vrai coût au 100 km"
+seoTitle: "Voiture électrique ou essence : coût aux 100 km"
 slug: voiture-electrique-vs-essence-cout-100-km-2026
 excerpt: "3,74 € à domicile, 10,29 € en recharge rapide, 12,16 € à l'essence : les calculs, l'effet du lieu de recharge et le kilométrage qui rentabilise l'achat."
 publishedAt: 2027-01-23

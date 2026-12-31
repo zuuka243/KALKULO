@@ -1,5 +1,6 @@
 ---
 title: "Bilan financier annuel : les 7 indicateurs chiffrés pour piloter votre patrimoine"
+seoTitle: "Bilan financier annuel : 7 indicateurs clés"
 slug: bilan-financier-annuel-7-indicateurs-patrimoine
 excerpt: "Taux d'épargne, réserve, endettement, frais : sept chiffres à calculer une fois par an, avec un exemple complet et des repères pour décider."
 publishedAt: 2027-01-27

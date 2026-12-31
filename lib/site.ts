@@ -6,7 +6,10 @@ export const SITE = {
 } as const;
 
 /** Date de la dernière mise à jour des contenus, reprise dans le sitemap. */
-export const CONTENT_UPDATED = '2026-12-28';
+export const CONTENT_UPDATED = '2027-01-01';
+
+/** Dernière modification des textes légaux, affichée sur ces pages. */
+export const LEGAL_UPDATED = '2026-12-28';
 
 /** Passer `live` à true dès que la page existe : le footer et le sitemap suivent. */
 export const LEGAL_PAGES = [
@@ -21,3 +24,5 @@ export const LEGAL_PAGES = [
 export const withSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`);
 
 export const absoluteUrl = (path: string) => `${SITE.url}${withSlash(path)}`;
+
+export const FEED_PATH = '/flux.xml';

@@ -58,8 +58,8 @@ export const TOOLS: Tool[] = [
     slug: 'salaire-brut-net',
     category: 'finance',
     name: 'Salaire brut / net',
-    h1: 'Calculateur de salaire brut en net 2026 : France, Suisse et Québec',
-    metaTitle: 'Calculateur salaire brut net 2026 : France, Suisse, Québec',
+    h1: 'Calculateur de salaire brut en net 2027 : France, Suisse et Québec',
+    metaTitle: 'Salaire brut net 2027 : France, Suisse, Québec',
     metaDescription:
       'Convertissez votre salaire brut en net en France, en Suisse et au Québec : cotisations, LPP, impôt fédéral et provincial. Gratuit et sans inscription.',
     tagline: 'Votre salaire net en France, en Suisse et au Québec, cotisation par cotisation.',
@@ -151,9 +151,9 @@ export const TOOLS: Tool[] = [
     category: 'finance',
     name: 'TVA et taxes HT / TTC',
     h1: 'Calculateur de TVA et taxes : HT en TTC, France, Suisse, Québec, Belgique',
-    metaTitle: 'Calculateur TVA 2026 : France, Suisse, Belgique, Québec',
+    metaTitle: 'Calculateur TVA 2027 : France, Suisse, Belgique, Québec',
     metaDescription:
-      'Convertissez HT en TTC et TTC en HT avec les taux 2026 : France 20 %, Suisse 8,1 %, Belgique 21 %, TPS et TVQ au Québec. Gratuit et instantané.',
+      'Convertissez HT en TTC et TTC en HT avec les taux 2027 : France 20 %, Suisse 8,1 %, Belgique 21 %, TPS et TVQ au Québec. Gratuit et instantané.',
     tagline: 'HT vers TTC et TTC vers HT, avec les taux officiels de quatre pays.',
     keywords: ['TVA', 'TPS', 'TVQ', 'hors taxes', 'taxe', 'facture', 'prix', 'MWST'],
     popular: true,
@@ -167,7 +167,7 @@ export const TOOLS: Tool[] = [
     category: 'finance',
     name: 'TJM et revenu freelance',
     h1: 'Calculateur de TJM freelance : du tarif journalier au revenu net',
-    metaTitle: 'Calculateur TJM freelance 2026 : France, Suisse, Québec',
+    metaTitle: 'Calculateur TJM freelance 2027 : France, Suisse, Québec',
     metaDescription:
       'Convertissez votre TJM en revenu net, ou trouvez le tarif minimum à facturer : micro, EURL, SASU, raison individuelle, Sàrl, travailleur autonome.',
     tagline: 'Du tarif journalier au revenu net, ou du revenu voulu au tarif à facturer.',

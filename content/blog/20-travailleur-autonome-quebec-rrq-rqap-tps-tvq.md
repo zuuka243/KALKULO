@@ -1,5 +1,6 @@
 ---
 title: "Travailleur autonome au Québec : pourquoi vous payez le double de RRQ et comment optimiser vos frais"
+seoTitle: "Travailleur autonome au Québec : RRQ et frais"
 slug: travailleur-autonome-quebec-rrq-rqap-tps-tvq
 excerpt: "Part de l'employé, part de l'employeur, acomptes provisionnels, TPS et TVQ : ce que doit prévoir un autonome en 2026, avec un exemple à 60 000 $."
 publishedAt: 2027-01-17
@@ -99,6 +100,8 @@ Vous n'avez ni congés payés, ni assurance collective, ni indemnité en cas d'a
 ## Ce qui change au 1er janvier 2027
 
 Les taux de cet article sont ceux de 2026, utilisés pour la déclaration du printemps 2027. Pour les revenus de 2027, le plafond principal du RRQ passe à 76 700 $, le plafond supplémentaire à 87 400 $ et celui du RQAP à 106 000 $.
+
+Nos outils appliquent les barèmes 2027 : leurs résultats diffèrent donc un peu des exemples ci-dessus.
 
 ## Fixer un prix qui tient compte de tout
 

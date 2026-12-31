@@ -1,5 +1,6 @@
 ---
 title: "Calculer les jours ouvrés, délais de préavis et congés en France, Suisse et Québec"
+seoTitle: "Jours ouvrés, préavis et congés : le calcul"
 slug: calculer-jours-ouvres-preavis-conges-france-suisse-quebec
 excerpt: "Jours ouvrés, ouvrables ou calendaires, préavis et droits aux congés : les règles des trois pays, avec des exemples datés pour 2027."
 publishedAt: 2027-01-26

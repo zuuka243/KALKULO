@@ -1,5 +1,6 @@
 ---
 title: "Capacité d'emprunt immobilier en 2026 : les règles des banques en France, en Suisse et au Québec"
+seoTitle: "Capacité d'emprunt : France, Suisse, Québec"
 slug: capacite-emprunt-immobilier-france-suisse-quebec
 excerpt: "35 % d'endettement en France, un tiers du revenu avec un taux théorique en Suisse, test de résistance au Québec : combien pouvez-vous emprunter ?"
 publishedAt: 2027-01-05

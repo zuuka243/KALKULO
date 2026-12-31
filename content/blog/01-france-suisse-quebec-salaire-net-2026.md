@@ -1,5 +1,6 @@
 ---
 title: "France, Suisse ou Québec : où votre salaire brut rapporte-t-il le plus en net en 2026 ?"
+seoTitle: "Salaire net : France, Suisse ou Québec ?"
 slug: france-suisse-quebec-salaire-net-2026
 excerpt: "Cotisations, impôt, assurance maladie : ce qu'il reste vraiment d'un salaire brut dans les trois pays, avec des exemples chiffrés et la bonne façon de comparer."
 publishedAt: 2026-12-28
@@ -90,6 +91,8 @@ Enfin, un salaire en francs suisses dépensé en euros dépend du taux de change
 ## Ce qui change au 1er janvier 2027
 
 Les exemples de cet article utilisent les barèmes 2026. En Suisse, le seuil d'entrée LPP passe à 23 040 CHF et la déduction de coordination à 26 880 CHF. Au Québec, le plafond principal du RRQ passe de 74 600 $ à 76 700 $. L'effet sur le net est limité, mais recalculez votre salaire si votre paie de janvier vous surprend.
+
+Nos outils appliquent les barèmes 2027 : leurs résultats diffèrent donc un peu des exemples ci-dessus.
 
 ## Le bon réflexe avant d'accepter
 

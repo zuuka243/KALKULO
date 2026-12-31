@@ -1,5 +1,6 @@
 ---
 title: "Combien d'heures de votre vie coûte vraiment votre smartphone, votre voiture ou vos vacances ?"
+seoTitle: "Coût d'un achat en heures de vie : la méthode"
 slug: cout-achat-heures-de-vie-methode
 excerpt: "Convertir un prix en heures de travail change la façon de dépenser. La méthode, des exemples et les pièges à éviter."
 publishedAt: 2027-01-04

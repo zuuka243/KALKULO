@@ -1,5 +1,6 @@
 ---
 title: "Comment créer un mot de passe inviolable en 2026 : entropie et gestionnaires recommandés"
+seoTitle: "Créer un mot de passe inviolable : le guide"
 slug: creer-mot-de-passe-inviolable-entropie-anssi
 excerpt: "La longueur compte plus que les symboles. Comprendre l'entropie, choisir entre mot de passe et phrase, et sélectionner un bon gestionnaire."
 publishedAt: 2027-01-24

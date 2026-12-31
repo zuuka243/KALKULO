@@ -11,7 +11,7 @@ export interface VatRate {
 export const GST = 0.05;
 export const QST = 0.09975;
 
-/** Taux en vigueur en 2026. */
+/** Taux en vigueur en 2027. */
 export const VAT_RATES: Record<VatCountry, VatRate[]> = {
   FR: [
     { id: 'fr-20', rate: 0.2, label: 'Normal' },

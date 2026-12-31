@@ -1,5 +1,6 @@
 ---
 title: "La magie des intérêts composés : combien placer chaque mois pour atteindre 500 000 € ?"
+seoTitle: "Intérêts composés : atteindre 500 000 €"
 slug: magie-interets-composes-atteindre-500000-euros
 excerpt: "De 337 € à 3 400 € par mois selon la durée et le rendement : le tableau complet, et ce que l'inflation, les frais et l'impôt changent au résultat."
 publishedAt: 2027-01-19

@@ -1,5 +1,6 @@
 ---
 title: "Salaire cadre vs non-cadre en France en 2026 : ce qui change vraiment sur votre bulletin"
+seoTitle: "Cadre ou non-cadre : la différence de salaire net"
 slug: salaire-cadre-non-cadre-france-2026
 excerpt: "À brut égal, l'écart de net est plus faible qu'on ne le dit. Cotisations, retraite, prévoyance, temps de travail : le vrai bilan du statut cadre."
 publishedAt: 2027-01-01

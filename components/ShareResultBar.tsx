@@ -79,7 +79,7 @@ export function ShareResultBar({
   ];
   const option = 'inline-flex h-11 items-center gap-2 rounded-full border border-slate-700 bg-white/5 px-4 text-sm font-semibold text-white transition-colors duration-150 hover:border-slate-500 hover:bg-white/10 focus-visible:outline-action';
   const main = 'inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-action px-4 font-semibold text-navy transition-colors duration-150 hover:bg-action-hover focus-visible:outline-white';
-  const second = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-3xl border border-slate-700 bg-white/5 px-3 py-1.5 text-left text-sm leading-5 font-semibold text-white transition-colors duration-150 hover:border-slate-500 hover:bg-white/10 focus-visible:outline-action disabled:text-slate-500';
+  const second = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-3xl border border-slate-700 bg-white/5 px-3 py-1.5 text-left text-sm leading-5 font-semibold text-white transition-colors duration-150 hover:border-slate-500 hover:bg-white/10 focus-visible:outline-action disabled:text-slate-400';
 
   return (
     <div role="group" aria-label="Partager le résultat">

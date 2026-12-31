@@ -1,5 +1,6 @@
 ---
 title: "Acheter ou louer sa résidence principale en 2026 : la méthode mathématique pour trancher"
+seoTitle: "Acheter ou louer sa résidence principale ?"
 slug: acheter-ou-louer-residence-principale-2026
 excerpt: "Le loyer n'est pas toujours de l'argent perdu. Une méthode de calcul, un exemple complet et le nombre d'années qui fait basculer la décision."
 publishedAt: 2026-12-28

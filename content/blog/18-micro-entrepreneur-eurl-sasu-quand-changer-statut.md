@@ -1,5 +1,6 @@
 ---
 title: "Micro-entrepreneur, EURL ou SASU en 2026 : à partir de quel chiffre d'affaires changer de statut ?"
+seoTitle: "Micro-entreprise, EURL ou SASU : quand changer ?"
 slug: micro-entrepreneur-eurl-sasu-quand-changer-statut
 excerpt: "Le chiffre d'affaires n'est pas le seul critère. Vos frais réels décident souvent plus tôt que le plafond. Calculs et repères pour choisir."
 publishedAt: 2027-01-15

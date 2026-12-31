@@ -1,5 +1,6 @@
 ---
 title: "Apport personnel immobilier : faut-il mettre tout son cash dans son achat ou garder une épargne investie ?"
+seoTitle: "Apport immobilier : tout mettre ou épargner ?"
 slug: apport-personnel-immobilier-ou-placer-epargne
 excerpt: "Mettre 60 000 € dans son logement, ou 30 000 € et placer le reste ? Le calcul complet, le rendement qui fait basculer la décision et la réserve à garder."
 publishedAt: 2027-01-11

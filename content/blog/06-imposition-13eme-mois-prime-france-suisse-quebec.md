@@ -1,5 +1,6 @@
 ---
 title: "13e mois, prime annuelle ou bonus : comment sont-ils imposés en France, en Suisse et au Québec ?"
+seoTitle: "Impôt sur le 13e mois : France, Suisse, Québec"
 slug: imposition-13eme-mois-prime-france-suisse-quebec
 excerpt: "Pourquoi votre prime paraît si lourdement taxée, ce qu'il en reste dans les trois pays et comment éviter les mauvaises surprises."
 publishedAt: 2027-01-03
