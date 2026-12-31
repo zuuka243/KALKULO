@@ -1,5 +1,5 @@
 ---
-title: "Négocier son salaire en 2026 : comment convertir une augmentation brute en gain net réel"
+title: "Négocier son salaire en 2027 : comment convertir une augmentation brute en gain net réel"
 seoTitle: "Négocier son salaire : du brut au gain net"
 slug: negocier-augmentation-salaire-brut-net
 excerpt: "3 000 € de plus par an, cela fait combien chaque mois sur votre compte ? La méthode, trois exemples par pays et le chiffre à demander."
@@ -25,23 +25,23 @@ Une augmentation s'ajoute en haut de votre revenu. Elle supporte donc votre taux
 
 La méthode fiable consiste à calculer deux nets, avant et après, puis à faire la différence. N'appliquez jamais un pourcentage moyen à l'augmentation seule.
 
-## Trois exemples avec les barèmes 2026
+## Trois exemples avec les barèmes 2027
 
 Les montants concernent une personne célibataire sans enfant, avec les formules de notre [calculateur brut net](/salaire-brut-net).
 
 | Pays | Avant | Après | Hausse brute | Gain net annuel | Gain net mensuel |
 |---|---|---|---|---|---|
-| France, non-cadre | 40 000 € | 43 000 € | 3 000 € | 1 931 € | 161 € |
+| France, non-cadre | 40 000 € | 43 000 € | 3 000 € | 1 991 € | 166 € |
 | Suisse, 40 ans | 85 000 CHF | 90 000 CHF | 5 000 CHF | 4 370 CHF | 364 CHF |
-| Québec | 70 000 $ | 75 000 $ | 5 000 $ | 2 920 $ | 243 $ |
+| Québec | 70 000 $ | 75 000 $ | 5 000 $ | 2 900 $ | 242 $ |
 
-En France, l'impôt est estimé avec le barème 2026. En Suisse, le gain est calculé avant l'impôt et la prime maladie, ce qui explique l'écart apparent. Au Québec, les deux impôts sont compris.
+En France, l'impôt est estimé avec le barème 2027, qui s'applique aux revenus de 2026. En Suisse, le gain est calculé avant l'impôt et la prime maladie, ce qui explique l'écart apparent. Au Québec, les deux impôts sont compris.
 
-Dans l'exemple français, il reste 64 % de l'augmentation. Au Québec, il reste 58 %. Retenez un ordre de grandeur : pour un salaire moyen, comptez environ **60 % de la hausse brute** dans votre poche, et vérifiez ensuite.
+Dans l'exemple français, il reste 66 % de l'augmentation. Au Québec, il reste 58 %. Retenez un ordre de grandeur : pour un salaire moyen, comptez environ **60 % de la hausse brute** dans votre poche, et vérifiez ensuite.
 
 ## Le mythe de la tranche qui fait perdre de l'argent
 
-Beaucoup de salariés craignent de « sauter une tranche ». L'impôt progressif ne fonctionne pas ainsi. En France, le barème 2026 applique 11 % entre 11 600 € et 29 579 €, puis 30 % au-delà, par part. Si votre revenu imposable passe de 29 000 € à 30 000 €, seuls les 421 € au-dessus du seuil sont taxés à 30 %.
+Beaucoup de salariés craignent de « sauter une tranche ». L'impôt progressif ne fonctionne pas ainsi. En France, le barème 2027 applique 11 % entre 11 855 € et 30 230 €, puis 30 % au-delà, par part. Si votre revenu imposable passe de 30 000 € à 31 000 €, seuls les 770 € au-dessus du seuil sont taxés à 30 %.
 
 Une vraie perte peut exister dans un seul cas : la baisse d'une aide liée au revenu, comme la prime d'activité ou une allocation. Faites une simulation auprès de l'organisme concerné si vous êtes proche d'un seuil.
 
@@ -50,9 +50,9 @@ Une vraie perte peut exister dans un seul cas : la baisse d'une aide liée au re
 Partez du besoin net, puis remontez vers le brut.
 
 1. **Fixez le gain net mensuel voulu.** Exemple : 200 € de plus par mois, soit 2 400 € par an.
-2. **Divisez par la part que vous gardez.** Avec 64 %, il faut 2 400 ÷ 0,64 = 3 750 € bruts.
-3. **Exprimez-le en pourcentage.** Pour un brut de 40 000 €, cela fait 9,4 %.
-4. **Ajoutez une marge de négociation.** Demandez 4 200 € si vous visez 3 750 €.
+2. **Divisez par la part que vous gardez.** Avec 66 %, il faut 2 400 ÷ 0,66, soit environ 3 640 € bruts.
+3. **Exprimez-le en pourcentage.** Pour un brut de 40 000 €, cela fait 9,1 %.
+4. **Ajoutez une marge de négociation.** Demandez 4 100 € si vous visez 3 640 €.
 
 Le [calculateur de pourcentage](/pourcentage) donne l'étape 3 en quelques secondes.
 
@@ -76,7 +76,7 @@ Un budget bloqué ne ferme pas la discussion. Certains avantages ont une valeur 
 
 Une prime de 3 000 € et une augmentation de 3 000 € se valent la première année. Au bout de cinq ans, l'augmentation a rapporté cinq fois plus.
 
-Convertissez toujours l'avantage proposé en euros nets par mois avant de répondre. Un abonnement de transport remboursé 40 € par mois vaut autant, pour l'exemple français, qu'une hausse brute d'environ 750 € par an.
+Convertissez toujours l'avantage proposé en euros nets par mois avant de répondre. Un abonnement de transport remboursé 40 € par mois vaut autant, pour l'exemple français, qu'une hausse brute d'environ 720 € par an.
 
 ## Préparer le rendez-vous
 
