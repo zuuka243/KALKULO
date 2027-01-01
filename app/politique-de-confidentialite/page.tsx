@@ -32,6 +32,10 @@ export default function Page() {
         ) : (
           <li>Le site ne propose pas encore de newsletter.</li>
         )}
+        <li>
+          Nous pouvons écrire à des professionnels pour leur proposer un partenariat. Il suffit de répondre STOP pour ne plus être
+          contacté.
+        </li>
         <li>Les seuls cookies non essentiels sont liés à la publicité Google, et dépendent de vos choix.</li>
       </ul>
 
@@ -54,7 +58,7 @@ export default function Page() {
       <p>
         Tous les calculs (salaire, prêt immobilier, TVA, IMC, calories, mots de passe, etc.) et les images de résultat sont réalisés{' '}
         <strong>100 % localement dans votre navigateur</strong>. Aucun calcul n&apos;envoie vos saisies aux serveurs de{' '}
-        {COMPANY_INFO.legalName}, qui ne tient aucune base de données et n&apos;enregistre pas vos simulations. Seule exception à connaître :
+        {COMPANY_INFO.legalName}, qui n&apos;enregistre pas vos simulations. Seule exception à connaître :
         les liens de simulation, décrits ci-dessous.
       </p>
       <h3>Les simulations dans l&apos;adresse de la page</h3>
@@ -94,16 +98,49 @@ export default function Page() {
           ['Hébergement et sécurité', 'Adresse IP, navigateur, page, heure', 'Intérêt légitime'],
           ['Publicité AdSense', 'Cookies, identifiants, adresse IP', 'Consentement'],
           ['Réponse à vos messages et demandes de partenariat', 'Email et contenu', 'Intérêt légitime'],
+          ['Propositions de partenariat à des professionnels', 'Nom, société, email professionnel, échanges', 'Intérêt légitime, ou consentement si la loi l’exige'],
           ...(NEWSLETTER ? [['Newsletter', "Email, centre d'intérêt", 'Consentement']] : []),
         ]}
       />
       <p>
         Notre intérêt légitime est, pour l&apos;hébergement, d&apos;assurer la sécurité et le bon fonctionnement du site et, pour vos
-        messages, de pouvoir vous répondre. Aucune décision automatisée n&apos;est prise à votre sujet.
+        messages, de pouvoir vous répondre. Pour nos propositions de partenariat, il est de faire connaître nos offres aux
+        professionnels qu&apos;elles concernent. Aucune décision automatisée n&apos;est prise à votre sujet.
       </p>
       <p>
         Hostinger conserve les journaux techniques selon ses propres règles, le temps nécessaire à la sécurité et au dépannage du
         service. Les messages sont conservés le temps de traiter votre demande, puis trois ans au maximum.
+      </p>
+
+      <h2 id="prospection">Propositions de partenariat aux professionnels</h2>
+      <p>
+        Nous pouvons écrire à des entreprises et à des organisateurs d&apos;événements pour leur proposer un sponsoring ou la mise en avant
+        d&apos;un événement. Ces messages concernent uniquement leur activité professionnelle.
+      </p>
+      <ul>
+        <li>
+          <strong>Données utilisées :</strong> votre prénom, votre société, votre email professionnel, votre langue, l&apos;offre proposée,
+          la date de nos messages et l&apos;état de nos échanges.
+        </li>
+        <li>
+          <strong>Origine :</strong> des sources professionnelles accessibles au public, comme le site de votre société, ou un contact
+          direct avec vous. Répondez à notre message pour connaître la source exacte.
+        </li>
+        <li>
+          <strong>Nombre de messages :</strong> trois au maximum par proposition. Ils ne contiennent aucun outil de suivi
+          d&apos;ouverture.
+        </li>
+        <li>
+          <strong>Accord préalable :</strong> quand la loi de votre pays l&apos;exige, nous vous écrivons seulement si nous disposons de
+          votre accord.
+        </li>
+        <li>
+          <strong>Conservation :</strong> trois ans au maximum après notre dernier échange.
+        </li>
+      </ul>
+      <p>
+        <strong>Vous pouvez vous opposer à ces messages à tout moment, sans donner de raison.</strong> Répondez STOP ou écrivez à {email}.
+        Nous gardons alors seulement votre adresse dans une liste d&apos;exclusion, pour ne plus vous recontacter.
       </p>
 
       {NEWSLETTER && (
@@ -158,7 +195,8 @@ export default function Page() {
       <p>Nous ne vendons pas vos données. Selon votre usage du site, elles peuvent être traitées par :</p>
       <ul>
         <li>
-          <strong>{COMPANY_INFO.legalName}</strong>, en {COMPANY_INFO.country} : les messages que vous nous envoyez ;
+          <strong>{COMPANY_INFO.legalName}</strong>, en {COMPANY_INFO.country} : les messages que vous nous envoyez et, si nous
+          vous proposons un partenariat, vos coordonnées professionnelles ;
         </li>
         <li>
           <strong>Hostinger International Ltd.</strong>, établie à Chypre, dans l&apos;Union européenne : l&apos;hébergement du site et de
@@ -175,9 +213,10 @@ export default function Page() {
       </ul>
       <p>
         <strong>Transfert vers la {COMPANY_INFO.country}.</strong> À notre connaissance, la Commission européenne n&apos;a pas reconnu ce
-        pays comme offrant un niveau de protection équivalent à celui de l&apos;Union européenne. Nous limitons donc ce transfert aux
-        informations que vous choisissez de nous écrire, et nous ne les utilisons que pour traiter votre demande. N&apos;y ajoutez pas
-        de données sensibles, comme des informations de santé.
+        pays comme offrant un niveau de protection équivalent à celui de l&apos;Union européenne. Nous limitons donc ces données
+        aux informations que vous choisissez de nous écrire, utilisées seulement pour traiter votre demande, et aux coordonnées
+        professionnelles décrites dans la partie <a href="#prospection">Propositions de partenariat aux professionnels</a>. N&apos;ajoutez pas
+        de données sensibles à vos messages, comme des informations de santé.
       </p>
       <p>
         <strong>Transferts par Google et Meta.</strong> Ces sociétés décrivent dans leurs propres politiques les garanties qu&apos;elles

@@ -100,13 +100,16 @@ function english(step: Step, event: boolean, company: string): Copy {
   };
 }
 
+const PRIVACY = `${C.domain}/politique-de-confidentialite/#prospection`;
 const LEGAL = {
   fr: [
     "Nous vous écrivons à votre adresse professionnelle, car cette offre concerne votre activité. Répondez à ce message pour savoir d'où vient votre adresse ou la faire supprimer.",
+    `Vos données et vos droits : ${PRIVACY}`,
     'Si vous ne souhaitez plus recevoir nos propositions de partenariat, répondez simplement STOP.',
   ],
   en: [
     'We are writing to your business address because this offer relates to your work. Reply to this message to ask where we found your address or to have it deleted.',
+    `Your data and your rights (in French): ${PRIVACY}`,
     'If you no longer wish to receive our partnership proposals, simply reply STOP.',
   ],
 } as const;

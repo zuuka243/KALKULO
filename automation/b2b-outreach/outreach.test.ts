@@ -67,7 +67,7 @@ test('Emails : signature, adresse et STOP partout, valeurs du CSV neutralisées'
     for (const campaign_type of ['sponsor', 'event'])
       for (const step of [1, 2, 3] as const) {
         const { subject, text } = buildEmail(row({ language, campaign_type }), step, 'https://cal.com/x');
-        for (const part of ['Trésor LUGAMBA RUGENGE', 'ZUUKA INVESTMENT GROUP SASU', 'Kinshasa', 'STOP', 'Acme']) assert.ok(text.includes(part), `${language} ${step} ${part}`);
+        for (const part of ['Trésor LUGAMBA RUGENGE', 'ZUUKA INVESTMENT GROUP SASU', 'Kinshasa', 'STOP', '#prospection', 'Acme']) assert.ok(text.includes(part), `${language} ${step} ${part}`);
         assert.ok(!/undefined|null|\[|\{/.test(subject + text));
         if (step < 3) assert.ok(text.includes(campaign_type === 'sponsor' ? '150' : '75'));
       }

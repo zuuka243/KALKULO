@@ -29,6 +29,8 @@ Le script ne reste pas allumé : il faut le lancer une fois par jour. Il envoie 
 
 Le script refuse donc les adresses en `.ch`, `.li`, `.ca` et `.quebec`. Il ne peut pas reconnaître une société suisse ou canadienne en `.com` : ce contrôle vous revient. Si vous avez ces accords, modifiez `OUTREACH_BLOCKED_TLDS`.
 
+La [politique de confidentialité](https://monkalkulo.com/politique-de-confidentialite/#prospection) annonce des adresses professionnelles publiques ou reçues directement, trois messages au maximum et trois ans de conservation. Respectez ces engagements : supprimez les lignes plus anciennes, mais gardez la liste d'exclusion.
+
 N'achetez pas de fichier d'adresses. Notez dans le CSV d'où vient chaque adresse : une colonne supplémentaire, par exemple `source`, est conservée par le script.
 
 ## 1. Créer partenariats@monkalkulo.com
