@@ -134,3 +134,7 @@ Le site en ligne porte la balise de validation et `ads.txt`. Le script reste dé
 - **Partenaires** : dans `lib/affiliates.ts`, remplir `url`, passer `enabled` à `true`, puis choisir `regions` et `tools`. L'encart suit le pays choisi dans le simulateur.
 - **Événements** : ajouter une entrée à `content/events/events.json`, puis lancer `npm test`, qui vérifie le format. `featured: true` affiche « Événement Sponsorisé ». `example: true` marque un événement fictif, ni indexé ni décrit à Google : supprimer les exemples dès que de vrais événements arrivent. Un événement terminé quitte la liste à la publication du lendemain.
 - **B2B** : les champs du formulaire de `/partenaires-b2b` sont dans `lib/b2b.ts`. Il prépare un email, sans serveur.
+
+## Prospection B2B
+
+Outil local et séparé du site, dans `automation/b2b-outreach/` : voir son `README.md`. Il est exclu de la compilation, et Git ignore les prospects, les journaux et le mot de passe.

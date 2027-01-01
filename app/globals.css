@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* Outil interne, sans rapport avec le site. */
+@source not '../automation';
 
 /* Palette, police et ombres : voir tailwind.config.ts */
 @config '../tailwind.config.ts';

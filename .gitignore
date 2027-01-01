@@ -32,3 +32,8 @@ secrets.*
 .DS_Store
 Thumbs.db
 *.log
+
+# Prospection B2B : aucune donnée réelle dans ce dépôt public
+automation/b2b-outreach/data/*
+!automation/b2b-outreach/data/prospects.example.csv
+automation/b2b-outreach/logs/

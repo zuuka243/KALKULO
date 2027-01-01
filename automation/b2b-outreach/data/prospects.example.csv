@@ -1,0 +1,11 @@
+id,first_name,company,email,language,campaign_type,status,last_step,last_sent_at
+1,Claire,Exemple Courtage,claire@courtage.example,fr,sponsor,pending,0,
+2,James,Sample Finance Ltd,james@finance.example,en,sponsor,pending,0,
+3,Aline,"Forum Exemple, Kinshasa",aline@forum.example,fr,event,pending,0,
+4,,Sample Conference,hello@conference.example,en,event,pending,0,
+5,Marc,Exemple Assurances,marc@assurances.example,fr,sponsor,active,1,2026-01-05T09:00:00.000Z
+6,Sarah,Sample Summit,sarah@summit.example,en,event,active,2,2026-01-09T09:00:00.000Z
+7,Nadia,Exemple Banque,nadia@banque.example,fr,sponsor,replied,1,2026-01-05T09:00:00.000Z
+8,Paul,Exemple Salon,paul@salon.example,fr,event,unsubscribed,1,2026-01-05T09:00:00.000Z
+9,Emma,Sample Software,emma@software.example,en,sponsor,completed,3,2026-01-14T09:00:00.000Z
+10,Luc,Exemple Adresse Invalide,luc@@exemple,fr,sponsor,pending,0,

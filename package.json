@@ -10,8 +10,9 @@
     "build": "next build",
     "postbuild": "node scripts/fix-export.mjs",
     "start": "node scripts/serve-out.mjs",
-    "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.ts"
+    "typecheck": "tsc --noEmit && tsc -p automation/b2b-outreach",
+    "test": "node --experimental-strip-types --test tests/*.test.ts automation/b2b-outreach/*.test.ts",
+    "outreach": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types automation/b2b-outreach/send-outreach.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
@@ -23,8 +24,10 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.20.8",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "nodemailer": "^11.4.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
   }

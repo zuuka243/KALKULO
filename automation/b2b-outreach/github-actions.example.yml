@@ -1,0 +1,52 @@
+# Modèle pour un dépôt PRIVÉ uniquement (voir README.md, partie 6).
+# À copier sous le nom .github/workflows/outreach.yml dans ce dépôt privé, jamais dans celui du site.
+name: Prospection B2B
+
+on:
+  workflow_dispatch:
+    inputs:
+      envoi_reel:
+        description: Envoyer de vrais emails (sinon, simulation)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: outreach
+  cancel-in-progress: false
+
+jobs:
+  outreach:
+    # Les journaux et les prospects seraient visibles par tous dans un dépôt public.
+    if: github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+
+      - name: Lancer la séquence
+        run: npm run outreach
+        env:
+          OUTREACH_SMTP_HOST: smtp.hostinger.com
+          OUTREACH_SMTP_PORT: "465"
+          OUTREACH_SMTP_USER: partenariats@monkalkulo.com
+          OUTREACH_SMTP_PASS: ${{ secrets.OUTREACH_SMTP_PASS }}
+          OUTREACH_DRY_RUN: ${{ inputs.envoi_reel && 'false' || 'true' }}
+
+      # Sans cet enregistrement, le prochain lancement renverrait les mêmes messages.
+      - name: Enregistrer l'avancement
+        if: always() && inputs.envoi_reel
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f automation/b2b-outreach/data/prospects.csv automation/b2b-outreach/data/suppression-list.txt
+          git diff --cached --quiet || git commit -m "Avancement de la prospection"
+          git pull --rebase
+          git push
