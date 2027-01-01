@@ -1,5 +1,5 @@
 ---
-title: "France, Suisse ou Québec : où votre salaire brut rapporte-t-il le plus en net en 2026 ?"
+title: "France, Suisse ou Québec : où votre salaire brut rapporte-t-il le plus en net en 2027 ?"
 seoTitle: "Salaire net : France, Suisse ou Québec ?"
 slug: france-suisse-quebec-salaire-net-2026
 excerpt: "Cotisations, impôt, assurance maladie : ce qu'il reste vraiment d'un salaire brut dans les trois pays, avec des exemples chiffrés et la bonne façon de comparer."
@@ -32,29 +32,29 @@ La première étape consiste à savoir ce qui a déjà été payé, et ce qui re
 
 En Suisse, les résidents suisses et les titulaires d'un permis C règlent en général leur impôt par acomptes. Les autres salariés étrangers sont le plus souvent imposés à la source. Deux collègues au même brut peuvent donc recevoir deux nets très différents.
 
-## Trois exemples chiffrés avec les barèmes 2026
+## Trois exemples chiffrés avec les barèmes 2027
 
 Les montants ci-dessous viennent des mêmes formules que notre [calculateur de salaire brut en net](/salaire-brut-net). Ils concernent une personne célibataire, sans enfant.
 
 ### France
 
-Le calcul retient un taux moyen de 77,5 % du brut pour un salarié non-cadre, puis une estimation de l'impôt avec le barème 2026, après l'abattement de 10 %.
+Le calcul retient un taux moyen de 77,5 % du brut pour un salarié non-cadre, puis une estimation de l'impôt avec le barème 2027, après l'abattement de 10 %.
 
 | Brut annuel | Net avant impôt | Impôt estimé | Net après impôt | Part du brut |
 |---|---|---|---|---|
-| 30 000 € | 23 250 € | 593 € | 22 657 € | 75,5 % |
-| 45 000 € | 34 875 € | 2 520 € | 32 355 € | 71,9 % |
-| 60 000 € | 46 500 € | 5 659 € | 40 841 € | 68,1 % |
+| 30 000 € | 23 250 € | 534 € | 22 716 € | 75,7 % |
+| 45 000 € | 34 875 € | 2 369 € | 32 506 € | 72,2 % |
+| 60 000 € | 46 500 € | 5 507 € | 40 993 € | 68,3 % |
 
 ### Suisse
 
-Le calcul retient une personne de 35 à 44 ans. Il additionne l'AVS/AI/APG à **5,3 %**, l'assurance-chômage à **1,1 %**, une prime d'accidents non professionnels de 1,2 % et la LPP minimale. Celle-ci s'applique au-delà d'un seuil de 22 680 CHF, après une déduction de coordination de 26 460 CHF.
+Le calcul retient une personne de 35 à 44 ans. Il additionne l'AVS/AI/APG à **5,3 %**, l'assurance-chômage à **1,1 %**, une prime d'accidents non professionnels de 1,2 % et la LPP minimale. Celle-ci s'applique au-delà d'un seuil de 23 040 CHF, après une déduction de coordination de 26 880 CHF.
 
 | Brut annuel | Cotisations | Net avant impôt et LAMal | Part du brut |
 |---|---|---|---|
-| 70 000 CHF | 7 497 CHF | 62 503 CHF | 89,3 % |
-| 90 000 CHF | 10 017 CHF | 79 983 CHF | 88,9 % |
-| 120 000 CHF | 12 333 CHF | 107 667 CHF | 89,7 % |
+| 70 000 CHF | 7 476 CHF | 62 524 CHF | 89,3 % |
+| 90 000 CHF | 9 996 CHF | 80 004 CHF | 88,9 % |
+| 120 000 CHF | 12 384 CHF | 107 616 CHF | 89,7 % |
 
 Attention : ce net n'est pas encore disponible. L'impôt dépend du canton et de la commune, et la prime maladie dépend du canton, de l'âge, du modèle et de la franchise.
 
@@ -64,9 +64,9 @@ Les retenues comprennent le RRQ, l'assurance-emploi, le RQAP et les deux impôts
 
 | Brut annuel | Cotisations | Impôts | Net | Part du brut |
 |---|---|---|---|---|
-| 50 000 $ | 3 795 $ | 7 381 $ | 38 824 $ | 77,6 % |
-| 75 000 $ | 5 714 $ | 15 322 $ | 53 965 $ | 72,0 % |
-| 100 000 $ | 6 221 $ | 24 194 $ | 69 585 $ | 69,6 % |
+| 50 000 $ | 3 789 $ | 7 238 $ | 38 973 $ | 77,9 % |
+| 75 000 $ | 5 740 $ | 15 007 $ | 54 253 $ | 72,3 % |
+| 100 000 $ | 6 383 $ | 23 852 $ | 69 765 $ | 69,8 % |
 
 ## La méthode pour comparer deux offres
 
@@ -88,11 +88,9 @@ Regardez aussi les congés. Le minimum légal est de cinq semaines en France, de
 
 Enfin, un salaire en francs suisses dépensé en euros dépend du taux de change. Une baisse de 5 % du franc réduit d'autant le pouvoir d'achat en France. Notre guide consacré au [salaire net des frontaliers](/blog/travailleur-frontalier-suisse-salaire-net-lamal-cmu) détaille ce cas.
 
-## Ce qui change au 1er janvier 2027
+## Ce qui a changé au 1er janvier 2027
 
-Les exemples de cet article utilisent les barèmes 2026. En Suisse, le seuil d'entrée LPP passe à 23 040 CHF et la déduction de coordination à 26 880 CHF. Au Québec, le plafond principal du RRQ passe de 74 600 $ à 76 700 $. L'effet sur le net est limité, mais recalculez votre salaire si votre paie de janvier vous surprend.
-
-Nos outils appliquent les barèmes 2027 : leurs résultats diffèrent donc un peu des exemples ci-dessus.
+Les exemples de cet article utilisent les barèmes 2027. En Suisse, le seuil d'entrée LPP est passé de 22 680 à 23 040 CHF et la déduction de coordination de 26 460 à 26 880 CHF. Au Québec, le plafond principal du RRQ est passé de 74 600 $ à 76 700 $. En France, les tranches de l'impôt ont été relevées. L'effet sur le net est limité, mais recalculez votre salaire si votre paie de janvier vous surprend.
 
 ## Le bon réflexe avant d'accepter
 

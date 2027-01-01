@@ -37,6 +37,12 @@ Ce tableau concerne les cas généraux, pour une entreprise française assujetti
 | Marchandise exportée hors de l'UE | Non | « Exonération de TVA, article 262 I du CGI » et preuve d'exportation |
 | Vente à distance à un particulier de l'UE | Selon un seuil annuel de 10 000 € | TVA française sous le seuil, TVA du pays du client au-delà |
 
+### Les références changent en 2027
+
+Depuis le 1er janvier 2027, les règles de TVA sont passées du code général des impôts (CGI) au code des impositions sur les biens et services (CIBS). Les taux et les principes ne changent pas. Les mentions du tableau, qui citent le CGI, restent admises jusqu'au **30 juin 2028**. Pour un service à une entreprise suisse ou canadienne, la nouvelle référence est l'article L. 211-92 du CIBS. Pour les autres cas, vérifiez le numéro dans votre logiciel de facturation ou auprès d'un comptable avant de modifier vos modèles.
+
+### Le guichet unique pour les particuliers
+
 Au-dessus du seuil de 10 000 €, le guichet unique européen permet de déclarer la TVA de tous les pays en une seule fois.
 
 ### Les services qui font exception
@@ -76,7 +82,7 @@ Vérifiez deux points :
 
 ## Franchise en base : un piège fréquent
 
-Un micro-entrepreneur français en franchise ne facture pas la TVA à ses clients français. Avec un client professionnel européen, il doit pourtant demander un numéro de TVA intracommunautaire et remplir la déclaration européenne de services.
+Un micro-entrepreneur français en franchise ne facture pas la TVA à ses clients français. Sa mention devient « TVA non applicable, article L. 233-3 du CIBS », et l'ancienne, avec l'article 293 B du CGI, reste admise jusqu'au 30 juin 2028. Avec un client professionnel européen, il doit pourtant demander un numéro de TVA intracommunautaire et remplir la déclaration européenne de services.
 
 L'inverse existe aussi. S'il achète un service à une entreprise européenne, comme un logiciel ou de la publicité, il doit calculer et **payer** la TVA française, sans pouvoir la récupérer. Un abonnement de 100 € par mois lui coûte alors 120 €.
 

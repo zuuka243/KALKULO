@@ -1,8 +1,8 @@
 ---
-title: "S'installer au Québec en 2026 : comprendre sa fiche de paie (RRQ, RQAP, AE et impôts)"
+title: "S'installer au Québec en 2027 : comprendre sa fiche de paie (RRQ, RQAP, AE et impôts)"
 seoTitle: "Fiche de paie au Québec : RRQ, RQAP et impôts"
 slug: fiche-de-paie-quebec-rrq-rqap-impot-2026
-excerpt: "Chaque ligne d'un talon de paie québécois expliquée, avec un exemple complet à 65 000 $ et les plafonds 2026 qui font varier votre net en cours d'année."
+excerpt: "Chaque ligne d'un talon de paie québécois expliquée, avec un exemple complet à 65 000 $ et les plafonds 2027 qui font varier votre net en cours d'année."
 publishedAt: 2026-12-31
 category: Salaire
 regions: [quebec]
@@ -15,7 +15,7 @@ faq:
   - question: "Pourquoi y a-t-il deux impôts sur mon talon de paie ?"
     answer: "Le Québec perçoit son propre impôt sur le revenu, en plus de l'impôt fédéral. Vous remplissez donc deux déclarations chaque printemps. L'impôt fédéral est réduit de 16,5 % pour les résidents du Québec."
   - question: "Combien reste-t-il d'un salaire de 65 000 $ au Québec ?"
-    answer: "Environ 48 180 $ net en 2026 pour une personne célibataire sans autre déduction, soit près de 1 853 $ toutes les deux semaines."
+    answer: "Environ 48 500 $ net en 2027 pour une personne célibataire sans autre déduction, soit près de 1 865 $ toutes les deux semaines."
 ---
 La première paie au Québec surprend souvent les nouveaux arrivants. Le salaire annoncé est annuel et brut, le versement tombe en général toutes les deux semaines, et le talon affiche une série de sigles. Voici comment lire chaque ligne et vérifier que le compte est bon.
 
@@ -27,19 +27,19 @@ Une offre d'emploi indique presque toujours un montant annuel brut. Avec une pai
 
 ### RRQ : le Régime de rentes du Québec
 
-Le RRQ finance la retraite publique, l'invalidité et les prestations aux survivants. En 2026, le calcul suit trois étapes.
+Le RRQ finance la retraite publique, l'invalidité et les prestations aux survivants. En 2027, le calcul suit trois étapes.
 
 - Les premiers **3 500 $** de salaire annuel sont exemptés.
-- Le taux est de **6,3 %** entre 3 500 $ et 74 600 $, le maximum des gains admissibles.
-- Un taux de **4,0 %** s'applique ensuite jusqu'à 85 000 $.
+- Le taux est de **6,3 %** entre 3 500 $ et 76 700 $, le maximum des gains admissibles.
+- Un taux de **4,0 %** s'applique ensuite jusqu'à 87 400 $.
 
 ### AE : l'assurance-emploi
 
-Le taux est réduit au Québec, car le régime parental est géré par la province. Il est de 1,30 % en 2026, sur un maximum de 68 900 $, soit 895,70 $ au plus.
+Le taux est réduit au Québec, car le régime parental est géré par la province. Il est de 1,29 % en 2027, sur un maximum de 70 800 $, soit 913,32 $ au plus.
 
 ### RQAP : le Régime québécois d'assurance parentale
 
-Il finance les congés de maternité, de paternité, parentaux et d'adoption. Le salarié verse **0,430 %** jusqu'à 103 000 $, soit **442,90 $** au maximum en 2026.
+Il finance les congés de maternité, de paternité, parentaux et d'adoption. Le salarié verse **0,430 %** jusqu'à 106 000 $, soit **455,80 $** au maximum en 2027.
 
 ## Un exemple complet à 65 000 $
 
@@ -49,23 +49,23 @@ Voici les retenues d'une personne célibataire, sans enfant ni autre déduction,
 |---|---|---|
 | Salaire brut | 65 000 $ | 2 500,00 $ |
 | RRQ | 3 874,50 $ | 149,02 $ |
-| Assurance-emploi | 845,00 $ | 32,50 $ |
+| Assurance-emploi | 838,50 $ | 32,25 $ |
 | RQAP | 279,50 $ | 10,75 $ |
-| Impôt fédéral | 5 233,57 $ | 201,29 $ |
-| Impôt du Québec | 6 587,12 $ | 253,35 $ |
-| **Net** | **48 180,31 $** | **1 853,09 $** |
+| Impôt fédéral | 5 097,30 $ | 196,05 $ |
+| Impôt du Québec | 6 409,49 $ | 246,52 $ |
+| **Net** | **48 500,71 $** | **1 865,41 $** |
 
-Le net représente 74,1 % du brut. Votre employeur peut arrondir ou répartir l'impôt autrement, mais l'ordre de grandeur doit correspondre.
+Le net représente 74,6 % du brut. Votre employeur peut arrondir ou répartir l'impôt autrement, mais l'ordre de grandeur doit correspondre.
 
 ## Les deux impôts sur le revenu
 
 Vous versez un impôt au gouvernement fédéral et un autre au Québec. Les deux barèmes sont progressifs : un taux plus élevé ne touche que la partie du revenu qui dépasse le palier.
 
-| Palier 2026 | Fédéral | Québec |
+| Palier 2027 | Fédéral | Québec |
 |---|---|---|
-| Premier palier | 14 % jusqu'à 58 523 $ | 14 % jusqu'à 54 345 $ |
-| Deuxième palier | 20,5 % jusqu'à 117 045 $ | 19 % jusqu'à 108 680 $ |
-| Troisième palier | 26 % jusqu'à 181 440 $ | 24 % jusqu'à 132 245 $ |
+| Premier palier | 14 % jusqu'à 60 044 $ | 14 % jusqu'à 56 055 $ |
+| Deuxième palier | 20,5 % jusqu'à 120 088 $ | 19 % jusqu'à 112 105 $ |
+| Troisième palier | 26 % jusqu'à 186 157 $ | 24 % jusqu'à 136 410 $ |
 
 L'impôt fédéral d'un résident du Québec est ensuite réduit de 16,5 %. C'est la contrepartie des programmes que la province finance elle-même.
 
@@ -93,11 +93,9 @@ Une dernière vérification est utile : comparez le total cumulé depuis janvier
 4. Inscrivez-vous à l'assurance maladie du Québec et vérifiez le délai de carence éventuel.
 5. Conservez vos talons de paie et vos feuillets T4 et RL-1 pour la déclaration.
 
-## Ce qui change au 1er janvier 2027
+## Ce qui a changé au 1er janvier 2027
 
-Les taux de cet article sont ceux de 2026. En 2027, le plafond principal du RRQ passe à 76 700 $ et le plafond supplémentaire à 87 400 $. Le maximum assurable du RQAP monte à 106 000 $, avec un taux inchangé de 0,430 %. L'assurance-emploi s'applique jusqu'à 70 800 $, au taux de 1,29 % au Québec.
-
-Nos outils appliquent les barèmes 2027 : leurs résultats diffèrent donc un peu des exemples ci-dessus.
+Les montants de cet article sont ceux de 2027. Par rapport à 2026, le plafond principal du RRQ est passé de 74 600 $ à 76 700 $ et le plafond supplémentaire de 85 000 $ à 87 400 $. Le maximum assurable du RQAP est passé de 103 000 $ à 106 000 $, avec un taux inchangé de 0,430 %. L'assurance-emploi est passée de 1,30 % jusqu'à 68 900 $ à 1,29 % jusqu'à 70 800 $.
 
 ## Vérifier sa paie en deux minutes
 

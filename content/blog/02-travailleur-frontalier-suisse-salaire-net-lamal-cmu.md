@@ -1,5 +1,5 @@
 ---
-title: "Travailleur frontalier en Suisse (2026) : calculer son vrai salaire net après LAMal, CMU et impôt"
+title: "Travailleur frontalier en Suisse (2027) : calculer son vrai salaire net après LAMal, CMU et impôt"
 seoTitle: "Frontalier en Suisse : son vrai salaire net"
 slug: travailleur-frontalier-suisse-salaire-net-lamal-cmu
 excerpt: "Du brut en francs suisses au budget en euros : cotisations, choix entre LAMal et CMU, impôt selon le canton et effet du taux de change."
@@ -10,8 +10,8 @@ readingTime: 5
 relatedTools: [salaire-brut-net, combien-vaut-votre-temps, cout-trajet]
 affiliateCategory: frontalier-change
 faq:
-  - question: "Combien coûte la CMU pour un frontalier en 2026 ?"
-    answer: "La cotisation est de 8 % du revenu fiscal de référence de l'avant-dernière année, après un abattement de 12 015 € en 2026. Avec 75 000 € de revenu, elle atteint environ 5 039 € par an."
+  - question: "Combien coûte la CMU pour un frontalier en 2027 ?"
+    answer: "La cotisation est de 8 % du revenu fiscal de référence de l'avant-dernière année, après un abattement de 12 225 € en 2027. Avec 75 000 € de revenu, elle atteint environ 5 022 € par an."
   - question: "Peut-on changer d'avis entre LAMal et CMU ?"
     answer: "Le choix se fait dans les trois mois suivant la prise de poste et il est en principe définitif. Certains événements, comme un changement de situation professionnelle, peuvent rouvrir ce droit. Vérifiez votre cas auprès de la CPAM."
   - question: "Où un frontalier paie-t-il son impôt ?"
@@ -21,17 +21,17 @@ Un salaire suisse impressionne sur le papier. Pour un frontalier qui vit en Fran
 
 ## Étape 1 : du brut au net de la fiche de paie
 
-L'employeur suisse retient les mêmes cotisations pour un frontalier que pour un résident. Voici le détail pour 90 000 CHF bruts par an, à 40 ans, avec les taux 2026.
+L'employeur suisse retient les mêmes cotisations pour un frontalier que pour un résident. Voici le détail pour 90 000 CHF bruts par an, à 40 ans, avec les taux 2027.
 
 | Retenue | Taux salarié | Montant annuel |
 |---|---|---|
 | AVS / AI / APG | 5,3 % | 4 770 CHF |
 | Assurance-chômage | 1,1 % | 990 CHF |
 | Accidents non professionnels | 1,2 % (moyenne) | 1 080 CHF |
-| LPP minimale | 5 % du salaire coordonné | 3 177 CHF |
-| **Net** | | **79 983 CHF** |
+| LPP minimale | 5 % du salaire coordonné | 3 156 CHF |
+| **Net** | | **80 004 CHF** |
 
-Le net mensuel ressort à environ 6 665 CHF sur douze mois. La LPP réelle peut être plus élevée, car beaucoup de caisses assurent davantage que le minimum légal. Refaites le calcul avec votre âge dans le [calculateur de salaire suisse](/salaire-brut-net).
+Le net mensuel ressort à environ 6 667 CHF sur douze mois. La LPP réelle peut être plus élevée, car beaucoup de caisses assurent davantage que le minimum légal. Refaites le calcul avec votre âge dans le [calculateur de salaire suisse](/salaire-brut-net).
 
 ## Étape 2 : LAMal ou CMU, un choix qui engage
 
@@ -42,18 +42,18 @@ Le frontalier qui réside en France dispose de trois mois après sa prise de pos
 
 ### Le calcul de la CMU
 
-La cotisation 2026 est de **8 %** du revenu fiscal de référence de l'avant-dernière année, après un abattement de 12 015 €. Cet abattement correspond à 25 % du plafond annuel de la Sécurité sociale.
+La cotisation 2027 est de **8 %** du revenu fiscal de référence de l'avant-dernière année, après un abattement de 12 225 €. Cet abattement correspond à 25 % du plafond annuel de la Sécurité sociale, fixé à 48 900 € en 2027. Certains guides retiennent encore le plafond de l'année précédente : l'écart ne dépasse pas 17 € par an. Votre appel de cotisation donne le montant exact.
 
 | Revenu fiscal de référence | Base après abattement | Cotisation annuelle | Par mois |
 |---|---|---|---|
-| 40 000 € | 27 985 € | 2 239 € | 187 € |
-| 60 000 € | 47 985 € | 3 839 € | 320 € |
-| 75 000 € | 62 985 € | 5 039 € | 420 € |
-| 100 000 € | 87 985 € | 7 039 € | 587 € |
+| 40 000 € | 27 775 € | 2 222 € | 185 € |
+| 60 000 € | 47 775 € | 3 822 € | 319 € |
+| 75 000 € | 62 775 € | 5 022 € | 419 € |
+| 100 000 € | 87 775 € | 7 022 € | 585 € |
 
 ### Comment comparer
 
-Demandez une prime LAMal frontalier annuelle, convertissez-la en euros, puis cherchez le revenu à partir duquel la CMU coûte plus cher. La formule est simple : prime annuelle divisée par 8 %, plus 12 015 €. Pour une prime de 2 600 € par an, choisie ici comme hypothèse, le point d'équilibre se situe à 44 515 € de revenu.
+Demandez une prime LAMal frontalier annuelle, convertissez-la en euros, puis cherchez le revenu à partir duquel la CMU coûte plus cher. La formule est simple : prime annuelle divisée par 8 %, plus 12 225 €. Pour une prime de 2 600 € par an, choisie ici comme hypothèse, le point d'équilibre se situe à 44 725 € de revenu.
 
 Ce calcul ne suffit pas pour une famille. La LAMal se paie par personne, alors que la CMU peut couvrir des enfants à charge. Comparez aussi les soins possibles dans chaque pays et le coût d'une complémentaire.
 
@@ -73,9 +73,9 @@ Le télétravail compte aussi. Au-delà de certaines limites annuelles, il peut 
 
 ## Étape 4 : passer des francs suisses aux euros
 
-Le taux de change agit comme une variation de salaire. Sur un net de 6 665 CHF, une différence de 1 % entre deux services de change représente environ 67 CHF par mois, soit 800 CHF par an.
+Le taux de change agit comme une variation de salaire. Sur un net de 6 667 CHF, une différence de 1 % entre deux services de change représente environ 67 CHF par mois, soit 800 CHF par an.
 
-Deux coûts se cachent dans une conversion : les frais affichés et la marge sur le taux. Pour comparer, posez une seule question à chaque prestataire : combien d'euros arriveront sur mon compte pour 6 665 CHF envoyés aujourd'hui ?
+Deux coûts se cachent dans une conversion : les frais affichés et la marge sur le taux. Pour comparer, posez une seule question à chaque prestataire : combien d'euros arriveront sur mon compte pour 6 667 CHF envoyés aujourd'hui ?
 
 ## Étape 5 : retirer le coût du travail à distance
 
@@ -83,11 +83,9 @@ Le frontalier passe souvent plus de temps sur la route qu'un salarié local. Ajo
 
 Le revenu horaire réel se calcule alors ainsi : net après impôt et assurance, moins les frais de trajet, divisé par les heures de travail et de transport. Notre outil [combien vaut votre temps](/combien-vaut-votre-temps) permet de tester plusieurs durées hebdomadaires.
 
-## Ce qui change au 1er janvier 2027
+## Ce qui a changé au 1er janvier 2027
 
-Les barèmes ci-dessus sont ceux de 2026. En 2027, le seuil d'entrée LPP passe à 23 040 CHF et la déduction de coordination à 26 880 CHF. L'abattement de la CMU doit aussi suivre le nouveau plafond de la Sécurité sociale. Attendez l'appel de cotisation pour connaître le montant exact.
-
-Nos outils appliquent les barèmes 2027 : leurs résultats diffèrent donc un peu des exemples ci-dessus.
+Les calculs ci-dessus utilisent les barèmes 2027. Le seuil d'entrée LPP est passé de 22 680 à 23 040 CHF et la déduction de coordination de 26 460 à 26 880 CHF. Le plafond annuel de la Sécurité sociale, qui sert à l'abattement de la CMU, est passé de 48 060 à 48 900 €.
 
 ## Votre liste de contrôle
 
