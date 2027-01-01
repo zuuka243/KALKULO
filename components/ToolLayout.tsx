@@ -5,6 +5,7 @@ import { AdSlot } from './AdSlot';
 import { AffiliateRecommendation, type OfferId } from './AffiliateRecommendation';
 import { Breadcrumb } from './Breadcrumb';
 import { JsonLd } from './JsonLd';
+import { LeadMagnetBanner } from './LeadMagnetModal';
 import { NewsletterBox } from './NewsletterBox';
 import { PrintFooter, PrintHeader } from './PrintReport';
 import { RelatedCalculators } from './RelatedCalculators';
@@ -46,6 +47,7 @@ export function ToolLayout({ tool, calculator, offer, howItWorks, examples, faqs
         {calculator}
         {report && <PrintFooter />}
         {report && <NewsletterBox variant="pdf-unlock" className="mt-8" />}
+        {report && <LeadMagnetBanner className="mt-8" />}
         <div className={screenOnly}><AffiliateRecommendation category={tool.category} offer={offer} /></div>
 
         <div className={`mt-16 ${screenOnly} ${sidebar ? 'grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]' : ''}`}>

@@ -133,7 +133,9 @@ Le site en ligne porte la balise de validation et `ads.txt`. Le script reste dé
 - **Bilan imprimable** : les outils de `DECISION_TOOLS` (`lib/tools.ts`) proposent l'impression ou le PDF. Les règles `@media print` sont dans `app/globals.css`.
 - **Partenaires** : dans `lib/affiliates.ts`, remplir `url`, passer `enabled` à `true`, puis choisir `regions` et `tools`. L'encart suit le pays choisi dans le simulateur.
 - **Événements** : ajouter une entrée à `content/events/events.json`, puis lancer `npm test`, qui vérifie le format. `featured: true` affiche « Événement Sponsorisé ». `example: true` marque un événement fictif, ni indexé ni décrit à Google : supprimer les exemples dès que de vrais événements arrivent. Un événement terminé quitte la liste à la publication du lendemain.
-- **B2B** : les champs du formulaire de `/partenaires-b2b` sont dans `lib/b2b.ts`. Il prépare un email, sans serveur.
+- **Annonces en libre-service** : `content/sponsors/active-ads.json` contient les annonces, affichées au-dessus du résultat par `components/SponsoredSlot.tsx`. Les règles et les contrôles sont dans `lib/sponsor-ads.ts`, les formules et les prix dans `lib/ad-orders.ts` et `lib/b2b.ts`. Le paiement automatique s'installe avec `automation/self-serve-ads/README.md` ; sans réglage, la commande part par email.
+- **Guide des barèmes** : la page `/guide-baremes-2027/` lit les mêmes constantes que les calculateurs. Après un changement de barème : `npm run build`, `npm run guide` (imprime le PDF avec Chrome ou Edge), puis `npm run build`. `components/LeadMagnetModal.tsx` le propose sous les simulateurs complexes et les articles.
+- **B2B** : les champs du formulaire « Une autre demande » sont dans `lib/b2b.ts`. Il prépare un email, sans serveur.
 
 ## Prospection B2B
 

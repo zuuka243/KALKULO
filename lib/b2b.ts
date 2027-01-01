@@ -1,7 +1,7 @@
 import { EVENT_CATEGORIES, EVENT_REGIONS, PRICE_TYPES } from './event-types.ts';
 import { DECISION_TOOLS, getTool } from './tools.ts';
 
-/** Ancre de la page /partenaires-b2b, qui présélectionne la demande du formulaire. */
+/** Ancres de la page /partenaires-b2b : elles présélectionnent la formule de la commande et la demande du formulaire. */
 export const B2B_REQUESTS = {
   'sponsoriser-outil': "Sponsoring d'outil exclusif",
   'sponsoriser-newsletter': 'Sponsoring newsletter et relance email',
@@ -11,7 +11,7 @@ export type B2bRequest = keyof typeof B2B_REQUESTS;
 export const isB2bRequest = (id: string): id is B2bRequest => id in B2B_REQUESTS;
 
 /** Prix en USD, repris par la page Annonceurs et par les emails de prospection. */
-export const B2B_PRICES = { sponsor: 150, event: 75 } as const;
+export const B2B_PRICES = { sponsor: 150, event: 75, full: 290 } as const;
 
 export interface B2bField {
   name: string;

@@ -8,10 +8,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "guide": "node scripts/guide-pdf.mjs",
     "postbuild": "node scripts/fix-export.mjs",
     "start": "node scripts/serve-out.mjs",
-    "typecheck": "tsc --noEmit && tsc -p automation/b2b-outreach",
-    "test": "node --experimental-strip-types --test tests/*.test.ts automation/b2b-outreach/*.test.ts",
+    "typecheck": "tsc --noEmit && tsc -p automation/b2b-outreach && tsc -p automation/self-serve-ads",
+    "test": "node --experimental-strip-types --test tests/*.test.ts automation/b2b-outreach/*.test.ts automation/self-serve-ads/*.test.ts",
     "outreach": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types automation/b2b-outreach/send-outreach.ts"
   },
   "dependencies": {

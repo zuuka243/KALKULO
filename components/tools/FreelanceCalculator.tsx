@@ -123,6 +123,7 @@ export function FreelanceCalculator() {
       }
     >
       <ResultPanel
+        regions={[country]}
         title={mode === 'rate' ? 'Revenu net par mois, avant impôt' : 'Tarif journalier minimum, hors taxes'}
         value={!ready ? '—' : mode === 'rate' ? money(r.net / 12) : money(minRate)}
         note={!ready ? 'Indiquez vos jours facturés et un montant.' : `${options.find((o) => o.value === current)!.label}, ${formatNumber(yearDays, yearDays % 1 ? 1 : 0)} jours facturés par an.`}

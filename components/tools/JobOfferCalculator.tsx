@@ -140,6 +140,7 @@ export function JobOfferCalculator() {
       }
     >
       <ResultPanel
+        regions={[a.country, b.country]}
         title="Verdict"
         value={value}
         valueClassName="text-3xl break-words"

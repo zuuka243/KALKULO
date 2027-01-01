@@ -1,6 +1,7 @@
 import { LegalPage, legalMetadata } from '@/components/LegalPage';
 import { RefTable } from '@/components/ToolLayout';
 import { COMPANY_INFO, COMPANY_LINKS } from '@/lib/company';
+import { ORDER_API } from '@/lib/checkout';
 import { NEWSLETTER } from '@/lib/newsletter';
 
 export const metadata = legalMetadata(
@@ -157,6 +158,23 @@ export default function Page() {
           </p>
         </>
       )}
+
+      <h2>Annonceurs</h2>
+      <p>
+        Le nom, le texte et le lien d&apos;une annonce payée sont publiés sur le site. Ils figurent aussi dans l&apos;historique public du code
+        du site, sur GitHub, même après la fin de l&apos;annonce.
+      </p>
+      {ORDER_API && (
+        <p>
+          Une commande en ligne est contrôlée puis gardée sept jours par notre prestataire technique Cloudflare, avec votre adresse IP le
+          temps de limiter les abus. Le paiement a lieu sur le site du prestataire de paiement : nous ne voyons pas vos données bancaires.
+          Nous conservons les factures pendant la durée exigée par la loi.
+        </p>
+      )}
+      <p>
+        Le clic sur une annonce « Sponsorisé » ouvre le site de l&apos;annonceur. Nous ne lui transmettons ni vos simulations ni l&apos;adresse de
+        la page que vous consultiez.
+      </p>
 
       <h2>Cookies et publicité Google AdSense</h2>
       <p>

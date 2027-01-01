@@ -91,6 +91,7 @@ export function RentalCalculator() {
       }
     >
       <ResultPanel
+        regions={[country]}
         title="Rentabilité nette de charges"
         value={percent(r.netYield)}
         note={`Avant impôt, sur ${money(r.totalCost)} investis.`}

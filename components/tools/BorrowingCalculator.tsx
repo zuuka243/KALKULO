@@ -109,6 +109,7 @@ export function BorrowingCalculator() {
       }
     >
       <ResultPanel
+        regions={[country]}
         title="Montant maximal empruntable"
         value={money(r.loan)}
         note={note}

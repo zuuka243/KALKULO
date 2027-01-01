@@ -109,6 +109,7 @@ export function RentOrBuyCalculator() {
       }
     >
       <ResultPanel
+        regions={[country]}
         title="L'achat devient gagnant après"
         value={value}
         note={!ready ? 'Indiquez un prix et un loyer.' : r.breakEven ? `Si vous revendez avant, louer vous laisse un patrimoine plus élevé.` : "Avec ces hypothèses, louer et placer la différence reste plus avantageux."}

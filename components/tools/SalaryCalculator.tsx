@@ -165,6 +165,7 @@ export function SalaryCalculator() {
     const taxed = withholding > 0;
     result = (
       <ResultPanel
+        regions={[country]}
         {...common}
         title={taxed ? 'Salaire net mensuel après impôt' : 'Salaire net mensuel avant impôt'}
         value={money(r.netAfterTax / 12)}
@@ -199,6 +200,7 @@ export function SalaryCalculator() {
     const r = computeSwiss(annual, age, extended);
     result = (
       <ResultPanel
+        regions={[country]}
         {...common}
         title="Salaire net mensuel"
         value={money(r.net / pays)}
@@ -232,6 +234,7 @@ export function SalaryCalculator() {
     const taxes = r.federalTax + r.provincialTax;
     result = (
       <ResultPanel
+        regions={[country]}
         {...common}
         title="Salaire net aux 2 semaines"
         value={money(r.netBiweekly)}

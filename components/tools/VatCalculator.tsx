@@ -73,6 +73,7 @@ export function VatCalculator() {
       }
     >
       <ResultPanel
+        regions={country === 'BE' ? [] : [country]}
         title={toGross ? grossLabel : netLabel}
         value={money(toGross ? r.gross : r.net)}
         note={`${taxName} au taux de ${rateLabel}`}

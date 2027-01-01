@@ -9,7 +9,7 @@ const BOX = 'rounded-2xl border border-line bg-white p-5 shadow-card sm:p-6';
 
 /**
  * Inscription à la newsletter, affichée seulement si NEXT_PUBLIC_NEWSLETTER_FORM_ACTION est renseignée.
- * `pdf-unlock` ajoute l'impression du bilan, toujours libre : le site promet des outils sans inscription.
+ * `pdf-unlock` propose l'impression du bilan, sans inscription : LeadMagnetBanner, placé dessous, porte le formulaire.
  */
 export function NewsletterBox({ variant, className = '' }: { variant: 'inline' | 'card' | 'pdf-unlock'; className?: string }) {
   if (variant === 'pdf-unlock') {
@@ -24,11 +24,6 @@ export function NewsletterBox({ variant, className = '' }: { variant: 'inline' |
           </div>
           <PrintButton />
         </div>
-        {NEWSLETTER && (
-          <div className="mt-6 border-t border-line pt-6">
-            <Signup config={NEWSLETTER} title="Recevoir nos prochains conseils" />
-          </div>
-        )}
       </section>
     );
   }

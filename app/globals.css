@@ -136,6 +136,7 @@
 /* Impression : carte de résultat claire, curseurs retirés (la valeur saisie reste affichée). */
 @media print {
   @page {
+    size: A4;
     margin: 14mm;
   }
   body {
@@ -157,6 +158,21 @@
     display: none;
   }
   .report :is(svg, tr, fieldset, h2, h3) {
+    break-inside: avoid;
+  }
+  /* Guide des barèmes : tableaux jamais coupés, titres jamais seuls en bas de page. */
+  .guide {
+    max-width: none;
+    padding: 0;
+    zoom: 0.74;
+  }
+  .guide nav {
+    display: none;
+  }
+  .guide :is(h2, h3) {
+    break-after: avoid;
+  }
+  .guide :is(p, ul, [role='region']) {
     break-inside: avoid;
   }
   .ticket {

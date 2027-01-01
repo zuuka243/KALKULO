@@ -81,6 +81,7 @@ export function LoanCalculator() {
       }
     >
       <ResultPanel
+        regions={[market]}
         title="Mensualité, assurance comprise"
         value={money(loan.totalMonthly)}
         note={`${money(amount.value, 0)} sur ${term} à ${rateLabel}`}

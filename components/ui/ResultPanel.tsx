@@ -1,7 +1,10 @@
 'use client';
 
 import { Children } from 'react';
+import { usePathname } from 'next/navigation';
+import type { AdRegion } from '@/lib/sponsor-ads';
 import { AdSlot } from '../AdSlot';
+import { SponsoredSlot } from '../SponsoredSlot';
 import { ShareResultBar, type ShareResultBarProps } from '../ShareResultBar';
 import { SplitGauge, type GaugePart } from './gauges';
 
@@ -15,7 +18,7 @@ export interface Stat {
  * fourni, carte claire de détails. À placer directement dans ToolFrame.
  * `split`, `stats` et `imageRows` alimentent aussi l'image PNG à télécharger.
  */
-export function ResultPanel({ title, value, note, split, gauge, stats, imageRows = stats, children, valueClassName, ...actions }: {
+export function ResultPanel({ title, value, note, split, gauge, stats, imageRows = stats, children, valueClassName, regions, ...actions }: {
   title: string;
   value: string;
   note?: string;
@@ -27,11 +30,15 @@ export function ResultPanel({ title, value, note, split, gauge, stats, imageRows
   imageRows?: Stat[];
   children?: React.ReactNode;
   valueClassName?: string;
+  /** Pays choisi par le visiteur : il sélectionne l'annonce sponsorisée. */
+  regions?: AdRegion[];
 } & ShareResultBarProps) {
   const image = actions.bareCopy || value === '—' ? undefined : { title, value, note, split, rows: imageRows };
+  const toolSlug = usePathname().split('/').filter(Boolean).at(-1) ?? '';
   return (
     <>
       <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <SponsoredSlot toolSlug={toolSlug} regions={regions} />
         <section aria-label="Résultat" className="ticket rounded-2xl border border-slate-800 bg-navy text-white shadow-ticket lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-x-hidden lg:overflow-y-auto">
           <div className="p-5 sm:p-6">
             <div aria-live="polite" aria-atomic="true">

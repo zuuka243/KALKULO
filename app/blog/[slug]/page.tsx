@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { AffiliateBox } from '@/components/AffiliateBox';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { JsonLd } from '@/components/JsonLd';
-import { NewsletterBox } from '@/components/NewsletterBox';
+import { LeadMagnetBanner } from '@/components/LeadMagnetModal';
 import { PostCard } from '@/components/PostCard';
 import { ToolCard } from '@/components/ToolCard';
 import { REGIONS, formatDate, getPublishedPosts, postPath, postPhoto, postTools, relatedPosts, renderPost } from '@/lib/blog';
@@ -91,7 +91,7 @@ export default async function PostPage(props: Props) {
           organismes officiels ou d&apos;un professionnel avant de décider.
         </p>
       </article>
-      <NewsletterBox variant="inline" className="mt-10" />
+      <LeadMagnetBanner className="mt-10" />
       {tools.length > 0 && (
         <section aria-labelledby="outils" className="mt-14">
           <h2 id="outils" className="text-2xl font-bold tracking-tight">Faites le calcul</h2>
