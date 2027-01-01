@@ -18,7 +18,7 @@ export default function ToolsPage() {
       <p className="mt-3 mb-8 max-w-2xl text-lg text-slate-600">
         Cherchez un mot, un pays ou choisissez une catégorie. Chaque carte montre un exemple de résultat.
       </p>
-      <ToolExplorer by="category" examples={TOOL_EXAMPLES} search />
+      <ToolExplorer examples={TOOL_EXAMPLES} />
       <JsonLd data={toolListLd} />
     </div>
   );

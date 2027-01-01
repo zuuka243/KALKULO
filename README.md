@@ -93,7 +93,7 @@ que dans le lien copié, et l'outil l'efface de l'adresse à l'ouverture, avant 
 4. Compléter l'entrée de `lib/tools.ts` et passer `live` à `true`.
 5. Ajouter son icône dans `components/ToolIcon.tsx` et son exemple dans `lib/examples.ts`.
 
-L'accueil, la navigation, le sitemap et le maillage interne suivent automatiquement.
+La page « Nos outils », la navigation, le sitemap et le maillage interne suivent automatiquement. L'accueil ne montre que les six outils de `HOME_TOOLS` (`lib/tools.ts`).
 
 ## Activer AdSense et l'affiliation
 

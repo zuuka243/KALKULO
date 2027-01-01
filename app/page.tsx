@@ -5,13 +5,13 @@ import { CommandSearch } from '@/components/CommandSearch';
 import { HeroSimulator } from '@/components/HeroSimulator';
 import { NewsletterBox } from '@/components/NewsletterBox';
 import { PostCard } from '@/components/PostCard';
-import { ToolExplorer } from '@/components/ToolExplorer';
+import { ToolCard } from '@/components/ToolCard';
 import { getPillarPosts } from '@/lib/blog';
 import { TOOL_EXAMPLES } from '@/lib/examples';
 import { NEWSLETTER } from '@/lib/newsletter';
 import { pageMetadata } from '@/lib/seo';
 import { SITE } from '@/lib/site';
-import { LIVE_TOOLS } from '@/lib/tools';
+import { HOME_TOOLS, LIVE_TOOLS } from '@/lib/tools';
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: 'Kalkulo : calculateurs et simulateurs gratuits', description: SITE.description, path: '/', ogSlug: 'accueil' }),
@@ -48,8 +48,20 @@ export default function HomePage() {
       </section>
 
       <section id="outils" className="mx-auto max-w-6xl scroll-mt-20 px-4">
-        <h2 className="mb-5 text-2xl font-bold tracking-tight">Les {count} outils</h2>
-        <ToolExplorer by="theme" examples={TOOL_EXAMPLES} />
+        <h2 className="text-2xl font-bold tracking-tight">Les outils essentiels</h2>
+        <p className="mt-2 text-slate-600">Salaire, crédit, pourcentage, TVA : commencez par les calculs du quotidien.</p>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {HOME_TOOLS.map((t) => (
+            <li key={t.slug}>
+              <ToolCard tool={t}><span className="block border-t border-line pt-3 text-sm leading-6 text-slate-700">{TOOL_EXAMPLES[t.slug]}</span></ToolCard>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 text-center">
+          <Link href="/outils" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-navy px-6 font-semibold text-white transition-colors duration-150 hover:bg-slate-800 sm:w-auto">
+            Voir tous nos outils <ArrowRight aria-hidden="true" className="size-5" />
+          </Link>
+        </div>
       </section>
 
       <section className="mx-auto mt-20 max-w-6xl px-4">
