@@ -24,7 +24,7 @@ Constituer un apport prend des années. Le choix du support compte autant que l'
 | Critère | CELIAPP | REER et RAP | Pilier 3a | PEL |
 |---|---|---|---|---|
 | Pays | Québec | Québec | Suisse | France |
-| Versement maximal | 8 000 $ par an, 40 000 $ à vie | Selon vos droits | 7 258 CHF en 2026 avec LPP | 61 200 € au total |
+| Versement maximal | 8 000 $ par an, 40 000 $ à vie | Selon vos droits | 7 373 CHF en 2027 avec LPP | 61 200 € au total |
 | Déduction du revenu | Oui | Oui | Oui | Non |
 | Retrait pour un achat | Non imposé | Non imposé si remboursé | Imposé à taux réduit | Intérêts imposés |
 | À rembourser ensuite | Non | Oui, sur 15 ans | Non | Non |
@@ -46,9 +46,9 @@ L'ordre le plus logique est souvent le suivant : part de l'employeur au REER col
 
 ## Suisse : le pilier 3a, utile mais encadré
 
-Un salarié affilié à une caisse de pension peut verser jusqu'à **7 258 CHF** en 2026. Un indépendant sans deuxième pilier peut aller jusqu'à 20 % de son revenu, avec un maximum de **36 288 CHF**.
+Un salarié affilié à une caisse de pension peut verser jusqu'à **7 373 CHF** en 2027. Un indépendant sans deuxième pilier peut aller jusqu'à 20 % de son revenu, avec un maximum de **36 864 CHF**.
 
-Le versement est déductible. Avec un taux marginal de 25 %, choisi ici comme hypothèse, 7 258 CHF font économiser 1 815 CHF d'impôt par an. Sur dix ans, l'économie dépasse 18 000 CHF, sans compter le rendement.
+Le versement est déductible. Avec un taux marginal de 25 %, choisi ici comme hypothèse, 7 373 CHF font économiser 1 843 CHF d'impôt par an. Sur dix ans, l'économie dépasse 18 000 CHF, sans compter le rendement.
 
 Trois limites existent :
 
@@ -60,11 +60,11 @@ Le 3a a un atout pour l'achat : la banque le considère comme un apport « dur �
 
 ## France : le PEL, la sécurité avant le rendement
 
-Le plan d'épargne logement garantit un taux fixé à l'ouverture. Pour les plans ouverts en 2026, il est de **2 %** brut. Après 30 % de prélèvements, il reste environ 1,4 % net. Le droit à prêt associé est à 3,20 %.
+Le plan d'épargne logement garantit un taux fixé à l'ouverture. Pour les plans ouverts en 2027, il est de **2,5 %** brut. Après 30 % de prélèvements, il reste environ 1,75 % net. Le droit à prêt associé est à 3,70 %.
 
-Le taux d'un PEL dépend de sa date d'ouverture. Un taux plus élevé a été annoncé pour les plans ouverts en 2027 : vérifiez le chiffre officiel avant de signer.
+Le taux d'un PEL dépend de sa date d'ouverture. Un plan ouvert en 2026 garde son taux de 2 % et son droit à prêt à 3,20 %.
 
-Le PEL a deux contraintes. Un retrait avant quatre ans fait perdre des avantages, et tout retrait partiel ferme le plan. En échange, vous connaissez votre rendement et le taux d'un futur prêt. Si les taux du marché montent au-dessus de 3,20 %, ce droit devient intéressant.
+Le PEL a deux contraintes. Un retrait avant quatre ans fait perdre des avantages, et tout retrait partiel ferme le plan. En échange, vous connaissez votre rendement et le taux d'un futur prêt. Si les taux du marché montent au-dessus de 3,70 %, ce droit devient intéressant.
 
 Le Livret A sert de point de comparaison. Son taux est de 1,7 % net jusqu'au 31 janvier 2027, et l'argent reste disponible à tout moment. Pour un achat dans deux ans, il est souvent plus adapté.
 
@@ -89,7 +89,8 @@ Pour un achat prévu dans moins de cinq ans, la prudence s'impose. Un marché pe
 
 ## Ce qui change en 2027
 
-En Suisse, le plafond du pilier 3a passe à **7 373 CHF** avec une caisse de pension et à **36 864 CHF** sans. Le plafond de 2026 vaut pour les versements effectués jusqu'à la fin de décembre 2026.
+- **Suisse** : le plafond du pilier 3a passe de 7 258 à 7 373 CHF avec une caisse de pension, et de 36 288 à 36 864 CHF sans.
+- **France** : le taux des nouveaux PEL passe de 2 % à 2,5 %, et celui du prêt associé de 3,20 % à 3,70 %.
 
 ## Le choix selon votre situation
 

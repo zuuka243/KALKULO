@@ -1,5 +1,5 @@
 ---
-title: "Micro-entrepreneur, EURL ou SASU en 2026 : à partir de quel chiffre d'affaires changer de statut ?"
+title: "Micro-entrepreneur, EURL ou SASU en 2027 : à partir de quel chiffre d'affaires changer de statut ?"
 seoTitle: "Micro-entreprise, EURL ou SASU : quand changer ?"
 slug: micro-entrepreneur-eurl-sasu-quand-changer-statut
 excerpt: "Le chiffre d'affaires n'est pas le seul critère. Vos frais réels décident souvent plus tôt que le plafond. Calculs et repères pour choisir."
@@ -19,7 +19,7 @@ faq:
 ---
 « Au-dessus de 50 000 €, il faut passer en société. » Ce conseil circule partout, et il est souvent faux. Le bon moment dépend de vos frais, de votre protection sociale et de vos projets. Le chiffre d'affaires n'arrive qu'ensuite.
 
-## Les plafonds de la micro-entreprise en 2026
+## Les plafonds de la micro-entreprise en 2027
 
 | Activité | Plafond de chiffre d'affaires | Cotisations | Abattement fiscal |
 |---|---|---|---|
@@ -70,7 +70,7 @@ Le choix se résume souvent ainsi. L'**EURL** convient à une personne qui veut 
 
 ## Dividendes : le calcul complet
 
-Les dividendes ne sont pas gratuits. La société paie d'abord l'impôt sur les bénéfices : 15 % jusqu'à 42 500 € de bénéfice sous conditions, puis 25 %. Ensuite, l'associé paie le prélèvement forfaitaire, qui atteint **31,4 %** en 2026.
+Les dividendes ne sont pas gratuits. La société paie d'abord l'impôt sur les bénéfices : 15 % jusqu'à 42 500 € de bénéfice sous conditions, puis 25 %. Ensuite, l'associé paie le prélèvement forfaitaire, qui atteint **31,4 %** en 2027.
 
 Pour 10 000 € de bénéfice :
 
@@ -101,7 +101,7 @@ Depuis 2022, le patrimoine personnel de l'entrepreneur individuel est par ailleu
 
 Un changement au 1er janvier évite de gérer deux régimes la même année. Commencez en septembre : simulation, rédaction des statuts, compte bancaire, transfert des contrats. Prévenez vos clients du nouveau nom et du nouveau numéro à indiquer sur les commandes.
 
-Les règles fiscales de 2027 peuvent modifier certains chiffres de cet article. Vérifiez les taux en vigueur sur les sites de l'Urssaf et de Service Public au moment de votre décision.
+Les chiffres de cet article sont ceux de janvier 2027. Vérifiez les taux en vigueur sur les sites de l'Urssaf et de Service Public au moment de votre décision.
 
 ## La règle à garder
 

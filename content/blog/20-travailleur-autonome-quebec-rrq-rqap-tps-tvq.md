@@ -2,7 +2,7 @@
 title: "Travailleur autonome au Québec : pourquoi vous payez le double de RRQ et comment optimiser vos frais"
 seoTitle: "Travailleur autonome au Québec : RRQ et frais"
 slug: travailleur-autonome-quebec-rrq-rqap-tps-tvq
-excerpt: "Part de l'employé, part de l'employeur, acomptes provisionnels, TPS et TVQ : ce que doit prévoir un autonome en 2026, avec un exemple à 60 000 $."
+excerpt: "Part de l'employé, part de l'employeur, acomptes provisionnels, TPS et TVQ : ce que doit prévoir un autonome en 2027, avec un exemple à 60 000 $."
 publishedAt: 2027-01-17
 category: Indépendants
 regions: [quebec]
@@ -10,8 +10,8 @@ readingTime: 5
 relatedTools: [salaire-brut-net, tva-taxes, tjm-freelance]
 affiliateCategory: banque-quebec
 faq:
-  - question: "Combien de RRQ paie un travailleur autonome en 2026 ?"
-    answer: "12,6 % du revenu net entre 3 500 $ et 74 600 $, puis 8,0 % jusqu'à 85 000 $. Avec 60 000 $ de revenu net, la cotisation est de 7 119 $."
+  - question: "Combien de RRQ paie un travailleur autonome en 2027 ?"
+    answer: "12,6 % du revenu net entre 3 500 $ et 76 700 $, puis 8,0 % jusqu'à 87 400 $. Avec 60 000 $ de revenu net, la cotisation est de 7 119 $."
   - question: "Quand faut-il s'inscrire à la TPS et à la TVQ ?"
     answer: "Quand vos ventes taxables dépassent 30 000 $ sur quatre trimestres consécutifs ou sur un seul trimestre. L'inscription volontaire est possible avant ce seuil."
   - question: "Quelle part de mes revenus mettre de côté ?"
@@ -21,12 +21,12 @@ La première déclaration d'un travailleur autonome réserve souvent une surpris
 
 ## Pourquoi le taux double
 
-| Cotisation 2026 | Salarié | Travailleur autonome |
+| Cotisation 2027 | Salarié | Travailleur autonome |
 |---|---|---|
-| RRQ, de 3 500 $ à 74 600 $ | 6,3 % | **12,6 %** |
-| RRQ, de 74 600 $ à 85 000 $ | 4,0 % | **8,0 %** |
-| RQAP, jusqu'à 103 000 $ | 0,430 %, maximum 442,90 $ | **0,764 %**, maximum 786,92 $ |
-| Assurance-emploi | 1,30 % | Non obligatoire |
+| RRQ, de 3 500 $ à 76 700 $ | 6,3 % | **12,6 %** |
+| RRQ, de 76 700 $ à 87 400 $ | 4,0 % | **8,0 %** |
+| RQAP, jusqu'à 106 000 $ | 0,430 %, maximum 455,80 $ | **0,764 %**, maximum 809,84 $ |
+| Assurance-emploi | 1,29 % | Non obligatoire |
 
 Le RQAP coûte un peu moins du double. Quant à l'assurance-emploi, vous n'y cotisez pas, mais vous n'avez pas droit aux prestations ordinaires de chômage.
 
@@ -38,7 +38,7 @@ Le revenu net correspond à vos ventes moins vos dépenses. C'est lui qui sert d
 - RQAP : 60 000 × 0,764 % = **458 $**
 - Total : **7 577 $**
 
-Un salarié au même niveau paierait 3 560 $ de RRQ et 258 $ de RQAP. La cotisation maximale d'un autonome au RRQ atteint 9 791 $ en 2026, pour un revenu net de 85 000 $ ou plus.
+Un salarié au même niveau paierait 3 560 $ de RRQ et 258 $ de RQAP. La cotisation maximale d'un autonome au RRQ atteint 10 079 $ en 2027, pour un revenu net de 87 400 $ ou plus.
 
 Deux éléments adoucissent la note. Une partie de ces cotisations se déduit du revenu, et le reste ouvre un crédit d'impôt. De plus, vous accumulez les mêmes droits à la retraite qu'un salarié.
 
@@ -99,9 +99,7 @@ Vous n'avez ni congés payés, ni assurance collective, ni indemnité en cas d'a
 
 ## Ce qui change au 1er janvier 2027
 
-Les taux de cet article sont ceux de 2026, utilisés pour la déclaration du printemps 2027. Pour les revenus de 2027, le plafond principal du RRQ passe à 76 700 $, le plafond supplémentaire à 87 400 $ et celui du RQAP à 106 000 $.
-
-Nos outils appliquent les barèmes 2027 : leurs résultats diffèrent donc un peu des exemples ci-dessus.
+Les montants de cet article s'appliquent aux revenus de 2027. Votre déclaration du printemps 2027 porte sur ceux de 2026 : le plafond principal du RRQ y est de 74 600 $, le plafond supplémentaire de 85 000 $ et celui du RQAP de 103 000 $.
 
 ## Fixer un prix qui tient compte de tout
 

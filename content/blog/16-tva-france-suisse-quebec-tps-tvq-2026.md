@@ -1,8 +1,8 @@
 ---
-title: "TVA en France, Suisse et Québec (TPS/TVQ) en 2026 : taux officiels et règles de calcul"
+title: "TVA en France, Suisse et Québec (TPS/TVQ) en 2027 : taux officiels et règles de calcul"
 seoTitle: "Taux de TVA : France, Suisse, Québec (TPS/TVQ)"
 slug: tva-france-suisse-quebec-tps-tvq-2026
-excerpt: "Tous les taux 2026, les formules pour passer du HT au TTC et l'erreur la plus courante quand on retire la taxe d'un prix."
+excerpt: "Tous les taux 2027, les formules pour passer du HT au TTC et l'erreur la plus courante quand on retire la taxe d'un prix."
 publishedAt: 2027-01-13
 category: Taxes
 regions: [france, suisse, quebec]
@@ -19,7 +19,7 @@ faq:
 ---
 Un article à 100 coûte 120 à Paris, 108,10 à Genève et 114,98 à Montréal. Derrière ces écarts se trouvent trois systèmes de taxe sur la consommation. Leurs taux sont simples. Les erreurs viennent surtout du calcul inverse et du choix du bon taux.
 
-## Les taux officiels en 2026
+## Les taux officiels en 2027
 
 | Pays | Taux | Exemples d'application |
 |---|---|---|
@@ -97,7 +97,7 @@ Un bon d'achat d'un montant fixe obéit à d'autres règles. Vérifiez s'il réd
 | Suisse | 100 000 CHF par an | Assujettissement en principe obligatoire |
 | Québec | 30 000 $ sur quatre trimestres | Inscription obligatoire à la TPS et à la TVQ |
 
-Sous le seuil, vous ne facturez pas la taxe, mais vous ne récupérez pas celle de vos achats. Une inscription volontaire peut être intéressante si vos clients sont des entreprises ou si vous investissez beaucoup. En France, une facture en franchise doit porter la mention « TVA non applicable, article 293 B du CGI ».
+Sous le seuil, vous ne facturez pas la taxe, mais vous ne récupérez pas celle de vos achats. Une inscription volontaire peut être intéressante si vos clients sont des entreprises ou si vous investissez beaucoup. En France, une facture en franchise doit porter la mention « TVA non applicable, article L. 233-3 du CIBS ». Elle remplace depuis le 1er janvier 2027 la référence à l'article 293 B du CGI, qui reste admise jusqu'au 30 juin 2028.
 
 ## La taxe collectée n'est pas à vous
 
