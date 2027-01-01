@@ -14,9 +14,10 @@ const identifiers = [
 /** Chiffres proportionnels : les chiffres tabulaires du site écartent les tirets (numéros officiels, « tout-en-un »). */
 export function Footer() {
   const blog = getPublishedPosts().length > 0 ? [{ href: '/blog', label: 'Blog & Guides' }] : [];
-  const legal = [...blog, ...LEGAL_PAGES.filter((p) => p.live)];
+  const more = [{ href: '/evenements', label: 'Événements' }, { href: '/partenaires-b2b', label: 'Annonceurs & B2B' }];
+  const legal = [...blog, ...more, ...LEGAL_PAGES.filter((p) => p.live)];
   return (
-    <footer className="mt-24 border-t border-line bg-white text-slate-600 proportional-nums">
+    <footer className="print:hidden mt-24 border-t border-line bg-white text-slate-600 proportional-nums">
       <div className="mx-auto max-w-6xl px-4 py-12">
         <div className="grid gap-10 md:grid-cols-[1fr_1.8fr_1fr]">
           <div>

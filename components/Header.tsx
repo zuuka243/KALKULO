@@ -29,6 +29,7 @@ export function Header({ showBlog }: { showBlog: boolean }) {
 
   const after = [
     ...(showBlog ? [{ href: '/blog', name: 'Blog & Guides', active: pathname.startsWith('/blog') }] : []),
+    { href: '/evenements', name: 'Événements', active: pathname.startsWith('/evenements') },
     { href: '/a-propos', name: 'À propos', active: pathname === '/a-propos' },
     { href: '/contact', name: 'Contact', active: pathname === '/contact' },
   ];
@@ -65,7 +66,7 @@ export function Header({ showBlog }: { showBlog: boolean }) {
   const current = (active: boolean) => (active ? ('page' as const) : undefined);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/85 backdrop-blur-md">
+    <header className="print:hidden sticky top-0 z-40 border-b border-line bg-white/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Logo />
         <nav aria-label="Navigation principale" className="hidden h-full items-center gap-1 lg:flex">

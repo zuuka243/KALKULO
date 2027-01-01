@@ -130,3 +130,43 @@
     @apply my-5 overflow-x-auto rounded-lg border border-line bg-white px-4 py-3 font-medium text-navy;
   }
 }
+
+/* Impression : carte de résultat claire, curseurs retirés (la valeur saisie reste affichée). */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: #fff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .slider {
+    display: none;
+  }
+  /* Bilan d'un simulateur : réduit pour tenir sur deux pages, sans couper un graphique ou une ligne. */
+  .report {
+    max-width: none;
+    padding: 0;
+    zoom: 0.72;
+  }
+  .report nav,
+  .report details:not([open]) {
+    display: none;
+  }
+  .report :is(svg, tr, fieldset, h2, h3) {
+    break-inside: avoid;
+  }
+  .ticket {
+    border-color: theme(colors.navy);
+    background: #fff;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  .ticket * {
+    color: theme(colors.navy);
+  }
+  .ticket .bg-slate-800 {
+    background: theme(colors.slate.200);
+  }
+}

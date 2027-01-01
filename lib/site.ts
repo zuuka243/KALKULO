@@ -9,7 +9,7 @@ export const SITE = {
 export const CONTENT_UPDATED = '2027-01-01';
 
 /** Dernière modification des textes légaux, affichée sur ces pages. */
-export const LEGAL_UPDATED = '2026-12-28';
+export const LEGAL_UPDATED = '2027-01-01';
 
 /** Passer `live` à true dès que la page existe : le footer et le sitemap suivent. */
 export const LEGAL_PAGES = [

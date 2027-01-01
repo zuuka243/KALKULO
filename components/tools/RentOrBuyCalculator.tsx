@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { FieldGrid, NumberField, Segmented, useNumber } from '../ui/fields';
 import { ToolFrame } from '../ui/ToolFrame';
+import { AffiliateBox } from '../AffiliateBox';
 import { ResultPanel } from '../ui/ResultPanel';
 import { SplitGauge } from '../ui/gauges';
 import { COUNTRY_CODES, COUNTRY_CURRENCY, COUNTRY_OPTIONS, type Country3 } from '../ui/countries';
@@ -78,6 +79,7 @@ export function RentOrBuyCalculator() {
   const gap = ten.owner - ten.tenant;
 
   return (
+    <>
     <ToolFrame
       fields={
         <>
@@ -172,5 +174,7 @@ export function RentOrBuyCalculator() {
         )}
       </ResultPanel>
     </ToolFrame>
+    <AffiliateBox tool="louer-ou-acheter" regions={[country]} />
+    </>
   );
 }

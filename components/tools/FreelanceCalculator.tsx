@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { FieldGrid, NumberField, Segmented, SelectField, useNumber } from '../ui/fields';
 import { ToolFrame } from '../ui/ToolFrame';
+import { AffiliateBox } from '../AffiliateBox';
 import { Breakdown, ResultPanel } from '../ui/ResultPanel';
 import { COUNTRY_CODES, COUNTRY_CURRENCY, COUNTRY_OPTIONS, type Country3 } from '../ui/countries';
 import { choiceParam, numberParam, useUrlState, when } from '../ui/useUrlState';
@@ -100,6 +101,7 @@ export function FreelanceCalculator() {
         : `L'inscription à la TPS et à la TVQ est obligatoire au-delà de ${money(QC_SELF.taxThreshold)} de ventes sur quatre trimestres.`;
 
   return (
+    <>
     <ToolFrame
       fields={
         <>
@@ -158,5 +160,7 @@ export function FreelanceCalculator() {
         </p>
       </ResultPanel>
     </ToolFrame>
+    <AffiliateBox tool="tjm-freelance" regions={[country]} />
+    </>
   );
 }

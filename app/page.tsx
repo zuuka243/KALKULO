@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { ArrowRight, Check, Globe, Lock, Sigma, type LucideIcon } from 'lucide-react';
 import { CommandSearch } from '@/components/CommandSearch';
 import { HeroSimulator } from '@/components/HeroSimulator';
+import { NewsletterBox } from '@/components/NewsletterBox';
 import { PostCard } from '@/components/PostCard';
 import { ToolExplorer } from '@/components/ToolExplorer';
 import { getPillarPosts } from '@/lib/blog';
 import { TOOL_EXAMPLES } from '@/lib/examples';
+import { NEWSLETTER } from '@/lib/newsletter';
 import { pageMetadata } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 import { LIVE_TOOLS } from '@/lib/tools';
@@ -78,6 +80,10 @@ export default function HomePage() {
             {guides.map((p) => <li key={p.slug}><PostCard post={p} /></li>)}
           </ul>
         </section>
+      )}
+
+      {NEWSLETTER && (
+        <div className="mx-auto mt-20 max-w-6xl px-4"><NewsletterBox variant="card" /></div>
       )}
     </>
   );

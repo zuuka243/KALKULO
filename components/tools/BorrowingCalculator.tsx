@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { FieldGrid, NumberField, Segmented, useNumber } from '../ui/fields';
 import { ToolFrame } from '../ui/ToolFrame';
+import { AffiliateBox } from '../AffiliateBox';
 import { Breakdown, ResultPanel } from '../ui/ResultPanel';
 import { Meter } from '../ui/gauges';
 import { COUNTRY_CODES, COUNTRY_CURRENCY, COUNTRY_OPTIONS, type Country3 } from '../ui/countries';
@@ -83,6 +84,7 @@ export function BorrowingCalculator() {
       : r.limitedBy === 'deposit' ? "C'est votre apport qui limite le projet, pas votre revenu." : `Limité par votre revenu. ${country === 'CH' ? 'Charges calculées à 5 %.' : `Prêt sur ${duration} ans.`}`;
 
   return (
+    <>
     <ToolFrame
       fields={
         <>
@@ -157,5 +159,7 @@ export function BorrowingCalculator() {
         )}
       </ResultPanel>
     </ToolFrame>
+    <AffiliateBox tool="capacite-emprunt" regions={[country]} />
+    </>
   );
 }

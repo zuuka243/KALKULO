@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { CheckField, FieldGrid, NumberField, Segmented, SelectField, useNumber, type NumberState } from '../ui/fields';
 import { ToolFrame } from '../ui/ToolFrame';
+import { AffiliateBox } from '../AffiliateBox';
 import { ResultPanel } from '../ui/ResultPanel';
 import { Meter } from '../ui/gauges';
 import { COUNTRY_CODES, COUNTRY_CURRENCY, COUNTRY_OPTIONS, type Country3 } from '../ui/countries';
@@ -122,6 +123,7 @@ export function JobOfferCalculator() {
   ];
 
   return (
+    <>
     <ToolFrame
       fields={
         <>
@@ -185,5 +187,7 @@ export function JobOfferCalculator() {
         </p>
       </ResultPanel>
     </ToolFrame>
+    <AffiliateBox tool="comparateur-offre-emploi" regions={[a.country, b.country]} />
+    </>
   );
 }

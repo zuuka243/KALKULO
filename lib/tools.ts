@@ -293,6 +293,11 @@ export const LIVE_TOOLS = TOOLS.filter((t) => t.live);
 
 export const toolPath = (tool: Tool) => `/${tool.category}/${tool.slug}/`;
 
+/** Simulateurs qui préparent une décision : bilan imprimable, newsletter et partenaire adapté au pays. */
+export const DECISION_TOOLS = ['louer-ou-acheter', 'capacite-emprunt', 'rentabilite-locative', 'tjm-freelance', 'comparateur-offre-emploi'] as const;
+export type DecisionTool = (typeof DECISION_TOOLS)[number];
+export const isDecisionTool = (slug: string): slug is DecisionTool => (DECISION_TOOLS as readonly string[]).includes(slug);
+
 export function getTool(slug: string): Tool {
   const tool = TOOLS.find((t) => t.slug === slug);
   if (!tool) throw new Error(`Outil inconnu : ${slug}`);

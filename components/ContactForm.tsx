@@ -5,9 +5,9 @@ import { Mail, MessageCircle } from 'lucide-react';
 import { COMPANY_LINKS } from '@/lib/company';
 
 const SUBJECTS = ['Signaler une erreur de calcul', "Proposer une idée d'outil", 'Exercer mes droits sur mes données', 'Proposer un partenariat', 'Autre demande'];
-const LABEL = 'mb-1.5 block text-sm font-medium text-navy';
-const CONTROL = 'w-full rounded-lg border border-slate-400 bg-white px-3 text-base text-navy';
-const BUTTON = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors duration-150';
+export const LABEL = 'mb-1.5 block text-sm font-medium text-navy';
+export const CONTROL = 'w-full rounded-lg border border-slate-400 bg-white px-3 text-base text-navy';
+export const BUTTON = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors duration-150';
 
 /** Site statique, sans serveur : le formulaire prépare le message, que le visiteur envoie depuis sa propre application. */
 export function ContactForm() {

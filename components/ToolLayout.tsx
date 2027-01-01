@@ -1,10 +1,12 @@
 import { faqLd, toolLd, type Faq } from '@/lib/seo';
 import { adMode, isAdFree } from '@/lib/ads';
-import { getCategory, toolPath, type Tool } from '@/lib/tools';
+import { getCategory, isDecisionTool, toolPath, type Tool } from '@/lib/tools';
 import { AdSlot } from './AdSlot';
 import { AffiliateRecommendation, type OfferId } from './AffiliateRecommendation';
 import { Breadcrumb } from './Breadcrumb';
 import { JsonLd } from './JsonLd';
+import { NewsletterBox } from './NewsletterBox';
+import { PrintFooter, PrintHeader } from './PrintReport';
 import { RelatedCalculators } from './RelatedCalculators';
 
 /**
@@ -22,9 +24,13 @@ export function ToolLayout({ tool, calculator, offer, howItWorks, examples, faqs
   const category = getCategory(tool.category);
   // La barre latérale accompagne la lecture : à côté du calculateur, elle écraserait la grille 60/40.
   const sidebar = (tool.category === 'finance' || tool.category === 'sante') && adMode('sidebar') !== 'off' && !isAdFree(toolPath(tool));
+  // Ces outils s'impriment en bilan d'une page ou deux : saisie et résultats, sans le guide.
+  const report = isDecisionTool(tool.slug);
+  const screenOnly = report ? 'print:hidden' : '';
   return (
     <>
-      <div className="mx-auto max-w-6xl px-4 pt-6">
+      <div className={`mx-auto max-w-6xl px-4 pt-6 ${report ? 'report' : ''}`}>
+        {report && <PrintHeader />}
         <Breadcrumb
           crumbs={[
             { name: 'Accueil', path: '/' },
@@ -34,13 +40,15 @@ export function ToolLayout({ tool, calculator, offer, howItWorks, examples, faqs
         />
         <header className="mt-5 max-w-3xl">
           <h1 className="text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">{tool.h1}</h1>
-          <p className="mt-3 text-lg text-slate-600">Gratuit, instantané et sans inscription</p>
+          <p className="mt-3 text-lg text-slate-600 print:hidden">Gratuit, instantané et sans inscription</p>
         </header>
         <AdSlot placement="top" className="mt-8 mb-8" />
         {calculator}
-        <AffiliateRecommendation category={tool.category} offer={offer} />
+        {report && <PrintFooter />}
+        {report && <NewsletterBox variant="pdf-unlock" className="mt-8" />}
+        <div className={screenOnly}><AffiliateRecommendation category={tool.category} offer={offer} /></div>
 
-        <div className={`mt-16 ${sidebar ? 'grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]' : ''}`}>
+        <div className={`mt-16 ${screenOnly} ${sidebar ? 'grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]' : ''}`}>
           <article className="prose-k mx-auto w-full max-w-3xl">
             <h2>Comment fonctionne ce calcul ?</h2>
             {howItWorks}
@@ -65,7 +73,7 @@ export function ToolLayout({ tool, calculator, offer, howItWorks, examples, faqs
         </div>
       </div>
 
-      <RelatedCalculators tool={tool} />
+      <div className="print:hidden"><RelatedCalculators tool={tool} /></div>
       <JsonLd data={toolLd(tool)} />
       <JsonLd data={faqLd(faqs)} />
     </>

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "evt-001", "slug": "forum-investissement-pme-kinshasa", "example": true, "featured": true,
+    "title": "Forum investissement et PME de Kinshasa",
+    "description": "Deux jours pour rencontrer des investisseurs, des banques et des dirigeants de PME. Au programme : accès au crédit, présentation de projets et ateliers sur la gestion de trésorerie.",
+    "startDate": "2027-04-15T09:00+01:00", "endDate": "2027-04-16T17:00+01:00",
+    "location": "Kinshasa, République démocratique du Congo", "region": "AFRIQUE", "category": "Finance & Investissement", "priceType": "Payant",
+    "organizer": "Organisateur fictif", "registrationUrl": ""
+  },
+  {
+    "id": "evt-002", "slug": "rencontre-entrepreneurs-tech-bujumbura", "example": true, "featured": false,
+    "title": "Rencontre des entrepreneurs tech des Grands Lacs",
+    "description": "Une journée d'échanges entre jeunes entreprises, développeurs et incubateurs de la région : paiement mobile, services en ligne et recrutement de profils numériques.",
+    "startDate": "2027-05-22T09:30+02:00", "endDate": "2027-05-22T17:30+02:00",
+    "location": "Bujumbura, Burundi", "region": "AFRIQUE", "category": "Entrepreneuriat & Tech", "priceType": "Gratuit",
+    "organizer": "Organisateur fictif", "registrationUrl": ""
+  },
+  {
+    "id": "evt-003", "slug": "salon-travailler-en-suisse-geneve", "example": true, "featured": false,
+    "title": "Salon Travailler en Suisse",
+    "description": "Permis, contrat, LAMal, deuxième pilier et statut de frontalier : des conférences courtes et des entretiens avec des recruteurs pour préparer un départ.",
+    "startDate": "2027-03-20T10:00+01:00", "endDate": "2027-03-20T18:00+01:00",
+    "location": "Genève, Suisse", "region": "EUROPE", "category": "Emploi & Expatriation", "priceType": "Gratuit",
+    "organizer": "Organisateur fictif", "registrationUrl": ""
+  },
+  {
+    "id": "evt-004", "slug": "atelier-fixer-son-tjm-lyon", "example": true, "featured": false,
+    "title": "Atelier : fixer son TJM de freelance",
+    "description": "Une demi-journée en petit groupe pour calculer son tarif, comparer les statuts et préparer une négociation avec un client.",
+    "startDate": "2027-04-08T14:00+02:00", "endDate": "2027-04-08T18:00+02:00",
+    "location": "Lyon, France", "region": "EUROPE", "category": "Formation", "priceType": "Payant",
+    "organizer": "Organisateur fictif", "registrationUrl": ""
+  },
+  {
+    "id": "evt-005", "slug": "journee-nouveaux-arrivants-montreal", "example": true, "featured": false,
+    "title": "Journée emploi des nouveaux arrivants",
+    "description": "Lire une fiche de paie, ouvrir un compte, faire reconnaître ses diplômes : des ateliers pratiques et des rencontres avec des employeurs québécois.",
+    "startDate": "2027-05-06T09:00-04:00", "endDate": "2027-05-06T16:00-04:00",
+    "location": "Montréal, Québec, Canada", "region": "AMERIQUE_NORD", "category": "Emploi & Expatriation", "priceType": "Gratuit",
+    "organizer": "Organisateur fictif", "registrationUrl": ""
+  },
+  {
+    "id": "evt-006", "slug": "webinaire-premier-achat-immobilier", "example": true, "featured": true,
+    "title": "Webinaire : préparer son premier achat immobilier",
+    "description": "Une heure pour comprendre l'apport, la capacité d'emprunt et les frais d'achat en France, en Suisse et au Québec, avec un temps de questions.",
+    "startDate": "2027-03-11T18:30+01:00", "endDate": "2027-03-11T19:30+01:00",
+    "location": "En ligne", "region": "EN_LIGNE", "category": "Finance & Investissement", "priceType": "Gratuit",
+    "organizer": "Organisateur fictif", "registrationUrl": ""
+  }
+]

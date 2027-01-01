@@ -1,6 +1,7 @@
 import { LegalPage, legalMetadata } from '@/components/LegalPage';
 import { RefTable } from '@/components/ToolLayout';
 import { COMPANY_INFO, COMPANY_LINKS } from '@/lib/company';
+import { NEWSLETTER } from '@/lib/newsletter';
 
 export const metadata = legalMetadata(
   'Politique de confidentialité',
@@ -25,7 +26,12 @@ export default function Page() {
       <h2>En bref</h2>
       <ul>
         <li>Les calculs se font dans votre navigateur. Nous n&apos;enregistrons ni vos saisies ni vos résultats.</li>
-        <li>Le site ne propose ni compte, ni lettre d&apos;information. Le formulaire de contact prépare un message que vous envoyez vous-même.</li>
+        <li>Le site ne propose pas de compte. Les formulaires de contact et de partenariat préparent un message que vous envoyez vous-même.</li>
+        {NEWSLETTER ? (
+          <li>La newsletter est facultative. Votre email n&apos;est utilisé que si vous vous inscrivez, et vous pouvez vous désinscrire à tout moment.</li>
+        ) : (
+          <li>Le site ne propose pas encore de newsletter.</li>
+        )}
         <li>Les seuls cookies non essentiels sont liés à la publicité Google, et dépendent de vos choix.</li>
       </ul>
 
@@ -87,7 +93,8 @@ export default function Page() {
         rows={[
           ['Hébergement et sécurité', 'Adresse IP, navigateur, page, heure', 'Intérêt légitime'],
           ['Publicité AdSense', 'Cookies, identifiants, adresse IP', 'Consentement'],
-          ['Réponse à vos messages', 'Email et contenu', 'Intérêt légitime'],
+          ['Réponse à vos messages et demandes de partenariat', 'Email et contenu', 'Intérêt légitime'],
+          ...(NEWSLETTER ? [['Newsletter', "Email, centre d'intérêt", 'Consentement']] : []),
         ]}
       />
       <p>
@@ -98,6 +105,21 @@ export default function Page() {
         Hostinger conserve les journaux techniques selon ses propres règles, le temps nécessaire à la sécurité et au dépannage du
         service. Les messages sont conservés le temps de traiter votre demande, puis trois ans au maximum.
       </p>
+
+      {NEWSLETTER && (
+        <>
+          <h2>Newsletter</h2>
+          <p>
+            Si vous vous inscrivez, votre email et le centre d&apos;intérêt choisi sont transmis à notre prestataire d&apos;envoi,{' '}
+            <strong>{NEWSLETTER.provider}</strong>. Ils servent à vous envoyer la newsletter, qui peut contenir des offres de partenaires
+            signalées comme telles. Nous ne donnons pas votre adresse à ces partenaires. Les valeurs de vos simulations ne sont pas
+            transmises.
+          </p>
+          <p>
+            Nous conservons ces données jusqu&apos;à votre désinscription, possible en un clic dans chaque email ou en écrivant à {email}.
+          </p>
+        </>
+      )}
 
       <h2>Cookies et publicité Google AdSense</h2>
       <p>
@@ -146,6 +168,7 @@ export default function Page() {
           <strong>WhatsApp (groupe Meta)</strong>, notamment aux États-Unis : votre message, si vous choisissez ce moyen pour nous
           écrire ;
         </li>
+        {NEWSLETTER && <li><strong>{NEWSLETTER.provider}</strong> : votre email et votre centre d&apos;intérêt, si vous vous inscrivez à la newsletter ;</li>}
         <li>
           <strong>Google</strong>, notamment en Irlande et aux États-Unis : les données publicitaires, si la publicité est active.
         </li>

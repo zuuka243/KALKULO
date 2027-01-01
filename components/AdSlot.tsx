@@ -39,7 +39,7 @@ export function AdSlot({ placement, className = '' }: { placement: AdPlacement; 
 
   if (mode === 'off') return null;
   return (
-    <aside aria-label="Publicité" className={className}>
+    <aside aria-label="Publicité" className={`print:hidden ${className}`}>
       <div className="mb-1 text-center text-[11px] leading-4 text-slate-500">Publicité</div>
       <div ref={frame} className={`${box} overflow-hidden rounded-xl ${mode === 'preview' ? 'border border-dashed border-slate-300 bg-white' : ''}`}>
         {mounted && (

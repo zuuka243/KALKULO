@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AffiliateBox } from '@/components/AffiliateBox';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { JsonLd } from '@/components/JsonLd';
-import { PartnerBlock } from '@/components/PartnerBlock';
+import { NewsletterBox } from '@/components/NewsletterBox';
 import { PostCard } from '@/components/PostCard';
 import { ToolCard } from '@/components/ToolCard';
 import { REGIONS, formatDate, getPublishedPosts, postPath, postPhoto, postTools, relatedPosts, renderPost } from '@/lib/blog';
@@ -75,7 +76,7 @@ export default async function PostPage(props: Props) {
           </figure>
         )}
         <div className="prose-k mt-10" dangerouslySetInnerHTML={{ __html: renderPost(post) }} />
-        <PartnerBlock category={post.affiliateCategory} />
+        <AffiliateBox category={post.affiliateCategory} />
         <section aria-labelledby="faq" className="prose-k mt-12">
           <h2 id="faq">Questions fréquentes</h2>
           {post.faq.map((f) => (
@@ -90,6 +91,7 @@ export default async function PostPage(props: Props) {
           organismes officiels ou d&apos;un professionnel avant de décider.
         </p>
       </article>
+      <NewsletterBox variant="inline" className="mt-10" />
       {tools.length > 0 && (
         <section aria-labelledby="outils" className="mt-14">
           <h2 id="outils" className="text-2xl font-bold tracking-tight">Faites le calcul</h2>

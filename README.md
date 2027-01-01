@@ -124,3 +124,11 @@ Avant d'activer AdSense :
 - Guides mis en avant sur l'accueil : constante `PILLARS` dans `lib/blog.ts`.
 - Encarts partenaires : `lib/affiliates.ts`, désactivés par défaut (`enabled: false`).
 - Le dépôt étant public, les articles programmés y sont lisibles avant leur parution sur le site.
+
+## Newsletter, partenaires, événements et B2B
+
+- **Newsletter** : renseigner `NEXT_PUBLIC_NEWSLETTER_FORM_ACTION` dans `.github/workflows/build-for-hostinger.yml` (site en ligne) ou `.env.local` (test). Vide, aucun formulaire ne s'affiche. Les noms de champs de chaque prestataire sont dans `lib/newsletter.ts`. L'adresse est publique, ce n'est pas un secret.
+- **Bilan imprimable** : les outils de `DECISION_TOOLS` (`lib/tools.ts`) proposent l'impression ou le PDF. Les règles `@media print` sont dans `app/globals.css`.
+- **Partenaires** : dans `lib/affiliates.ts`, remplir `url`, passer `enabled` à `true`, puis choisir `regions` et `tools`. L'encart suit le pays choisi dans le simulateur.
+- **Événements** : ajouter une entrée à `content/events/events.json`, puis lancer `npm test`, qui vérifie le format. `featured: true` affiche « Événement Sponsorisé ». `example: true` marque un événement fictif, ni indexé ni décrit à Google : supprimer les exemples dès que de vrais événements arrivent. Un événement terminé quitte la liste à la publication du lendemain.
+- **B2B** : les champs du formulaire de `/partenaires-b2b` sont dans `lib/b2b.ts`. Il prépare un email, sans serveur.

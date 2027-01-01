@@ -32,7 +32,7 @@ export function ResultPanel({ title, value, note, split, gauge, stats, imageRows
   return (
     <>
       <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-        <section aria-label="Résultat" className="rounded-2xl border border-slate-800 bg-navy text-white shadow-ticket lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-x-hidden lg:overflow-y-auto">
+        <section aria-label="Résultat" className="ticket rounded-2xl border border-slate-800 bg-navy text-white shadow-ticket lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-x-hidden lg:overflow-y-auto">
           <div className="p-5 sm:p-6">
             <div aria-live="polite" aria-atomic="true">
               <h2 className="text-sm font-medium text-slate-300">{title}</h2>
@@ -51,11 +51,11 @@ export function ResultPanel({ title, value, note, split, gauge, stats, imageRows
               </dl>
             )}
           </div>
-          <div aria-hidden="true" className="relative mx-5 border-t border-dashed border-slate-700">
+          <div aria-hidden="true" className="relative mx-5 border-t print:hidden border-dashed border-slate-700">
             <span className="absolute -top-2.5 -left-[1.9rem] size-5 rounded-full bg-canvas" />
             <span className="absolute -top-2.5 -right-[1.9rem] size-5 rounded-full bg-canvas" />
           </div>
-          <div className="p-5 sm:p-6">
+          <div className="p-5 sm:p-6 print:hidden">
             <ShareResultBar {...actions} image={image} />
             <p className="mt-1 text-center text-xs text-slate-400">Calculé sur monkalkulo.com</p>
           </div>

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { FieldGrid, NumberField, Segmented, useNumber } from '../ui/fields';
 import { ToolFrame } from '../ui/ToolFrame';
+import { AffiliateBox } from '../AffiliateBox';
 import { Breakdown, ResultPanel } from '../ui/ResultPanel';
 import { COUNTRY_CODES, COUNTRY_CURRENCY, COUNTRY_OPTIONS, type Country3 } from '../ui/countries';
 import { choiceParam, numberParam, useUrlState } from '../ui/useUrlState';
@@ -62,6 +63,7 @@ export function RentalCalculator() {
   const signed = `${r.monthlyCashflow > 0 ? '+' : ''}${money(r.monthlyCashflow)}`;
 
   return (
+    <>
     <ToolFrame
       fields={
         <>
@@ -125,5 +127,7 @@ export function RentalCalculator() {
         </p>
       </ResultPanel>
     </ToolFrame>
+    <AffiliateBox tool="rentabilite-locative" regions={[country]} />
+    </>
   );
 }
