@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, CalendarDays, Check, Mail, MousePointerClick, type LucideIcon } from 'lucide-react';
 import { B2bForm } from '@/components/B2bForm';
 import { Breadcrumb } from '@/components/Breadcrumb';
-import type { B2bRequest } from '@/lib/b2b';
+import { B2B_PRICES, type B2bRequest } from '@/lib/b2b';
 import { COMPANY_INFO } from '@/lib/company';
 import { NEWSLETTER } from '@/lib/newsletter';
 import { pageMetadata } from '@/lib/seo';
@@ -23,12 +23,13 @@ const AUDIENCE = [
   ['Afrique francophone', 'Un public entrepreneur et étudiant, avec l’ancrage de notre société à Kinshasa.'],
 ];
 
-const OFFERS: { icon: LucideIcon; request: B2bRequest; title: string; text: string; points: string[]; soon?: boolean }[] = [
+const OFFERS: { icon: LucideIcon; request: B2bRequest; title: string; text: string; points: string[]; price?: string; soon?: boolean }[] = [
   {
     icon: MousePointerClick,
     request: 'sponsoriser-outil',
     title: "Sponsoring d'Outil Exclusif",
     text: 'Votre marque seule sur le calculateur de votre choix.',
+    price: `${B2B_PRICES.sponsor} USD par mois`,
     points: ['Bannière et encart sous les résultats', 'Ciblage par pays : France, Suisse ou Québec', 'Un seul sponsor par calculateur'],
   },
   {
@@ -44,6 +45,7 @@ const OFFERS: { icon: LucideIcon; request: B2bRequest; title: string; text: stri
     request: 'soumettre-evenement',
     title: 'Pack Événement « À la Une »',
     text: "Votre événement en tête de l'agenda.",
+    price: `${B2B_PRICES.event} USD par événement`,
     points: ['Position en haut de la page Événements', 'Fiche dédiée, lisible par Google', 'Relais dans la newsletter'],
   },
 ];
@@ -76,7 +78,7 @@ export default function B2bPage() {
       <section aria-labelledby="offres" className="mt-16">
         <h2 id="offres" className="text-2xl font-bold tracking-tight">Trois offres</h2>
         <ul className="mt-5 grid gap-4 lg:grid-cols-3">
-          {OFFERS.map(({ icon: Icon, request, title, text, points, soon }) => (
+          {OFFERS.map(({ icon: Icon, request, title, text, points, price, soon }) => (
             <li key={request} className="flex flex-col rounded-2xl border border-line bg-white p-5 shadow-card sm:p-6">
               <Icon aria-hidden="true" className="size-6 text-trust" />
               <h3 className="mt-3 text-lg font-semibold">{title}</h3>
@@ -85,10 +87,10 @@ export default function B2bPage() {
                 {points.map((p) => <li key={p} className="flex gap-2"><Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-emerald-700" />{p}</li>)}
               </ul>
               {soon && <p className="mb-3 text-sm leading-6 text-slate-600">La newsletter ouvre bientôt : les réservations sont possibles dès maintenant.</p>}
-              <p className="mt-auto text-sm font-semibold">Tarif sur devis</p>
+              <p className={`mt-auto font-semibold ${price ? 'text-lg' : 'text-sm'}`}>{price ?? 'Tarif sur devis'}</p>
               {/* Lien natif : il déclenche hashchange, que le formulaire écoute. */}
               <a href={`#${request}`} className="mt-1 inline-flex min-h-11 items-center gap-1.5 font-semibold text-trust hover:underline">
-                Demander un devis <ArrowRight aria-hidden="true" className="size-4" />
+                {price ? 'Faire une demande' : 'Demander un devis'} <ArrowRight aria-hidden="true" className="size-4" />
               </a>
             </li>
           ))}

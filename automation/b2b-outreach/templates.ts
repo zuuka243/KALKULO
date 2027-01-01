@@ -1,10 +1,10 @@
 import { COMPANY_INFO } from '../../lib/company.ts';
+import { B2B_PRICES as PRICE } from '../../lib/b2b.ts';
 import { LIVE_TOOLS } from '../../lib/tools.ts';
 import type { Row, Step } from './sequence.ts';
 
 const C = COMPANY_INFO;
 const ROLE = { fr: 'Président', en: 'President' } as const;
-const PRICE = { sponsor: 150, event: 75 } as const;
 
 /** Une valeur du CSV tient sur une seule ligne : elle ne peut ajouter ni en-tête ni paragraphe. */
 const clean = (v: string) => v.replace(/[\p{Cc}\p{Cf}\u2028\u2029]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
