@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/0ap5ea_3pf0ki.css","style"]
+:HL["/_next/static/chunks/22700_kf3ie82.css","style"]
 :HL["/_next/static/media/inter_latin_wght_normal-s.p.420__ss3dhcn3.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/blog/photos/france-suisse-quebec-salaire-net-2026.webp","image",{"imageSrcSet":"/blog/photos/france-suisse-quebec-salaire-net-2026-640.webp 640w, /blog/photos/france-suisse-quebec-salaire-net-2026.webp 1280w","imageSizes":"(min-width: 768px) 736px, 100vw","fetchPriority":"high"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"france-suisse-quebec-salaire-net-2026","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"blog","h":262208,"c":"$Q2"}]]
-0:{"b":"tXizZC1yg1U9w__Mq3nJY","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"5ljjMZu7dlmHhQ-vGAU5S","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
