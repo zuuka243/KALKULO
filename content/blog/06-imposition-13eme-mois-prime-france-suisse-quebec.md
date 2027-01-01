@@ -35,10 +35,10 @@ Dans les deux cas, le calcul définitif se fait sur l'année complète.
 | Pays | Salaire annuel | Prime | Gain net estimé | Part conservée |
 |---|---|---|---|---|
 | France, non-cadre | 36 000 € | 3 000 € | 1 991 € | 66 % |
-| Suisse, 40 ans | 84 000 CHF | 7 000 CHF | 6 132 CHF | 88 % avant impôt |
-| Québec | 70 000 $ | 5 000 $ | 2 920 $ | 58 % |
+| Suisse, 40 ans | 84 000 CHF | 7 000 CHF | 6 118 CHF | 87 % avant impôt |
+| Québec | 70 000 $ | 5 000 $ | 2 900 $ | 58 % |
 
-Ces chiffres comparent deux années complètes, avec et sans prime, pour une personne célibataire. Vous pouvez les refaire avec le [calculateur de salaire net](/salaire-brut-net) : calculez votre net, ajoutez la prime au brut, recalculez et faites la différence.
+Ces chiffres utilisent les barèmes 2027. Ils comparent deux années complètes, avec et sans prime, pour une personne célibataire. Vous pouvez les refaire avec le [calculateur de salaire net](/salaire-brut-net) : calculez votre net, ajoutez la prime au brut, recalculez et faites la différence.
 
 ## France : cotisations habituelles et prélèvement à la source
 
@@ -52,7 +52,7 @@ Le versement au prorata dépend de votre contrat ou de la convention collective.
 
 ### Les primes à régime particulier
 
-L'intéressement et la participation, placés sur un plan d'épargne salariale, échappent à l'impôt sur le revenu dans certaines limites. La prime de partage de la valeur a aussi ses propres règles, avec un régime temporaire plus favorable prévu jusqu'à la fin de 2026 dans les petites entreprises. Vérifiez le texte en vigueur à la date du versement.
+L'intéressement et la participation, placés sur un plan d'épargne salariale, échappent à l'impôt sur le revenu dans certaines limites. La prime de partage de la valeur a aussi ses propres règles, avec un régime temporaire plus favorable, prolongé en 2027 pour les salaires inférieurs à trois Smic : jusqu'au 31 décembre dans les entreprises de moins de 50 salariés, jusqu'au 30 juin dans les autres. Vérifiez le texte en vigueur à la date du versement.
 
 ## Suisse : un 13e salaire très courant
 
@@ -69,7 +69,7 @@ Le bonus discrétionnaire est différent. L'employeur peut le réduire ou le sup
 
 ## Québec : une retenue parfois trompeuse
 
-Le bonus supporte le RRQ, l'assurance-emploi et le RQAP tant que les maximums annuels ne sont pas atteints. En 2026, le RRQ s'arrête à 85 000 $ de salaire et l'assurance-emploi à 68 900 $. Un bonus versé en fin d'année peut donc coûter moins de cotisations qu'un bonus versé en février.
+Le bonus supporte le RRQ, l'assurance-emploi et le RQAP tant que les maximums annuels ne sont pas atteints. En 2027, le RRQ s'arrête à 87 400 $ de salaire et l'assurance-emploi à 70 800 $. Un bonus versé en fin d'année peut donc coûter moins de cotisations qu'un bonus versé en février.
 
 Pour l'impôt, l'employeur utilise une méthode adaptée aux paiements ponctuels. La retenue approche votre taux marginal, supérieur à votre taux moyen. Si elle est trop élevée, vous récupérez la différence après vos deux déclarations.
 

@@ -1,5 +1,5 @@
 ---
-title: "Salaire cadre vs non-cadre en France en 2026 : ce qui change vraiment sur votre bulletin"
+title: "Salaire cadre vs non-cadre en France en 2027 : ce qui change vraiment sur votre bulletin"
 seoTitle: "Cadre ou non-cadre : la différence de salaire net"
 slug: salaire-cadre-non-cadre-france-2026
 excerpt: "À brut égal, l'écart de net est plus faible qu'on ne le dit. Cotisations, retraite, prévoyance, temps de travail : le vrai bilan du statut cadre."
@@ -40,7 +40,7 @@ Trois éléments expliquent l'écart observé en pratique.
 
 ### Le niveau de salaire
 
-Le plafond mensuel de la Sécurité sociale est de **4 005 €** en 2026. La part du salaire qui dépasse ce montant supporte un taux de retraite complémentaire bien plus élevé. Ce mécanisme touche tous les salariés, mais les cadres dépassent plus souvent le plafond.
+Le plafond mensuel de la Sécurité sociale est de **4 075 €** en 2027, contre 4 005 € en 2026. La part du salaire qui dépasse ce montant supporte un taux de retraite complémentaire bien plus élevé. Ce mécanisme touche tous les salariés, mais les cadres dépassent plus souvent le plafond.
 
 ### La cotisation Apec
 
@@ -70,7 +70,7 @@ Le statut cadre change surtout la façon de compter le temps.
 | Forfait jours | Salariés réellement autonomes | 218 jours par an au maximum | Non |
 | Cadre dirigeant | Direction effective | Aucun décompte | Non |
 
-Un forfait jours suppose un accord collectif et une convention écrite. Il donne droit à des jours de repos supplémentaires, dont le nombre varie avec le calendrier.
+Un forfait jours suppose un accord collectif et une convention écrite. Il donne droit à des jours de repos supplémentaires, dont le nombre varie avec le calendrier. Pour 218 jours travaillés et 25 jours de congés, on en compte 11 en 2027, contre 9 en 2026.
 
 Pour comparer deux postes, ramenez le net au temps travaillé. À 2 250 € nets pour 35 heures par semaine, l'heure vaut environ 14,84 €. Pour 45 heures, elle tombe à 11,54 €. Faites le test avec [votre rythme réel](/combien-vaut-votre-temps).
 
@@ -91,7 +91,7 @@ Depuis le 1er décembre 2026, le Smic horaire brut est de **12,51 €**, soit en
 
 1. Quel est le brut annuel, et sur combien de mois ?
 2. Quel est le régime de temps de travail exact ?
-3. Combien de jours de repos en 2026 et en 2027 ?
+3. Combien de jours de repos en 2027 ?
 4. Quelle est la part salariale de la mutuelle et de la prévoyance ?
 5. Quelle prime a été versée en moyenne l'an dernier ?
 
