@@ -38,7 +38,7 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://monkalkulo.com
           NEXT_PUBLIC_ENABLE_ADS: "false"
-          NEXT_PUBLIC_ADSENSE_CLIENT_ID: ""
+          NEXT_PUBLIC_ADSENSE_CLIENT_ID: ca-pub-8846398914716949
           NEXT_PUBLIC_ADSENSE_SLOT_TOP: ""
           NEXT_PUBLIC_ADSENSE_SLOT_RESULT: ""
           NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR: ""

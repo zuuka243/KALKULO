@@ -113,7 +113,9 @@ Avant d'activer AdSense :
 
 - vérifier l'identité de l'éditeur dans `lib/company.ts`, seule source du footer, des pages légales et des données structurées ;
 - activer dans AdSense la rubrique « Confidentialité et messages » (consentement pour l'EEE, le Royaume-Uni, la Suisse et le Québec, comme l'annonce la politique de confidentialité) ;
-- ajouter `public/ads.txt` avec la ligne fournie par AdSense.
+- garder dans `public/ads.txt` le même identifiant que dans `.github/workflows/build-for-hostinger.yml` (vérifié par `tests/ads.test.ts`).
+
+Le site en ligne porte la balise de validation et `ads.txt`. Le script reste désactivé (`NEXT_PUBLIC_ENABLE_ADS: "false"` dans le workflow) tant que le message de consentement n'est pas publié dans AdSense. Les quatre identifiants d'emplacement restent vides tant que les blocs d'annonces ne sont pas créés.
 
 ## Blog programmé
 
